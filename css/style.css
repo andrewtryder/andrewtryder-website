@@ -398,7 +398,20 @@ section:last-of-type {
   font-size: 0.78rem;
 }
 
-/* Primary Selected Work Cards (Equal width desktop, stacked mobile) */
+/* About and Photography share the same page-width container. */
+.about-photography-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 2.25rem;
+}
+
+@media (min-width: 768px) {
+  .about-photography-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Primary Selected Work Cards (Responsive columns, stacked mobile) */
 .selected-work-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -463,6 +476,23 @@ section:last-of-type {
 .project-card-title {
   font-size: clamp(2rem, 2.5vw, 2.45rem);
   margin-bottom: 1rem;
+}
+
+/* Keep two-card layouts unchanged; compact three featured cards on wide screens. */
+@media (min-width: 1024px) {
+  .selected-work-grid:has(> .project-card:nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .selected-work-grid:has(> .project-card:nth-child(3)) > .project-card {
+    padding: 2rem 2.25rem;
+    min-width: 0;
+  }
+
+  .selected-work-grid:has(> .project-card:nth-child(3)) .project-card-title {
+    font-size: clamp(1.65rem, 2vw, 1.95rem);
+    overflow-wrap: break-word;
+  }
 }
 
 .project-card-description {
@@ -1094,17 +1124,10 @@ body:has(dialog[open]) {
   border-top: 1px solid var(--border);
   background-color: var(--bg-card);
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
-}
-
-.modal-privacy-note {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  margin: 0;
 }
 
 @media (max-width: 680px) {
@@ -1387,6 +1410,7 @@ body:has(dialog[open]) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 1rem 1.25rem;
 }
 
