@@ -12,6 +12,8 @@
     "preview:dist": "python3 -m http.server 8000 --directory dist"
   },
   "devDependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^18.4.0",
     "netlify-cli": "^27.12.0"
   }
 }

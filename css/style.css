@@ -1128,3 +1128,276 @@ body:has(dialog[open]) {
     align-items: stretch;
   }
 }
+
+/* ==========================================================================
+   Blog — Index, Post Layout, Prose
+   ========================================================================== */
+
+.blog-index {
+  padding: 4.75rem 0;
+}
+
+.blog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.blog-entry {
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.blog-entry:first-child {
+  padding-top: 0;
+}
+
+.blog-entry:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.blog-entry-date {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 0.45rem;
+}
+
+.blog-entry-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+  font-weight: 500;
+  margin: 0 0 0.35rem;
+  line-height: 1.3;
+}
+
+.blog-entry-title a {
+  color: var(--text-primary);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-bottom-color 0.15s ease;
+}
+
+.blog-entry-title a:hover {
+  color: var(--accent-evergreen);
+  border-bottom-color: var(--accent-evergreen);
+}
+
+.blog-entry-project {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-evergreen);
+  margin-bottom: 0.5rem;
+}
+
+.blog-entry-summary {
+  margin: 0;
+  max-width: var(--reading-width);
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.blog-post {
+  padding: 4.75rem 0;
+}
+
+.blog-post-header {
+  max-width: var(--reading-width);
+  margin-bottom: 2.5rem;
+}
+
+.blog-post-back {
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+}
+
+.blog-post-back a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.blog-post-back a:hover {
+  color: var(--accent-evergreen);
+}
+
+.blog-post-date,
+.blog-post-updated {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.blog-post-title {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  margin-bottom: 0.75rem;
+}
+
+.blog-post-project-link {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--accent-evergreen);
+  text-decoration: none;
+}
+
+.blog-post-project-link:hover {
+  color: var(--accent-evergreen-hover);
+}
+
+.blog-post-footer {
+  max-width: var(--reading-width);
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.blog-post-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.blog-post-nav-link {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--accent-evergreen);
+  text-decoration: none;
+  max-width: 45%;
+}
+
+.blog-post-nav-link:hover {
+  color: var(--accent-evergreen-hover);
+}
+
+.blog-post-nav-link--next {
+  text-align: right;
+  margin-left: auto;
+}
+
+.blog-post-nav-spacer {
+  flex: 1 1 auto;
+}
+
+/* Prose — article typography within blog posts */
+.blog-post .prose {
+  max-width: var(--reading-width);
+  color: var(--text-primary);
+}
+
+.blog-post .prose > *:first-child {
+  margin-top: 0;
+}
+
+.blog-post .prose h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.5vw, 1.85rem);
+  margin-top: 2.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.blog-post .prose h3 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  margin-top: 2rem;
+  margin-bottom: 0.65rem;
+}
+
+.blog-post .prose p {
+  margin-bottom: 1.25rem;
+  max-width: none;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.blog-post .prose ul,
+.blog-post .prose ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.5rem;
+  max-width: var(--reading-width);
+}
+
+.blog-post .prose li {
+  margin-bottom: 0.45rem;
+  line-height: 1.6;
+}
+
+.blog-post .prose blockquote {
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 3px solid var(--accent-evergreen);
+  color: var(--text-muted);
+}
+
+.blog-post .prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.blog-post .prose a {
+  color: var(--accent-evergreen);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.blog-post .prose a:hover {
+  color: var(--accent-evergreen-hover);
+}
+
+.blog-post .prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 0.12em 0.35em;
+  border-radius: var(--radius);
+}
+
+.blog-post .prose pre {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.blog-post .prose pre code {
+  display: block;
+  padding: 1rem 1.25rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+}
+
+.blog-post .prose strong {
+  font-weight: 600;
+}
+
+.blog-post .prose em {
+  font-style: italic;
+}
+
+.modal-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+}
+
+.modal-footer-link {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--accent-evergreen);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.modal-footer-link:hover {
+  color: var(--accent-evergreen-hover);
+}

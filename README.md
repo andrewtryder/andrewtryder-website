@@ -39,11 +39,13 @@ andrewtryder-website/
 │   └── index.html              # Photography portfolio
 ├── contact/
 │   └── index.html              # Direct communication channels
+├── blog/
+│   └── *.md                    # Blog posts (Markdown + YAML frontmatter; built to dist/blog/)
 ├── css/
 │   └── style.css               # Design tokens, typography, responsive layout, dialog styles
 ├── js/
 │   └── main.js                 # Native <dialog> modal controller with focus restoration
-├── scripts/build-static.mjs    # Dependency-free static output builder
+├── scripts/build-static.mjs    # Static copy builder + Markdown blog renderer
 ├── netlify.toml                # Netlify deployment configuration
 └── package.json                # Project metadata and local preview scripts
 ```
@@ -70,7 +72,7 @@ npm run build
 npm run preview:dist
 ```
 
-Then visit [http://localhost:8000](http://localhost:8000). The generated `dist/` directory contains only the six static pages and their shared CSS and JavaScript assets.
+Then visit [http://localhost:8000](http://localhost:8000). The generated `dist/` directory contains the site pages, blog output under `dist/blog/` (index, per-post HTML, and `feed.xml`), and shared CSS and JavaScript assets.
 
 ### 3. Simple source preview
 
