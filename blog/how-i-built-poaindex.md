@@ -1,7 +1,7 @@
 ---
 title: "How I Built PoaIndex"
 date: 2026-12-02
-summary: "Turning decades of NTEP turfgrass trial tables into a read-only Cloudflare Workers and D1 application—without letting retail availability bias the science."
+summary: "How I turned decades of published turfgrass research into a searchable database, with regional recommendations based on evidence rather than retail availability."
 project:
   name: "PoaIndex"
   url: "https://www.poaindex.com/"

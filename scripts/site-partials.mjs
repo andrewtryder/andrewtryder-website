@@ -55,7 +55,7 @@ export function renderBrandLockup({ asLink = false, variant = 'header' } = {}) {
           </div>`;
 }
 
-export function getProjectActions(project, { includeDetail = true } = {}) {
+export function getProjectActions(project, { includeDetail = true, compact = false } = {}) {
   const actions = [];
 
   if (project.publicUrl) {
@@ -71,7 +71,8 @@ export function getProjectActions(project, { includeDetail = true } = {}) {
   if (project.downloadUrl) {
     actions.push({
       kind: 'download',
-      label: project.downloadLabel || 'Download',
+      label: compact ? 'Download' : project.downloadLabel || 'Download',
+      srSuffix: compact ? `for ${project.name}` : null,
       href: project.downloadUrl,
       external: true,
       primary: actions.length === 0,
@@ -81,7 +82,8 @@ export function getProjectActions(project, { includeDetail = true } = {}) {
   if (project.repoUrl) {
     actions.push({
       kind: 'repo',
-      label: 'View source code',
+      label: compact ? 'Source code' : 'View source code',
+      srSuffix: compact ? `for ${project.name}` : null,
       href: project.repoUrl,
       external: true,
       primary: actions.length === 0,
@@ -102,7 +104,7 @@ export function getProjectActions(project, { includeDetail = true } = {}) {
     const isSoleOrPrimary = actions.length === 0;
     actions.push({
       kind: 'detail',
-      label: 'View project details',
+      label: compact ? 'Project details' : 'View project details',
       srSuffix: `for ${project.name}`,
       href: project.detailPagePath,
       external: false,
@@ -227,14 +229,18 @@ export function renderFeaturedApplicationsGrid() {
               </div>\n`
       : '';
 
-    const metaHtml = project.cardType
-      ? `                <p class="project-card-meta">${escapeHtml(project.cardType)}</p>\n`
+    const headlineHtml = project.headline
+      ? `                <p class="project-card-headline">${escapeHtml(project.headline)}</p>\n`
+      : '';
+
+    const availabilityHtml = project.cardNote
+      ? `\n                <p class="project-card-availability">${escapeHtml(project.cardNote)}</p>`
       : '';
 
     return `          <article class="project-card">
 ${visualHtml}              <div class="project-card-body">
                 <h3 class="project-card-title">${escapeHtml(project.name)}</h3>
-${metaHtml}                <p class="project-card-description">${renderInlineCode(project.summary)}</p>
+${headlineHtml}                <p class="project-card-description">${renderInlineCode(project.summary)}</p>${availabilityHtml}
               </div>
               <div class="project-card-footer">
                 <div class="project-card-actions">
@@ -252,7 +258,7 @@ ${appCards}
 export function renderSelectedToolsList() {
   const toolRows = FEATURED_TOOL_IDS.map((id) => {
     const project = PROJECTS_BY_ID[id];
-    const actions = getProjectActions(project, { includeDetail: true });
+    const actions = getProjectActions(project, { includeDetail: true, compact: true });
     const actionsHtml = actions
       .map((action) => {
         const cls = action.primary ? 'tools-action-link tools-action-link--primary' : 'tools-action-link';
@@ -280,7 +286,7 @@ ${actionsHtml}
   const haRow = `          <article class="tools-row">
             <div class="tools-row-main">
               <div class="tools-row-heading">
-                <h3 class="tools-row-title">Home Assistant integrations</h3> <span class="tools-row-meta">Python · HACS</span>
+                <h3 class="tools-row-title">Home Assistant integrations</h3> <span class="tools-row-meta">HACS</span>
               </div>
               <p class="tools-row-desc">Ten open-source custom integrations for heating oil, electricity tariffs, water treatment, communications, safety devices, and daily forecasts.</p>
             </div>
@@ -299,11 +305,11 @@ export const renderFeaturedProjectsGrid = renderFeaturedApplicationsGrid;
 
 export function renderProjectsDirectory() {
   const jumpLinks = [
-    ...PROJECT_CATEGORIES.slice(0, 6).map((c) => ({ id: c.id, title: c.title })),
-    { id: 'home-assistant', title: 'Home Assistant integrations' },
-    ...PROJECT_CATEGORIES.slice(6).map((c) => ({ id: c.id, title: c.title })),
+    ...PROJECT_CATEGORIES.slice(0, 6).map((c) => ({ id: c.id, label: c.navLabel || c.title })),
+    { id: 'home-assistant', label: 'Home Assistant' },
+    ...PROJECT_CATEGORIES.slice(6).map((c) => ({ id: c.id, label: c.navLabel || c.title })),
   ]
-    .map((item) => `          <a href="#${escapeHtml(item.id)}" class="category-nav-link">${escapeHtml(item.title)}</a>`)
+    .map((item) => `          <a href="#${escapeHtml(item.id)}" class="category-nav-link">${escapeHtml(item.label)}</a>`)
     .join('\n');
 
   const renderCategoryBlock = (category) => {

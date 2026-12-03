@@ -75,9 +75,9 @@ export const PROJECTS_BY_ID = {
     },
     headline: 'Discover parish events across New Hampshire.',
     summary:
-      'A searchable public calendar, directory, and parish map that brings together events from parish bulletins across the state.',
+      'A searchable calendar and parish directory bringing together events from local church bulletins.',
     directorySummary:
-      'Find parish events across New Hampshire without opening dozens of individual church bulletins. Brings weekly parish events, community activities, and special Masses into a searchable calendar, directory, and parish map.',
+      'Brings weekly parish events, community activities, and special Masses from dozens of individual church bulletins into a searchable calendar, directory, and parish map.',
     detailedDescription:
       'Granite State Catholic is a public directory, event calendar, and parish map that brings published New Hampshire parish bulletin events together in one searchable site.',
     caseStudy: {
@@ -135,9 +135,10 @@ export const PROJECTS_BY_ID = {
       height: 640,
       alt: 'NH Kids Events web interface for finding local library and community activities by New Hampshire location or ZIP code',
     },
-    headline: 'Find things to do with your kids across New Hampshire.',
+    cardNote: 'Dedicated public website planned.',
+    headline: 'Find things to do with your kids.',
     summary:
-      'A community event calendar that brings together children’s programs, family activities, library events, and recreation opportunities from local organizations throughout the state.',
+      'Discover children’s activities and family events from libraries, museums, recreation departments, and community organizations across New Hampshire.',
     directorySummary:
       'Collects children’s programs and family activities from New Hampshire libraries, town recreation departments, museums, farms, and community organizations into one calendar organized by age group, activity type, and registration requirements.',
     detailedDescription:
@@ -202,9 +203,10 @@ export const PROJECTS_BY_ID = {
       alt: 'Sanitized conceptual pipeline diagram of Muni Monitor showing municipal sources, discovery, AI and audio processing, structured records, and town publications',
       isDiagram: true,
     },
+    cardNote: 'Private application. No public website.',
     headline: 'Making local government easier to follow.',
     summary:
-      'An automated municipal meeting monitoring system that collects public agendas, recordings, and official minutes, generates AI-assisted summaries, and publishes updates to local community channels.',
+      'Automatically collects municipal agendas, recordings, and official minutes, generates AI-assisted summaries, and publishes community updates.',
     directorySummary:
       'Monitors configured New Hampshire municipalities across the public meeting lifecycle—from upcoming agendas and broadcast recordings to official published minutes—generating structured AI-assisted summaries and isolated town-specific updates. Private application with a full technical case study.',
     detailedDescription:
@@ -291,11 +293,11 @@ export const PROJECTS_BY_ID = {
       height: 640,
       alt: 'NH Fuel Watch web application showing New Hampshire heating oil and propane price comparisons and provider tables',
     },
-    headline: 'Compare heating fuel prices across New Hampshire.',
+    headline: 'Compare local heating fuel prices.',
     summary:
-      'Find suppliers that serve your town, compare publicly posted heating oil and propane prices, and explore historical price trends.',
+      'Find suppliers serving your town, compare publicly posted heating oil and propane prices, and explore historical trends.',
     directorySummary:
-      'Compare publicly posted #2 heating oil and propane cash prices across New Hampshire. Discover providers by town, view historical price trends, and check the source link and observation date for every listing.',
+      'Tracks publicly posted #2 heating oil and propane cash prices across New Hampshire. Look up providers by town, view historical price trends, and check the source link and observation date for every listing.',
     detailedDescription:
       'NH Fuel Watch is an independent public information site for comparing publicly posted New Hampshire heating oil and propane rates, service areas, and historical price movements.',
     caseStudy: {
@@ -351,9 +353,9 @@ export const PROJECTS_BY_ID = {
       src: '/assets/images/projects/poaindex.jpg',
       width: 1024,
       height: 640,
-      alt: 'PoaIndex web application showing ZIP-based turfgrass cultivar research lookup and sample locations',
+      alt: 'PoaIndex web application showing ranked turfgrass cultivar research results and NTEP trial evidence for a New Hampshire ZIP code',
     },
-    headline: 'Find grass varieties backed by regional research.',
+    headline: 'Find grass varieties backed by research.',
     summary:
       'Explore historical turfgrass trials and compare cultivars using published research relevant to your location.',
     directorySummary:
@@ -366,8 +368,8 @@ export const PROJECTS_BY_ID = {
         src: '/assets/images/projects/poaindex.jpg',
         width: 1024,
         height: 640,
-        alt: 'PoaIndex web application showing ZIP-based turfgrass cultivar research lookup and sample locations',
-        caption: 'PoaIndex ZIP-code turfgrass trial lookup interface.',
+        alt: 'PoaIndex web application showing ranked turfgrass cultivar research results and NTEP trial evidence for a New Hampshire ZIP code',
+        caption: 'PoaIndex regional turfgrass cultivar comparison and NTEP evidence results.',
       },
       problem:
         'The National Turfgrass Evaluation Program (NTEP) publishes decades of university turfgrass trial results, but the data is scattered across plain-text tables, HTML files, and PDFs with changing cultivar codes and inconsistent layouts. Comparing how varieties performed near a specific ZIP code meant sorting through dozens of separate reports.',
@@ -500,7 +502,7 @@ export const PROJECTS_BY_ID = {
     status: 'Active',
     headline: "Compare publicly available gas prices across BJ's Wholesale Club locations.",
     summary:
-      'Explore station locations on a map, compare current fuel prices across clubs, and review historical price trends collected roughly every two hours. Independent project, not affiliated with BJ’s Wholesale Club.',
+      'Map club fuel stations and review historical price trends collected roughly every two hours. Independent project, not affiliated with BJ’s Wholesale Club.',
   },
 
   'gdrive-portfolio': {
@@ -557,7 +559,7 @@ export const PROJECTS_BY_ID = {
     id: 'bond-scanner',
     name: 'Bond Scanner',
     tag: 'macOS application · MIT',
-    cardType: 'macOS application',
+    cardType: 'macOS',
     directoryMeta: 'macOS application · MIT',
     category: 'native-macos',
     projectType: 'tool',
@@ -577,9 +579,9 @@ export const PROJECTS_BY_ID = {
     status: 'Open source',
     headline: 'Digitize paper savings bonds privately on your Mac.',
     summary:
-      'A native macOS application that captures paper savings bonds, extracts their details locally, and organizes them into an offline inventory.',
+      'Digitize and organize paper savings bonds on your Mac without uploading sensitive financial information to the cloud.',
     directorySummary:
-      'Digitize U.S. Series E, EE, and I paper savings bonds using a Mac webcam or iPhone Continuity Camera. Extracts series, denomination, serial numbers, and issue dates with Apple Vision OCR and stores everything locally in SQLite with CSV and JSON exports.',
+      'Captures U.S. Series E, EE, and I paper savings bonds with a Mac webcam or iPhone Continuity Camera, extracts series, denomination, serial numbers, and issue dates with Apple Vision OCR, and stores everything locally in SQLite with CSV and JSON exports.',
     caseStudy: {
       subtitle: 'Digitize paper savings bonds privately on your Mac.',
       screenshot: {
@@ -612,7 +614,7 @@ export const PROJECTS_BY_ID = {
     id: 'sunsethue-macos',
     name: 'SunsetHue for macOS',
     tag: 'macOS application · MIT',
-    cardType: 'macOS menu-bar app',
+    cardType: 'Menu bar app',
     directoryMeta: 'macOS application · MIT',
     category: 'native-macos',
     projectType: 'tool',
@@ -632,7 +634,7 @@ export const PROJECTS_BY_ID = {
     status: 'Open source',
     headline: 'Know when the light is worth heading out for.',
     summary:
-      'Monitor sunrise and sunset quality forecasts across your favorite locations directly from your Mac’s menu bar.',
+      'Check sunrise and sunset quality forecasts for your favorite locations from the menu bar.',
     directorySummary:
       'Unofficial native macOS menu-bar and multi-day forecast app for SunsetHue. Track sunrise and sunset quality scores, cloud layers, and golden/blue hour windows across saved locations with configurable threshold alerts and Keychain API key storage.',
     caseStudy: {
@@ -666,7 +668,7 @@ export const PROJECTS_BY_ID = {
     id: 'docknet',
     name: 'DockNet',
     tag: 'macOS utility · Public repository',
-    cardType: 'macOS menu-bar utility',
+    cardType: 'Menu bar utility',
     directoryMeta: 'macOS utility',
     category: 'native-macos',
     projectType: 'tool',
@@ -686,9 +688,9 @@ export const PROJECTS_BY_ID = {
     status: 'Open source',
     headline: 'Know whether your Mac is using Ethernet or Wi-Fi.',
     summary:
-      'Lightweight macOS menu bar utility that observes physical Ethernet and Wi-Fi connection changes without modifying routing, Wi-Fi settings, or VPN tunnels.',
+      'See at a glance whether your Mac is connected over Ethernet or Wi-Fi, without changing routing, Wi-Fi settings, or VPN tunnels.',
     directorySummary:
-      'Native Swift macOS menu bar utility that reports your active physical Ethernet or Wi-Fi connection and optionally notifies you on hardware switches, while leaving macOS routing, Wi-Fi, and VPN/Tailscale overlays completely untouched.',
+      'Native Swift menu bar utility that shows the active physical connection and optionally notifies you when it switches, while leaving macOS routing, Wi-Fi, and VPN/Tailscale overlays completely untouched.',
     caseStudy: {
       subtitle: 'Know whether your Mac is using Ethernet or Wi-Fi.',
       screenshot: {
@@ -720,7 +722,7 @@ export const PROJECTS_BY_ID = {
     id: 'netwatcher-unifi',
     name: 'NetWatcher for UniFi',
     tag: 'Self-hosted · Docker · MIT',
-    cardType: 'Self-hosted · Docker',
+    cardType: 'Self-hosted',
     directoryMeta: 'Self-hosted · Docker · MIT',
     category: 'systems-infrastructure',
     projectType: 'tool',
@@ -740,7 +742,7 @@ export const PROJECTS_BY_ID = {
     status: 'Open source',
     headline: 'Know when unfamiliar devices appear on your network.',
     summary:
-      'Monitor connected devices, review detection history, and receive notifications when new devices are discovered.',
+      'Know when unfamiliar devices join your UniFi network, review each device’s connection history, and receive optional alerts.',
     directorySummary:
       'Self-hosted dashboard and alert monitor for UniFi Network controllers. Track new MAC addresses, keep a local SQLite history of connections and Wi-Fi roaming, trust or ignore known devices, and send Pushover or webhook notifications.',
     caseStudy: {
@@ -799,7 +801,7 @@ export const PROJECTS_BY_ID = {
     id: 'cyberpower-ups',
     name: 'CyberPower UPS',
     tag: 'C++17 library & CLI · MIT',
-    cardType: 'macOS & Linux · C++17',
+    cardType: 'macOS & Linux',
     directoryMeta: 'C++17 library & CLI · MIT',
     category: 'systems-infrastructure',
     projectType: 'tool',
@@ -819,9 +821,9 @@ export const PROJECTS_BY_ID = {
     status: 'Open source',
     headline: 'Communicate directly with supported CyberPower UPS hardware without legacy vendor software.',
     summary:
-      'A C++17 library, pure C API, and CLI developed through protocol reverse engineering to monitor CyberPower UPS hardware natively on Apple Silicon macOS and Linux.',
+      'Monitor supported CyberPower UPS hardware natively on Apple Silicon Macs and Linux, using a library and command-line tool built through protocol reverse engineering.',
     directorySummary:
-      'Modern C++17 library, C API, and `cpups` command-line tool for reading CyberPower UPS telemetry over USB HID and serial without PowerPanel’s legacy x86_64 driver.',
+      'Modern C++17 library, C API, and `cpups` command-line tool for reading UPS telemetry over USB HID and serial on Apple Silicon macOS and Linux.',
     caseStudy: {
       subtitle: 'Communicate directly with supported CyberPower UPS hardware without legacy vendor software.',
       problem:
@@ -989,13 +991,14 @@ export const PROJECTS_BY_ID = {
     status: 'Open source',
     headline: 'Access daily Catholic Mass readings in structured JSON and TypeScript.',
     summary:
-      'JavaScript/TypeScript library and CLI (`catholic-mass-readings` on npm) for fetching daily and Sunday Mass readings, responsorial psalms, alleluia verses, and Scripture citations from published USCCB pages.',
+      'Library and CLI (`catholic-mass-readings` on npm) for fetching daily and Sunday readings, responsorial psalms, alleluia verses, and Scripture citations from published USCCB pages.',
   },
 };
 
 export const PROJECT_CATEGORIES = [
   {
     id: 'community-civic',
+    navLabel: 'Community & civic',
     title: 'Community and civic applications',
     intro:
       'Independent applications that collect, organize, and publish local civic, parish, community, and household information.',
@@ -1003,6 +1006,7 @@ export const PROJECT_CATEGORIES = [
   },
   {
     id: 'research-information',
+    navLabel: 'Research',
     title: 'Research and information applications',
     intro:
       'Data-driven tools that structure public research, academic catalogs, and regional pricing into practical lookup resources.',
@@ -1010,6 +1014,7 @@ export const PROJECT_CATEGORIES = [
   },
   {
     id: 'publishing-creative',
+    navLabel: 'Publishing',
     title: 'Publishing and creative applications',
     intro:
       'Automated publishing pipelines, photography catalog systems, and forecast tools supporting creative and devotional work.',
@@ -1017,6 +1022,7 @@ export const PROJECT_CATEGORIES = [
   },
   {
     id: 'native-macos',
+    navLabel: 'macOS',
     title: 'Native macOS applications',
     intro:
       'Focused Swift desktop and menu-bar utilities designed for privacy, low overhead, and native macOS behavior.',
@@ -1024,6 +1030,7 @@ export const PROJECT_CATEGORIES = [
   },
   {
     id: 'systems-infrastructure',
+    navLabel: 'Systems',
     title: 'Systems and infrastructure',
     intro:
       'Self-hosted monitoring tools, network utilities, and direct hardware integrations.',
@@ -1031,6 +1038,7 @@ export const PROJECT_CATEGORIES = [
   },
   {
     id: 'automation-productivity',
+    navLabel: 'Automation',
     title: 'Automation and productivity',
     intro:
       'Focused utilities and scheduled workflows that cut down on repetitive manual checks.',
@@ -1038,6 +1046,7 @@ export const PROJECT_CATEGORIES = [
   },
   {
     id: 'developer-libraries',
+    navLabel: 'Libraries',
     title: 'Developer libraries',
     intro:
       'Reusable SDKs, parsers, and command-line packages published for developers and scripts.',
