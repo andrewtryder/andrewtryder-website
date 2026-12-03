@@ -26,7 +26,7 @@ pnpm ntep:audit
 pnpm ntep:verify
 ```
 
-Parsing real-world NTEP archives meant dealing with grouped-month table layouts, Latin-1 HTML encodings, orphan report versions, and PDF tables from older trial cycles. Every parser behavior is pinned against golden fixtures (`fixtures/txt/`, `fixtures/pdf/`, `fixtures/html/`, `fixtures/expected/`), and nothing gets promoted to production without passing an audit gate. Raw authoritative sources live in Git and a Cloudflare R2 cold-storage bucket (`poaindex-source-archive`) so the entire corpus can always be rebuilt from scratch.
+Parsing real-world NTEP archives meant dealing with grouped-month table layouts, Latin-1 HTML encodings, orphan report versions, and PDF tables from older trial cycles. Every parser behavior is pinned against golden fixtures (`fixtures/txt/`, `fixtures/pdf/`, `fixtures/html/`, `fixtures/expected/`), and nothing gets promoted to production without passing an audit gate. Raw authoritative sources live in Git and a Cloudflare R2 cold-storage bucket (poaindex-source-archive) so the entire corpus can always be rebuilt from scratch.
 
 ### Reconciling Cultivar Names and Geography
 
@@ -35,7 +35,7 @@ Raw trial scores are only half the problem. Two other pieces had to be modeled c
 - **Geography (`packages/location-data`, `packages/turf-zones`)**: Resolving USPS ZIP codes and ZCTAs into turf zones so recommendations can weight nearby NTEP trial sites instead of flattening the country into a single national average.
 - **Cultivar identity (`packages/aosca-data`)**: Enriching NTEP entries with AOSCA identity records and a reviewed commercial-to-designation equivalence overlay, so an experimental code tested in one trial is properly linked to its commercial name without merging distinct cultivars.
 
-## 2. Evolving the Recommendation Engine (`rec-v2` to `rec-v4-c1`)
+## 2. How the Recommendation Engine Evolved
 
 The recommendation methodology went through four distinct iterations—and each cutover ran in shadow mode first:
 
@@ -64,7 +64,7 @@ PoaIndex originally served its read-only API from PostgreSQL behind Cloudflare H
 In mid-August 2026, I moved both staging and production serving entirely to **Cloudflare D1** (serverless SQLite) paired with **R2** for archived dumps and raw source blobs, retiring Postgres and Hyperdrive completely. Because updates are offline snapshots (`d1:import:snapshot` and `retail:d1:publish`), production serving is simple, fast, and cheap:
 
 - Switched percentile lookups to batched `IN` queries and concurrent D1 reads to cut tall fescue recommendation latency.
-- Added a same-origin Cloudflare Pages Functions BFF (`/resources/...`) in front of the private API Worker so `workers.dev` stays locked down, with plan-aware edge rate limiting and Cloudflare Turnstile protecting recommendation endpoints.
+- Added a same-origin Cloudflare Pages Functions BFF (`/resources/...`) in front of the private API Worker so workers.dev stays locked down, with plan-aware edge rate limiting and Cloudflare Turnstile protecting recommendation endpoints.
 - Added an Access-JWT-gated Admin v2 dashboard for monitoring data freshness and runner health, plus external readiness checks (`/resources/health/ready`) wired into my central Uptime Kuma instance.
 
 ## 5. Static Prerendering Meets an Interactive SPA
@@ -76,7 +76,7 @@ The frontend (`apps/web`) is a Vite + React + TypeScript application styled with
 
 Two production gotchas surfaced along the way and led to clean fixes:
 
-- **The SPA fallback split**: Prerendering `/` directly into `dist/index.html` meant dynamic routes like `/z/03053/results` briefly inherited the homepage's `<title>`, meta tags, and `<h1>` when Cloudflare Pages served `index.html` as a `200` fallback. The fix was saving the clean Vite shell to `dist/spa.html` before overwriting `dist/index.html` with the prerendered homepage, then having `apps/web/functions/_middleware.ts` serve `/spa` (using the pretty URL to avoid Cloudflare Pages' `308` redirect on `/spa.html`) for allowlisted SPA routes.
+- **The SPA fallback split**: Prerendering `/` directly into `dist/index.html` meant dynamic routes like `/z/03053/results` briefly inherited the homepage's `<title>`, meta tags, and `<h1>` when Cloudflare Pages served `index.html` as a 200 fallback. The fix was saving the clean Vite shell to `dist/spa.html` before overwriting `dist/index.html` with the prerendered homepage, then having `apps/web/functions/_middleware.ts` serve `/spa` (using the pretty URL to avoid Cloudflare Pages' 308 redirect on `/spa.html`) for allowlisted SPA routes.
 - **Trimming the public JS bundle**: Shared Zod + OpenAPI contracts (`@poaindex/api-contract`) were pulling `AdminV2*` schemas and `.openapi(...)` metadata into the public entry bundle. Splitting the package into `/public`, `/admin`, and `/errors` subpaths, stripping `.openapi(...)` calls via a Vite AST transform for browser builds (while keeping the Worker's `/openapi.json` intact), and lazy-loading the results routes cut the main JS entry chunk by 26.7% (from ~640 KB down to ~469 KB raw).
 
 ## 6. Privacy-First Observability
@@ -89,4 +89,4 @@ Looking back at the repository history, three habits paid off more than anything
 
 1. **Treat data pipelines as certified build artifacts.** Fixture-tested parsers, R2 source archives, and read-only D1 snapshots turn data updates from stressful migrations into repeatable publishes.
 2. **Separate scoring from enrichment.** Keeping retail and sod-grower lookups strictly post-scoring preserved trust in the core NTEP rankings and made both halves easier to test independently.
-3. **Verify production directly.** Running live E2E canaries and `curl` header/HTML checks caught subtle edge behaviors—like Cloudflare Pages returning `200` with the prerendered homepage on SPA routes—that local dev servers never showed.
+3. **Verify production directly.** Running live E2E canaries and curl header/HTML checks caught subtle edge behaviors—like Cloudflare Pages returning 200 with the prerendered homepage on SPA routes—that local dev servers never showed.

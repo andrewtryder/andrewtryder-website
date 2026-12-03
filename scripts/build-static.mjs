@@ -274,7 +274,7 @@ function renderBlogPost(post, posts, index) {
       : '';
 
   const projectLink = post.project
-    ? `<a class="blog-post-project-link" href="${escapeHtml(post.project.url)}" target="_blank" rel="noopener">About ${escapeHtml(post.project.name)} &rarr;</a>`
+    ? `<a class="blog-post-project-link" href="${escapeHtml(post.project.url)}" target="_blank" rel="noopener">Visit ${escapeHtml(post.project.name)} &rarr;</a>`
     : '';
 
   const prevLink = prevPost

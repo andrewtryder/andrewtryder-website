@@ -55,7 +55,7 @@
     <!-- Restrained Editorial Introduction -->
     <section class="hero-intro">
       <div class="container">
-        <h1 class="hero-headline">Software, systems, and practical problem-solving.</h1>
+        <h1 class="hero-headline">Software, systems, and practical <span class="hero-keep">problem-solving.</span></h1>
         <p class="hero-body">
           I'm a hands-on technology professional with experience spanning software development, IT support, networking, and infrastructure.
         </p>
@@ -284,21 +284,21 @@
 
       <div class="modal-body">
         <div class="modal-section">
-          <span class="modal-section-title">The Problem</span>
+          <h3 class="modal-section-title">The Problem</h3>
           <p>
             The National Turfgrass Evaluation Program (NTEP) publishes valuable agronomic trial data, but the records are dispersed across decades of disparate PDF and tabular reports. Comparing turfgrass cultivars across multiple multi-year trial cycles and identifying varieties proven to perform in specific geographic regions requires laborious manual cross-referencing.
           </p>
         </div>
 
         <div class="modal-section">
-          <span class="modal-section-title">The Approach</span>
+          <h3 class="modal-section-title">The Approach</h3>
           <p>
             PoaIndex extracts, audits, and normalizes historical trial results into a structured turfgrass quality corpus. Its recommendations weigh local trial evidence, regional multi-year support, recency, and confidence adjustments; turf-zone information is presented separately as supporting context.
           </p>
         </div>
 
         <div class="modal-section">
-          <span class="modal-section-title">Selected Features</span>
+          <h3 class="modal-section-title">Selected Features</h3>
           <ul class="modal-features-list">
             <li>Curated historical quality corpus covering multiple grass species and multi-year trial cycles.</li>
             <li>Recommendations informed by local trial evidence, regional support, recency, and confidence.</li>
@@ -309,7 +309,7 @@
         </div>
 
         <div class="modal-section">
-          <span class="modal-section-title">Technical Description</span>
+          <h3 class="modal-section-title">Technical Description</h3>
           <div class="modal-tech-box">
             Ingestion &amp; certification pipeline built in Node.js and TypeScript. Read-only HTTP API hosted on Cloudflare Workers backed by Cloudflare D1 serverless SQLite. Static web front end built with Vite and React. Cold-storage source archive stored in Cloudflare R2.
           </div>
@@ -320,7 +320,7 @@
         <div class="modal-footer-actions">
           <a href="/blog/how-i-built-poaindex/" class="modal-footer-link">How I built this &rarr;</a>
           <a href="https://www.poaindex.com/" target="_blank" rel="noopener" class="btn btn-primary">
-            Visit live website (poaindex.com) &rarr;
+            Visit poaindex.com &rarr;
           </a>
         </div>
       </div>
@@ -344,21 +344,21 @@
 
       <div class="modal-body">
         <div class="modal-section">
-          <span class="modal-section-title">The Problem</span>
+          <h3 class="modal-section-title">The Problem</h3>
           <p>
             Residential heating oil and propane pricing varies considerably across New Hampshire suppliers and fluctuates frequently throughout the winter. Because pricing is scattered across dozens of individual company websites, homeowners lack a centralized, neutral reference for posted cash rates or seasonal price trends.
           </p>
         </div>
 
         <div class="modal-section">
-          <span class="modal-section-title">The Approach</span>
+          <h3 class="modal-section-title">The Approach</h3>
           <p>
             NH Fuel Watch is an independent public-benefit information resource for provider-published prices and service-area details. It is not a broker, middleman, or marketplace; each recorded observation includes its source and when that source was checked. Advertised prices may differ from a provider's final delivered price.
           </p>
         </div>
 
         <div class="modal-section">
-          <span class="modal-section-title">Selected Features</span>
+          <h3 class="modal-section-title">Selected Features</h3>
           <ul class="modal-features-list">
             <li>Tracked public price observations for #2 heating oil and propane where providers publish them.</li>
             <li>Provider discovery based on documented municipal service coverage.</li>
@@ -369,7 +369,7 @@
         </div>
 
         <div class="modal-section">
-          <span class="modal-section-title">Technical Description</span>
+          <h3 class="modal-section-title">Technical Description</h3>
           <div class="modal-tech-box">
             Full-stack TypeScript application built with React Router v8 using Server-Side Rendering (SSR). Deployed on Cloudflare Workers edge runtime with Cloudflare D1 serverless SQLite. Includes automated scheduled ingestion pipelines with fixture-based scraper verification.
           </div>
@@ -378,7 +378,7 @@
 
       <div class="modal-footer">
         <a href="https://nhfuelwatch.com/" target="_blank" rel="noopener" class="btn btn-primary">
-          Visit live website (nhfuelwatch.com) &rarr;
+          Visit nhfuelwatch.com &rarr;
         </a>
       </div>
     </div>
@@ -400,21 +400,21 @@
 
       <div class="modal-body">
         <div class="modal-section">
-          <span class="modal-section-title">The Problem</span>
+          <h3 class="modal-section-title">The Problem</h3>
           <p>
             Catholic parish life in New Hampshire spans hundreds of recurring events&mdash;Masses, adoration, food pantries, classes, and seasonal feasts&mdash;but each parish publishes them in separate weekly bulletins. Residents lack a single neutral place to discover what is happening statewide without opening dozens of PDFs.
           </p>
         </div>
 
         <div class="modal-section">
-          <span class="modal-section-title">The Approach</span>
+          <h3 class="modal-section-title">The Approach</h3>
           <p>
             Granite State Catholic ingests parish bulletin sources on a regular schedule, normalizes event records, and publishes them as a public benefit directory. The site emphasizes clarity and verification: every listing ties back to its host parish, and visitors are encouraged to confirm times before attending.
           </p>
         </div>
 
         <div class="modal-section">
-          <span class="modal-section-title">Selected Features</span>
+          <h3 class="modal-section-title">Selected Features</h3>
           <ul class="modal-features-list">
             <li>Statewide event directory covering parish bulletins from across New Hampshire.</li>
             <li>Calendar views for daily and upcoming events, including special Masses and feasts.</li>
@@ -425,7 +425,7 @@
         </div>
 
         <div class="modal-section">
-          <span class="modal-section-title">Technical Description</span>
+          <h3 class="modal-section-title">Technical Description</h3>
           <div class="modal-tech-box">
             Deployed on Cloudflare Pages with Cloudflare D1 for structured event storage. A Gemini plus deterministic JEV bulletin ingestion pipeline normalizes weekly parish sources; the public site uses SSR for the event directory, calendar, and parish map.
           </div>
@@ -434,7 +434,7 @@
 
       <div class="modal-footer">
         <a href="https://granite-state-catholic.pages.dev/" target="_blank" rel="noopener" class="btn btn-primary">
-          Visit live website (granite-state-catholic.pages.dev) &rarr;
+          Visit granite-state-catholic.pages.dev &rarr;
         </a>
       </div>
     </div>

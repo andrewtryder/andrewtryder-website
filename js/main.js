@@ -5,6 +5,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initProjectModals();
+  initHomeAssistantDetails();
 });
 
 function initProjectModals() {
@@ -69,4 +70,16 @@ function initProjectModals() {
     matchingDialog.showModal();
     matchingDialog.querySelector('.modal-close-btn')?.focus();
   }
+}
+
+function initHomeAssistantDetails() {
+  const details = document.querySelector('#home-assistant details');
+  if (!(details instanceof HTMLDetailsElement)) return;
+
+  const openForHash = () => {
+    if (window.location.hash === '#home-assistant') details.open = true;
+  };
+
+  openForHash();
+  window.addEventListener('hashchange', openForHash);
 }
