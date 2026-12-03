@@ -100,6 +100,6 @@ This is useful for quick source-only iteration; it does not reproduce Netlify's 
 
 ## Content maintenance
 
-Featured application cards and dialogs (PoaIndex, NH Fuel Watch, Granite State Catholic) are intentionally duplicated in `index.html` and `projects/index.html` so content remains available on both routes. Update matching blocks together.
+Shared navigation, footer, project cards, Home Assistant integrations, and project detail pages are sourced from `data/projects.mjs` and `scripts/site-partials.mjs`. During `npm run build`, `scripts/build-static.mjs` injects these slots into `dist/`, generates per-project detail pages under `dist/projects/<id>/`, and renders blog pages from `blog/*.md`. To sync the generated slots back into the root HTML files for `npm run start`, run `node scripts/build-static.mjs --sync`.
 
 Home Assistant integrations live at `/projects/#home-assistant`. Legacy `/home-assistant/` URLs redirect with `301` via `netlify.toml`.

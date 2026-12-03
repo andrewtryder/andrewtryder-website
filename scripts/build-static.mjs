@@ -2,18 +2,27 @@ import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { basename, resolve } from 'node:path';
 import matter from 'gray-matter';
 import { marked } from 'marked';
+import { PROJECT_DETAIL_IDS, PROJECTS_BY_ID } from '../data/projects.mjs';
+import {
+  escapeHtml,
+  OG_IMAGE,
+  OG_IMAGE_ALT,
+  renderFeaturedApplicationsGrid,
+  renderProjectDetailMain,
+  renderProjectsDirectory,
+  renderSelectedToolsList,
+  renderSiteFooter,
+  renderSiteHeader,
+  replaceSlot,
+  SITE_ORIGIN,
+} from './site-partials.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const output = resolve(root, 'dist');
-const siteOrigin = 'https://www.andrewtryder.com';
-const ogImage = `${siteOrigin}/assets/images/og-andrew-ryder.jpg`;
+const syncMode = process.argv.includes('--sync');
+const currentYear = new Date().getFullYear();
 
-const deployablePaths = [
-  'index.html',
-  'about',
-  'contact',
-  'creative',
-  'projects',
+const staticAssetPaths = [
   'css',
   'js',
   'assets',
@@ -21,13 +30,13 @@ const deployablePaths = [
   'apple-touch-icon.png',
 ];
 
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
-}
+const htmlPages = [
+  { path: 'index.html', activePage: 'home' },
+  { path: 'projects/index.html', activePage: 'projects' },
+  { path: 'about/index.html', activePage: 'about' },
+  { path: 'contact/index.html', activePage: 'contact' },
+  { path: 'creative/index.html', activePage: 'creative' },
+];
 
 function assertSafeUrl(url) {
   let parsed;
@@ -74,38 +83,14 @@ function formatRssDate(value) {
   return new Date(ts).toUTCString();
 }
 
-function siteNav(activePage) {
-  const link = (href, label, key) => {
-    const isActive = activePage === key;
-    const activeAttrs = isActive ? ' class="nav-link active" aria-current="page"' : ' class="nav-link"';
-    return `<a href="${href}"${activeAttrs}>${label}</a>`;
-  };
-
-  return `
-      <nav class="site-nav" aria-label="Primary Navigation">
-        ${link('/', 'Home', 'home')}
-        ${link('/projects/', 'Projects', 'projects')}
-        ${link('/blog/', 'Blog', 'blog')}
-        ${link('/creative/', 'Photography', 'creative')}
-        ${link('/about/', 'About', 'about')}
-        ${link('/contact/', 'Contact', 'contact')}
-      </nav>`;
-}
-
-function siteFooter() {
-  return `
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <p class="footer-note">
-        Andrew Ryder
-      </p>
-      <div class="footer-links">
-        <a href="https://github.com/andrewtryder" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.flickr.com/photos/andrewtryder/" target="_blank" rel="noopener">Flickr</a>
-        <a href="mailto:atr@andrewtryder.com">Email</a>
-      </div>
-    </div>
-  </footer>`;
+function transformPageHtml(rawHtml, activePage, year) {
+  let html = rawHtml;
+  html = replaceSlot(html, 'header', renderSiteHeader(activePage));
+  html = replaceSlot(html, 'footer', renderSiteFooter(year));
+  html = replaceSlot(html, 'featured-apps', renderFeaturedApplicationsGrid());
+  html = replaceSlot(html, 'selected-tools', renderSelectedToolsList());
+  html = replaceSlot(html, 'projects-directory', renderProjectsDirectory());
+  return html;
 }
 
 function headMeta({
@@ -113,10 +98,14 @@ function headMeta({
   description,
   canonical,
   ogType = 'website',
+  ogImage = OG_IMAGE,
+  ogImageAlt = OG_IMAGE_ALT,
 }) {
   const safeTitle = escapeHtml(title);
   const safeDescription = escapeHtml(description);
   const safeCanonical = escapeHtml(canonical);
+  const safeOgImage = escapeHtml(ogImage);
+  const safeOgImageAlt = escapeHtml(ogImageAlt);
 
   return `
   <meta charset="utf-8">
@@ -124,10 +113,11 @@ function headMeta({
   <title>${safeTitle}</title>
   <meta name="description" content="${safeDescription}">
   <link rel="canonical" href="${safeCanonical}">
-  <link rel="alternate" type="application/rss+xml" title="Andrew Ryder — Blog" href="/blog/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Andrew Ryder — Technical Notes &amp; Articles" href="/blog/feed.xml">
 
   <!-- Favicon -->
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/brand/atr-favicon.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -138,13 +128,13 @@ function headMeta({
   <meta property="og:type" content="${ogType}">
   <meta property="og:url" content="${safeCanonical}">
   <meta property="og:site_name" content="Andrew Ryder">
-  <meta property="og:image" content="${ogImage}">
+  <meta property="og:image" content="${safeOgImage}">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Andrew Ryder — Software, systems, and practical problem-solving">
+  <meta property="og:image:alt" content="${safeOgImageAlt}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="${ogImage}">
+  <meta name="twitter:image" content="${safeOgImage}">
 
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -154,24 +144,23 @@ function headMeta({
   <link rel="stylesheet" href="/css/style.css">`;
 }
 
-function pageShell({ title, description, canonical, ogType, activePage, mainContent }) {
+function pageShell({ title, description, canonical, ogType, ogImage, ogImageAlt, activePage, mainContent }) {
   return `<!doctype html>
 <html lang="en">
-<head>${headMeta({ title, description, canonical, ogType })}
+<head>${headMeta({ title, description, canonical, ogType, ogImage, ogImageAlt })}
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a href="/" class="site-title" aria-label="Andrew Ryder Home">Andrew Ryder</a>${siteNav(activePage)}
-    </div>
-  </header>
+  ${renderSiteHeader(activePage)}
 
   <main id="main-content">
 ${mainContent}
   </main>
-${siteFooter()}
+
+  ${renderSiteFooter(currentYear)}
+
+  <script src="/js/main.js"></script>
 </body>
 </html>
 `;
@@ -244,9 +233,8 @@ function renderBlogIndex(posts) {
     <section class="blog-index">
       <div class="container">
         <div class="section-header">
-          <span class="label-tech">Writing</span>
-          <h1 class="section-title">Blog</h1>
-          <p class="section-intro">Notes on building software, infrastructure, and domain-specific tools.</p>
+          <h1 class="section-title">Notes on building software</h1>
+          <p class="section-intro">Writing about the problems behind my projects, how I solve them, and what I learn along the way.</p>
         </div>
         <div class="blog-list">
 ${entries || '          <p class="muted">No posts yet.</p>'}
@@ -255,16 +243,17 @@ ${entries || '          <p class="muted">No posts yet.</p>'}
     </section>`;
 
   return pageShell({
-    title: 'Blog — Andrew Ryder',
-    description: 'Essays and notes on software, systems, and practical problem-solving by Andrew Ryder.',
-    canonical: `${siteOrigin}/blog/`,
+    title: 'Notes on Building Software — Andrew Ryder',
+    description:
+      'Writing about the problems behind my projects, how I solve them, and what I learn along the way.',
+    canonical: `${SITE_ORIGIN}/blog/`,
     activePage: 'blog',
     mainContent,
   });
 }
 
 function renderBlogPost(post, posts, index) {
-  const canonical = `${siteOrigin}/blog/${post.slug}/`;
+  const canonical = `${SITE_ORIGIN}/blog/${post.slug}/`;
   const prevPost = posts[index + 1] ?? null;
   const nextPost = posts[index - 1] ?? null;
 
@@ -322,7 +311,7 @@ function renderBlogPost(post, posts, index) {
 function renderBlogFeed(posts) {
   const items = posts
     .map((post) => {
-      const link = `${siteOrigin}/blog/${post.slug}/`;
+      const link = `${SITE_ORIGIN}/blog/${post.slug}/`;
       return `
     <item>
       <title>${escapeHtml(post.title)}</title>
@@ -339,14 +328,54 @@ function renderBlogFeed(posts) {
   return `<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0">
   <channel>
-    <title>Andrew Ryder — Blog</title>
-    <link>${siteOrigin}/blog/</link>
-    <description>Essays and notes on software, systems, and practical problem-solving.</description>
+    <title>Andrew Ryder — Technical Notes &amp; Articles</title>
+    <link>${SITE_ORIGIN}/blog/</link>
+    <description>Engineering notes on software, data pipelines, systems, and practical tools.</description>
     <language>en-us</language>
     <lastBuildDate>${lastBuild}</lastBuildDate>${items}
   </channel>
 </rss>
 `;
+}
+
+async function buildPages() {
+  for (const page of htmlPages) {
+    const srcPath = resolve(root, page.path);
+    const destPath = resolve(output, page.path);
+    const rawHtml = await readFile(srcPath, 'utf8');
+    const rendered = transformPageHtml(rawHtml, page.activePage, currentYear);
+
+    await mkdir(resolve(destPath, '..'), { recursive: true });
+    await writeFile(destPath, rendered, 'utf8');
+
+    if (syncMode && rendered !== rawHtml) {
+      await writeFile(srcPath, rendered, 'utf8');
+    }
+  }
+}
+
+async function buildProjectPages() {
+  let count = 0;
+  for (const id of PROJECT_DETAIL_IDS) {
+    const project = PROJECTS_BY_ID[id];
+    if (!project?.caseStudy) continue;
+
+    const projectDir = resolve(output, 'projects', project.id);
+    await mkdir(projectDir, { recursive: true });
+
+    const html = pageShell({
+      title: `${project.name} — Project Details — Andrew Ryder`,
+      description: project.summary,
+      canonical: `${SITE_ORIGIN}/projects/${project.id}/`,
+      ogType: 'article',
+      activePage: 'projects',
+      mainContent: renderProjectDetailMain(project),
+    });
+
+    await writeFile(resolve(projectDir, 'index.html'), html, 'utf8');
+    count += 1;
+  }
+  console.log(`Generated ${count} project detail page(s) in ${resolve(output, 'projects')}`);
 }
 
 async function buildBlog() {
@@ -370,9 +399,11 @@ async function buildBlog() {
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 await Promise.all(
-  deployablePaths.map((path) => cp(resolve(root, path), resolve(output, path), { recursive: true })),
+  staticAssetPaths.map((path) => cp(resolve(root, path), resolve(output, path), { recursive: true })),
 );
 
+await buildPages();
+await buildProjectPages();
 await buildBlog();
 
-console.log(`Built static site in ${output}`);
+console.log(`Built static site in ${output}${syncMode ? ' (synced root HTML slots)' : ''}`);

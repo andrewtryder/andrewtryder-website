@@ -1,21 +1,27 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Projects — Andrew Ryder</title>
-  <meta name="description" content="Selected software engineering projects, civic web applications, and open-source tools developed by Andrew Ryder.">
+  <title>Applications &amp; Open-Source Projects — Andrew Ryder</title>
+  <meta name="description"
+    content="Independent applications, community and civic platforms, native macOS apps, systems utilities, developer libraries, and Home Assistant integrations built by Andrew Ryder.">
   <link rel="canonical" href="https://www.andrewtryder.com/projects/">
+  <link rel="alternate" type="application/rss+xml" title="Andrew Ryder — Technical Notes &amp; Articles"
+    href="/blog/feed.xml">
 
   <!-- Favicon -->
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/brand/atr-favicon.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Projects — Andrew Ryder">
-  <meta property="og:description" content="Selected software engineering projects, civic web applications, and open-source tools developed by Andrew Ryder.">
+  <meta property="og:title" content="Applications &amp; Open-Source Projects — Andrew Ryder">
+  <meta property="og:description"
+    content="Independent applications, community and civic platforms, native macOS apps, systems utilities, developer libraries, and Home Assistant integrations built by Andrew Ryder.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.andrewtryder.com/projects/">
   <meta property="og:site_name" content="Andrew Ryder">
@@ -23,482 +29,616 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Andrew Ryder — Software, systems, and practical problem-solving">
+  <meta property="og:image:alt" content="Andrew Ryder — Building useful software. Supporting meaningful work.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.andrewtryder.com/assets/images/og-andrew-ryder.jpg">
 
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="/css/style.css">
 </head>
+
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <header class="site-header">
+  <!-- site:header:start -->
+<header class="site-header">
     <div class="container nav-wrap">
-      <a href="/" class="site-title" aria-label="Andrew Ryder Home">Andrew Ryder</a>
-      <nav class="site-nav" aria-label="Primary Navigation">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/projects/" class="nav-link active" aria-current="page">Projects</a>
-        <a href="/blog/" class="nav-link">Blog</a>
-        <a href="/creative/" class="nav-link">Photography</a>
-        <a href="/about/" class="nav-link">About</a>
-        <a href="/contact/" class="nav-link">Contact</a>
+      <a href="/" class="brand-lockup brand-lockup--header">
+        <img src="/assets/brand/atr-monogram-positive.svg" alt="" width="34" height="23" class="brand-lockup__mark" decoding="async">
+        <span class="brand-lockup__name">Andrew Ryder</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          type="button"
+          class="nav-toggle"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+          aria-expanded="false"
+        >
+          <svg class="nav-toggle-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="2" y1="4" x2="14" y2="4"></line>
+            <line x1="2" y1="8" x2="14" y2="8"></line>
+            <line x1="2" y1="12" x2="14" y2="12"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/projects/" class="nav-link active" aria-current="page">Projects</a></li>
+          <li><a href="/about/" class="nav-link">About</a></li>
+          <li><a href="/blog/" class="nav-link">Blog</a></li>
+          <li><a href="/creative/" class="nav-link">Photography</a></li>
+          <li><a href="/contact/" class="nav-link nav-link--cta">Work with me</a></li>
+        </ul>
       </nav>
     </div>
   </header>
+<!-- site:header:end -->
 
   <main id="main-content">
     <section>
       <div class="container">
         <div class="section-header">
-          <span class="label-tech">Portfolio &middot; Engineering</span>
+          <p class="section-eyebrow">Applications &amp; open-source directory</p>
           <h1 class="section-title">Projects</h1>
           <p class="section-intro">
-            A selection of independently engineered applications, systems utilities, and open-source tools built to solve practical real-world problems.
+            Most of the things I build start with a problem. Sometimes it's information that's difficult to find.
+            Sometimes it's a repetitive task that could be automated, a device that doesn't work with existing software,
+            or a tool that simply doesn't exist yet.
           </p>
-        </div>
-
-        <!-- Primary Featured Applications -->
-        <div style="margin-top: 2.5rem;">
-          <h2 class="section-title">Featured Applications</h2>
-          <p class="muted" style="margin-bottom: 1.5rem;">Three independent full-stack projects built on modern edge infrastructure.</p>
-
-          <div class="selected-work-grid">
-            <!-- PoaIndex -->
-            <a class="project-card" href="https://www.poaindex.com/" data-modal-target="modal-poaindex" aria-haspopup="dialog">
-              <div class="project-card-header">
-                <h3 class="project-card-title">
-                  PoaIndex
-                </h3>
-                <p class="project-card-description">
-                  Making historical turfgrass trial research easier to compare, with cultivar recommendations grounded in local and regional evidence.
-                </p>
-              </div>
-              <div class="project-card-footer">
-                <span class="card-action-link">Learn more <span class="visually-hidden">about PoaIndex</span> &rarr;</span>
-              </div>
-            </a>
-
-            <!-- NH Fuel Watch -->
-            <a class="project-card" href="https://nhfuelwatch.com/" data-modal-target="modal-nhfuelwatch" aria-haspopup="dialog">
-              <div class="project-card-header">
-                <h3 class="project-card-title">
-                  NH Fuel Watch
-                </h3>
-                <p class="project-card-description">
-                  Helping New Hampshire residents discover heating-fuel providers, compare publicly posted oil and propane prices, and explore historical trends.
-                </p>
-              </div>
-              <div class="project-card-footer">
-                <span class="card-action-link">Learn more <span class="visually-hidden">about NH Fuel Watch</span> &rarr;</span>
-              </div>
-            </a>
-
-            <a class="project-card" href="https://granite-state-catholic.pages.dev/" data-modal-target="modal-granite-state-catholic" aria-haspopup="dialog">
-              <div class="project-card-header">
-                <h3 class="project-card-title">
-                  Granite State Catholic
-                </h3>
-                <p class="project-card-description">
-                  Statewide New Hampshire parish events gathered from weekly bulletins&mdash;directory, calendar, and parish map in one public site.
-                </p>
-              </div>
-              <div class="project-card-footer">
-                <span class="card-action-link">Learn more <span class="visually-hidden">about Granite State Catholic</span> &rarr;</span>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <!-- Public & Open Source Projects -->
-        <div style="margin-top: 4.5rem;">
-          <div class="section-header" style="margin-bottom: 2rem;">
-            <span class="label-tech">Open Source Tools</span>
-            <h2 class="section-title">Public Tools &amp; Libraries</h2>
-            <p class="muted">Compact, single-purpose software developed with minimal dependencies and direct hardware integration.</p>
-          </div>
-
-          <div class="compact-project-list">
-            <!-- NetWatcher for UniFi -->
-            <article class="compact-project-item">
-              <div class="compact-project-header">
-                <h3 class="compact-project-title">NetWatcher for UniFi</h3>
-                <div class="compact-project-links">
-                  <a href="https://github.com/andrewtryder/unifi-netwatcher" target="_blank" rel="noopener">GitHub &rarr;</a>
-                </div>
-              </div>
-              <p class="compact-project-desc">
-                A lightweight unknown-device monitor for UniFi network controllers. Features a local Web dashboard, SQLite historical logging, an intuitive approval workflow to trust or ignore newly detected MAC addresses, and pluggable alerts for Pushover and generic webhooks. Packaged as a secure, non-root single-container deployment.
-              </p>
-            </article>
-
-            <!-- SNHU Tools -->
-            <article class="compact-project-item">
-              <div class="compact-project-header">
-                <h3 class="compact-project-title">SNHU Tools</h3>
-                <div class="compact-project-links">
-                  <a href="https://snhu-tools.vercel.app" target="_blank" rel="noopener">Live Site &rarr;</a>
-                  <a href="https://github.com/andrewtryder/snhu-tools" target="_blank" rel="noopener">GitHub &rarr;</a>
-                </div>
-              </div>
-              <p class="compact-project-desc">
-                An unofficial interactive academic planning suite for Southern New Hampshire University students. Unifies interactive degree prerequisite visualization, course dependency graph rendering, and transfer equivalency lookups using Next.js, React Flow, TypeScript, and PostgreSQL.
-              </p>
-            </article>
-
-            <!-- CyberPower UPS -->
-            <article class="compact-project-item">
-              <div class="compact-project-header">
-                <h3 class="compact-project-title">CyberPower UPS</h3>
-                <div class="compact-project-links">
-                  <a href="https://github.com/andrewtryder/cyberpower-ups" target="_blank" rel="noopener">GitHub &rarr;</a>
-                </div>
-              </div>
-              <p class="compact-project-desc">
-                A modern C++17 library and command-line utility (<code>cpups</code>) for communicating directly with CyberPower UPS devices over USB HID and serial. Created by reverse-engineering vendor driver protocols to provide a native Apple Silicon / arm64 binary without Rosetta translation overhead or proprietary runtime dependencies.
-              </p>
-            </article>
-
-            <!-- DockNet -->
-            <article class="compact-project-item">
-              <div class="compact-project-header">
-                <h3 class="compact-project-title">DockNet</h3>
-                <div class="compact-project-links">
-                  <a href="https://github.com/andrewtryder/docknet" target="_blank" rel="noopener">GitHub &rarr;</a>
-                </div>
-              </div>
-              <p class="compact-project-desc">
-                A native Swift macOS menu bar utility for observing physical Ethernet and Wi-Fi network failover. Quietly tracks network adapter state changes and delivers optional notifications while leaving system routing tables, Wi-Fi radios, and VPN/Tailscale overlays entirely unperturbed.
-              </p>
-            </article>
-
-            <article class="compact-project-item">
-              <div class="compact-project-header">
-                <h3 class="compact-project-title">BJ's Gas</h3>
-                <div class="compact-project-links">
-                  <a href="https://bjsgas.andrewtryder.com" target="_blank" rel="noopener">Live Site &rarr;</a>
-                  <a href="https://github.com/andrewtryder/bjs-gas" target="_blank" rel="noopener">GitHub &rarr;</a>
-                </div>
-              </div>
-              <p class="compact-project-desc">
-                Tracks BJ's Wholesale Club fuel prices with historical charts and alerts, built for quick comparison across club locations.
-              </p>
-            </article>
-
-            <article class="compact-project-item">
-              <div class="compact-project-header">
-                <h3 class="compact-project-title">Plex Cast Bridge</h3>
-                <div class="compact-project-links">
-                  <a href="https://github.com/andrewtryder/plex-cast-bridge" target="_blank" rel="noopener">GitHub &rarr;</a>
-                </div>
-              </div>
-              <p class="compact-project-desc">
-                Self-hosted Plex music streaming for Google Home and Chromecast speakers, with Gemini-powered radio, voice control, and a Docker web dashboard.
-              </p>
-            </article>
-
-            <article class="compact-project-item">
-              <div class="compact-project-header">
-                <h3 class="compact-project-title">Catholic Mass Readings</h3>
-                <div class="compact-project-links">
-                  <a href="https://github.com/andrewtryder/catholic-mass-readings" target="_blank" rel="noopener">GitHub &rarr;</a>
-                </div>
-              </div>
-              <p class="compact-project-desc">
-                TypeScript library and CLI for fetching structured Catholic daily Mass readings from the United States Conference of Catholic Bishops (USCCB), with typed citations and feed parsing.
-              </p>
-            </article>
-
-            <article class="compact-project-item">
-              <div class="compact-project-header">
-                <h3 class="compact-project-title">Hero Health (Python)</h3>
-                <div class="compact-project-links">
-                  <a href="https://github.com/andrewtryder/py-herohealth" target="_blank" rel="noopener">GitHub &rarr;</a>
-                </div>
-              </div>
-              <p class="compact-project-desc">
-                Unofficial Python SDK and CLI for the Hero Health smart medication dispenser and HeroConnect cloud API, published on PyPI as <code>herohealth</code>.
-              </p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="home-assistant">
-      <div class="container">
-        <div class="section-header">
-          <span class="label-tech">Ecosystem &middot; Home Assistant Community Store (HACS)</span>
-          <h2 class="section-title">Home Assistant Integrations</h2>
           <p class="section-intro">
-            A complete index of custom Home Assistant integrations I have authored and published. Each component bridges real-world devices, utilities, and communication services into local smart home dashboards and automations.
+            These are the applications, utilities, libraries, and integrations I've developed to solve those problems.
+            Some run as public websites, others operate as automated or private backend systems, and many of the tools
+            and integrations are open source.
           </p>
         </div>
 
-        <details class="ha-index-details">
-          <summary>Show the full integration index</summary>
-          <table class="ha-index-table" aria-label="Complete Collection of Home Assistant Integrations">
-          <thead>
-            <tr>
-              <th>Integration</th>
-              <th>Functional Description</th>
-              <th>Source</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="ha-row">
-              <td class="ha-cell-name"><span class="ha-name">eBay</span></td>
-              <td class="ha-cell-desc">Read-only activity monitor exposing watched items, bidding activity, active listings, seller operational metrics, and account health via sensors, events, and calendar entities.</td>
-              <td class="ha-cell-link"><a href="https://github.com/andrewtryder/ha-ebay" target="_blank" rel="noopener">GitHub &rarr;</a></td>
-            </tr>
-            <tr class="ha-row">
-              <td class="ha-cell-name"><span class="ha-name">EcoWater Cloud</span></td>
-              <td class="ha-cell-desc">Asynchronous integration for EcoWater cloud-connected water softeners and treatment systems, monitoring daily water consumption, salt level status, and device operational telemetry.</td>
-              <td class="ha-cell-link"><a href="https://github.com/andrewtryder/ha-ecowater-cloud" target="_blank" rel="noopener">GitHub &rarr;</a></td>
-            </tr>
-            <tr class="ha-row">
-              <td class="ha-cell-name"><span class="ha-name">Eversource Rates</span></td>
-              <td class="ha-cell-desc">Retrieves public Eversource electricity tariffs to provide live USD/kWh rates for the Home Assistant Energy dashboard, with optional monitoring of municipal-level electrical outage reports.</td>
-              <td class="ha-cell-link"><a href="https://github.com/andrewtryder/ha-eversource" target="_blank" rel="noopener">GitHub &rarr;</a></td>
-            </tr>
-            <tr class="ha-row">
-              <td class="ha-cell-name"><span class="ha-name">Hero Health</span></td>
-              <td class="ha-cell-desc">Home Assistant integration for the Hero smart medication dispenser, tracking schedule adherence, doses taken and missed, refill reminders, and cartridge pill levels.</td>
-              <td class="ha-cell-link"><a href="https://github.com/andrewtryder/ha-herohealth" target="_blank" rel="noopener">GitHub &rarr;</a></td>
-            </tr>
-            <tr class="ha-row">
-              <td class="ha-cell-name"><span class="ha-name">iGuardStove</span></td>
-              <td class="ha-cell-desc">Monitors iGuardStove / iGuardFire status, temperature, lockout state, and activity events. Optional Master Lock control is disabled by default; remote unlock requires a separate explicit setting.</td>
-              <td class="ha-cell-link"><a href="https://github.com/andrewtryder/ha-iguardstove" target="_blank" rel="noopener">GitHub &rarr;</a></td>
-            </tr>
-            <tr class="ha-row">
-              <td class="ha-cell-name"><span class="ha-name">Smart Oil Gauge</span></td>
-              <td class="ha-cell-desc">Connects heating oil storage tanks to Home Assistant via Connected Consumer Fuel web services, exposing gallons remaining, tank percentage, daily burn rates, and runout projections.</td>
-              <td class="ha-cell-link"><a href="https://github.com/andrewtryder/ha-smart-oil-gauge" target="_blank" rel="noopener">GitHub &rarr;</a></td>
-            </tr>
-            <tr class="ha-row">
-              <td class="ha-cell-name"><span class="ha-name">SunsetHue</span></td>
-              <td class="ha-cell-desc">Integrates with the SunsetHue developer API to provide multi-day sunrise and sunset quality predictions, cloud coverage metrics, event azimuth, and golden/blue hour periods.</td>
-              <td class="ha-cell-link"><a href="https://github.com/andrewtryder/ha-sunsethue" target="_blank" rel="noopener">GitHub &rarr;</a></td>
-            </tr>
-            <tr class="ha-row">
-              <td class="ha-cell-name"><span class="ha-name">USCCB Daily Readings</span></td>
-              <td class="ha-cell-desc">Daily Mass reading citations from the official USCCB English RSS feed, with optional full-text attributes and midnight refresh until today&rsquo;s readings appear.</td>
-              <td class="ha-cell-link"><a href="https://github.com/andrewtryder/ha-usccb-daily-readings" target="_blank" rel="noopener">GitHub &rarr;</a></td>
-            </tr>
-            <tr class="ha-row">
-              <td class="ha-cell-name"><span class="ha-name">VoIP.ms</span></td>
-              <td class="ha-cell-desc">Comprehensive integration for VoIP.ms accounts, providing balance sensors, SIP registration binary sensors, inbound SMS webhook event triggers, and an outbound SMS service.</td>
-              <td class="ha-cell-link"><a href="https://github.com/andrewtryder/ha-voipms" target="_blank" rel="noopener">GitHub &rarr;</a></td>
-            </tr>
-            <tr class="ha-row">
-              <td class="ha-cell-name"><span class="ha-name">Xfinity</span></td>
-              <td class="ha-cell-desc">Unofficial integration for service outages, scheduled maintenance, monthly internet usage, and current billing details for one residential Xfinity account.</td>
-              <td class="ha-cell-link"><a href="https://github.com/andrewtryder/ha-xfinity" target="_blank" rel="noopener">GitHub &rarr;</a></td>
-            </tr>
-          </tbody>
-        </table>
+        <!-- site:projects-directory:start -->
+<nav class="category-nav" aria-label="Project categories">
+          <a href="#community-civic" class="category-nav-link">Community and civic applications</a>
+          <a href="#research-information" class="category-nav-link">Research and information applications</a>
+          <a href="#publishing-creative" class="category-nav-link">Publishing and creative applications</a>
+          <a href="#native-macos" class="category-nav-link">Native macOS applications</a>
+          <a href="#systems-infrastructure" class="category-nav-link">Systems and infrastructure</a>
+          <a href="#automation-productivity" class="category-nav-link">Automation and productivity</a>
+          <a href="#home-assistant" class="category-nav-link">Home Assistant integrations</a>
+          <a href="#developer-libraries" class="category-nav-link">Developer libraries</a>
+        </nav>
 
-        <div class="editorial-note ha-editorial-note">
-          <p>
-            <strong>Maintenance:</strong> These are open-source custom integrations, each maintained in its own public repository with documentation and installation guidance.
-          </p>
-        </div>
-        </details>
+        <section id="community-civic" class="project-category">
+          <div class="section-header section-header--compact">
+            <h2 class="section-title">Community and civic applications</h2>
+            <p class="section-intro">Independent applications that collect, organize, and publish local civic, parish, community, and household information.</p>
+          </div>
+          <div class="directory-list">
+            <article class="directory-item directory-item--major">
+              <div class="directory-item-header">
+                <div>
+                  <h3 class="directory-item-title">Granite State Catholic</h3>
+                  <p class="directory-item-meta">Web application</p>
+                </div>
+                <div class="directory-item-links">
+                  <a href="https://granite-state-catholic.pages.dev/" class="directory-action-link directory-action-link--primary" target="_blank" rel="noopener">Visit application <span aria-hidden="true">&rarr;</span></a>
+                  <a href="/projects/granite-state-catholic/" class="directory-action-link">View project details <span class="visually-hidden">for Granite State Catholic</span> <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+              <p class="directory-item-headline">Discover parish events across New Hampshire.</p>
+              <p class="directory-item-desc">Find parish events across New Hampshire without opening dozens of individual church bulletins. Brings weekly parish events, community activities, and special Masses into a searchable calendar, directory, and parish map.</p>
+            </article>
+            <article class="directory-item directory-item--major">
+              <div class="directory-item-header">
+                <div>
+                  <h3 class="directory-item-title">NH Kids Events</h3>
+                  <p class="directory-item-meta">Community web application</p>
+                </div>
+                <div class="directory-item-links">
+                  <a href="/projects/nh-kids-events/" class="directory-action-link directory-action-link--primary">View project details <span class="visually-hidden">for NH Kids Events</span> <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+              <p class="directory-item-headline">Find things to do with your kids across New Hampshire.</p>
+              <p class="directory-item-desc">Collects children’s programs and family activities from New Hampshire libraries, town recreation departments, museums, farms, and community organizations into one calendar organized by age group, activity type, and registration requirements.</p>
+            </article>
+            <article class="directory-item directory-item--major">
+              <div class="directory-item-header">
+                <div>
+                  <h3 class="directory-item-title">Muni Monitor</h3>
+                  <p class="directory-item-meta">Private application</p>
+                </div>
+                <div class="directory-item-links">
+                  <a href="/projects/muni-monitor/" class="directory-action-link directory-action-link--primary">View project details <span class="visually-hidden">for Muni Monitor</span> <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+              <p class="directory-item-headline">Making local government easier to follow.</p>
+              <p class="directory-item-desc">Monitors configured New Hampshire municipalities across the public meeting lifecycle—from upcoming agendas and broadcast recordings to official published minutes—generating structured AI-assisted summaries and isolated town-specific updates. Private application with a full technical case study.</p>
+            </article>
+            <article class="directory-item directory-item--major">
+              <div class="directory-item-header">
+                <div>
+                  <h3 class="directory-item-title">NH Fuel Watch</h3>
+                  <p class="directory-item-meta">Web application</p>
+                </div>
+                <div class="directory-item-links">
+                  <a href="https://nhfuelwatch.com/" class="directory-action-link directory-action-link--primary" target="_blank" rel="noopener">Visit application <span aria-hidden="true">&rarr;</span></a>
+                  <a href="/projects/nh-fuel-watch/" class="directory-action-link">View project details <span class="visually-hidden">for NH Fuel Watch</span> <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+              <p class="directory-item-headline">Compare heating fuel prices across New Hampshire.</p>
+              <p class="directory-item-desc">Compare publicly posted #2 heating oil and propane cash prices across New Hampshire. Discover providers by town, view historical price trends, and check the source link and observation date for every listing.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="research-information" class="project-category">
+          <div class="section-header section-header--compact">
+            <h2 class="section-title">Research and information applications</h2>
+            <p class="section-intro">Data-driven tools that structure public research, academic catalogs, and regional pricing into practical lookup resources.</p>
+          </div>
+          <div class="directory-list">
+            <article class="directory-item directory-item--major">
+              <div class="directory-item-header">
+                <div>
+                  <h3 class="directory-item-title">PoaIndex</h3>
+                  <p class="directory-item-meta">Research web application</p>
+                </div>
+                <div class="directory-item-links">
+                  <a href="https://www.poaindex.com/" class="directory-action-link directory-action-link--primary" target="_blank" rel="noopener">Visit application <span aria-hidden="true">&rarr;</span></a>
+                  <a href="/blog/how-i-built-poaindex/" class="directory-action-link">Read engineering notes <span aria-hidden="true">&rarr;</span></a>
+                  <a href="/projects/poaindex/" class="directory-action-link">View project details <span class="visually-hidden">for PoaIndex</span> <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+              <p class="directory-item-headline">Find grass varieties backed by regional research.</p>
+              <p class="directory-item-desc">Turn decades of published National Turfgrass Evaluation Program (NTEP) trials into searchable, ZIP-relevant cultivar comparisons within each grass species.</p>
+            </article>
+            <article class="directory-item">
+              <div class="directory-item-header">
+                <div>
+                  <h3 class="directory-item-title">SNHU Tools</h3>
+                </div>
+                <div class="directory-item-links">
+                  <a href="https://snhu-tools.vercel.app" class="directory-action-link directory-action-link--primary" target="_blank" rel="noopener">Visit application <span aria-hidden="true">&rarr;</span></a>
+                  <a href="https://github.com/andrewtryder/snhu-tools" class="directory-action-link" target="_blank" rel="noopener">View source code <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+              <p class="directory-item-headline">Plan your degree with clearer visibility into prerequisites and transfer options.</p>
+              <p class="directory-item-desc">Turns published Southern New Hampshire University catalog data into interactive degree maps, course dependency graphs, and transfer equivalency lookups. Unofficial independent student resource; confirm plans with an academic advisor.</p>
+            </article>
+            <article class="directory-item">
+              <div class="directory-item-header">
+                <div>
+                  <h3 class="directory-item-title">BJ's Gas Prices</h3>
+                </div>
+                <div class="directory-item-links">
+                  <a href="https://bjsgas.andrewtryder.com" class="directory-action-link directory-action-link--primary" target="_blank" rel="noopener">Visit application <span aria-hidden="true">&rarr;</span></a>
+                  <a href="https://github.com/andrewtryder/bjs-gas" class="directory-action-link" target="_blank" rel="noopener">View source code <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+              <p class="directory-item-headline">Compare publicly available gas prices across BJ's Wholesale Club locations.</p>
+              <p class="directory-item-desc">Explore station locations on a map, compare current fuel prices across clubs, and review historical price trends collected roughly every two hours. Independent project, not affiliated with BJ’s Wholesale Club.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="publishing-creative" class="project-category">
+          <div class="section-header section-header--compact">
+            <h2 class="section-title">Publishing and creative applications</h2>
+            <p class="section-intro">Automated publishing pipelines, photography catalog systems, and forecast tools supporting creative and devotional work.</p>
+          </div>
+          <div class="directory-list">
+            <article class="directory-item directory-item--major">
+              <div class="directory-item-header">
+                <div>
+                  <h3 class="directory-item-title">Esoteric Vernacular</h3>
+                  <p class="directory-item-meta">Automated publishing web application</p>
+                </div>
+                <div class="directory-item-links">
+                  <a href="https://www.esotericvernacular.com/" class="directory-action-link directory-action-link--primary" target="_blank" rel="noopener">Visit website <span aria-hidden="true">&rarr;</span></a>
+                  <a href="/projects/esoteric-vernacular/" class="directory-action-link">View project details <span class="visually-hidden">for Esoteric Vernacular</span> <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+              <p class="directory-item-headline">A daily moment of Scripture and reflection.</p>
+              <p class="directory-item-desc">An automated daily devotional publishing system that selects Scripture passages and nature photography from Google Drive, generates AI devotional reflections with Gemini, optimizes responsive imagery, and publishes daily entries with a searchable archive and random discovery.</p>
+            </article>
+            <article class="directory-item">
+              <div class="directory-item-header">
+                <div>
+                  <h3 class="directory-item-title">Google Drive Photo Portfolio</h3>
+                </div>
+                <div class="directory-item-links">
+                  <a href="https://github.com/andrewtryder/gdrive-portfolio" class="directory-action-link directory-action-link--primary" target="_blank" rel="noopener">View source code <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+              <p class="directory-item-headline">Turn a Google Drive folder into a searchable, web-ready photo catalog.</p>
+              <p class="directory-item-desc">Uses Google Drive <code>appProperties</code> as the metadata source of truth for tags, sort order, and collections, caches the catalog in Cloudflare D1, processes derivative renders asynchronously via Cloudflare Queues, and stores assets in R2 behind a REST API and React admin UI.</p>
+            </article>
+            <article class="directory-item">
+              <div class="directory-item-header">
+                <div>
+                  <h3 class="directory-item-title">SunsetHue Helper</h3>
+                </div>
+                <div class="directory-item-links">
+                  <a href="https://andrewtryder.github.io/sunsethue-helper/" class="directory-action-link directory-action-link--primary" target="_blank" rel="noopener">View static demo <span aria-hidden="true">&rarr;</span></a>
+                  <a href="https://github.com/andrewtryder/sunsethue-helper" class="directory-action-link" target="_blank" rel="noopener">View source code <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+              <p class="directory-item-headline">Receive sunrise and sunset quality forecasts without checking manually every day.</p>
+              <p class="directory-item-desc">Self-deployable, single-user application on Cloudflare Pages, Workers, D1, Secrets Store, and Access that runs scheduled forecast checks and sends digests or threshold alerts via email, browser push, webhook, and Pushover.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="native-macos" class="project-category">
+          <div class="section-header section-header--compact">
+            <h2 class="section-title">Native macOS applications</h2>
+            <p class="section-intro">Focused Swift desktop and menu-bar utilities designed for privacy, low overhead, and native macOS behavior.</p>
+          </div>
+          <div class="directory-list">
+            <article class="directory-item">
+              <div class="directory-item-header">
+                <div>
+                  <h3 class="directory-item-title">Bond Scanner</h3>
+                  <p class="directory-item-meta">macOS application · MIT</p>
+                </div>
+                <div class="directory-item-links">
+                  <a href="https://github.com/andrewtryder/bondscanner-macos" class="directory-action-link directory-action-link--primary" target="_blank" rel="noopener">View source code <span aria-hidden="true">&rarr;</span></a>
+                  <a href="/projects/bond-scanner/" class="directory-action-link">View project details <span class="visually-hidden">for Bond Scanner</span> <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+              <p class="directory-item-headline">Digitize paper savings bonds privately on your Mac.</p>
+              <p class="directory-item-desc">Digitize U.S. Series E, EE, and I paper savings bonds using a Mac webcam or iPhone Continuity Camera. Extracts series, denomination, serial numbers, and issue dates with Apple Vision OCR and stores everything locally in SQLite with CSV and JSON exports.</p>
+            </article>
+            <article class="directory-item">
+              <div class="directory-item-header">
+                <div>
+                  <h3 class="directory-item-title">SunsetHue for macOS</h3>
+                  <p class="directory-item-meta">macOS application · MIT</p>
+                </div>
+                <div class="directory-item-links">
+                  <a href="https://github.com/andrewtryder/sunsethue-macos/releases/latest" class="directory-action-link directory-action-link--primary" target="_blank" rel="noopener">Download for macOS <span aria-hidden="true">&rarr;</span></a>
+                  <a href="https://github.com/andrewtryder/sunsethue-macos" class="directory-action-link" target="_blank" rel="noopener">View source code <span aria-hidden="true">&rarr;</span></a>
+                  <a href="/projects/sunsethue-macos/" class="directory-action-link">View project details <span class="visually-hidden">for SunsetHue for macOS</span> <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+              <p class="directory-item-headline">Know when the light is worth heading out for.</p>
+              <p class="directory-item-desc">Unofficial native macOS menu-bar and multi-day forecast app for SunsetHue. Track sunrise and sunset quality scores, cloud layers, and golden/blue hour windows across saved locations with configurable threshold alerts and Keychain API key storage.</p>
+            </article>
+            <article class="directory-item">
+              <div class="directory-item-header">
+                <div>
+                  <h3 class="directory-item-title">DockNet</h3>
+                  <p class="directory-item-meta">macOS utility</p>
+                </div>
+                <div class="directory-item-links">
+                  <a href="https://github.com/andrewtryder/docknet/releases/latest" class="directory-action-link directory-action-link--primary" target="_blank" rel="noopener">Download for macOS <span aria-hidden="true">&rarr;</span></a>
+                  <a href="https://github.com/andrewtryder/docknet" class="directory-action-link" target="_blank" rel="noopener">View source code <span aria-hidden="true">&rarr;</span></a>
+                  <a href="/projects/docknet/" class="directory-action-link">View project details <span class="visually-hidden">for DockNet</span> <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+              <p class="directory-item-headline">Know whether your Mac is using Ethernet or Wi-Fi.</p>
+              <p class="directory-item-desc">Native Swift macOS menu bar utility that reports your active physical Ethernet or Wi-Fi connection and optionally notifies you on hardware switches, while leaving macOS routing, Wi-Fi, and VPN/Tailscale overlays completely untouched.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="systems-infrastructure" class="project-category">
+          <div class="section-header section-header--compact">
+            <h2 class="section-title">Systems and infrastructure</h2>
+            <p class="section-intro">Self-hosted monitoring tools, network utilities, and direct hardware integrations.</p>
+          </div>
+          <div class="directory-list">
+            <article class="directory-item">
+              <div class="directory-item-header">
+                <div>
+                  <h3 class="directory-item-title">NetWatcher for UniFi</h3>
+                  <p class="directory-item-meta">Self-hosted · Docker · MIT</p>
+                </div>
+                <div class="directory-item-links">
+                  <a href="https://github.com/andrewtryder/unifi-netwatcher" class="directory-action-link directory-action-link--primary" target="_blank" rel="noopener">View source code <span aria-hidden="true">&rarr;</span></a>
+                  <a href="/projects/netwatcher-unifi/" class="directory-action-link">View project details <span class="visually-hidden">for NetWatcher for UniFi</span> <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+              <p class="directory-item-headline">Know when unfamiliar devices appear on your network.</p>
+              <p class="directory-item-desc">Self-hosted dashboard and alert monitor for UniFi Network controllers. Track new MAC addresses, keep a local SQLite history of connections and Wi-Fi roaming, trust or ignore known devices, and send Pushover or webhook notifications.</p>
+            </article>
+            <article class="directory-item">
+              <div class="directory-item-header">
+                <div>
+                  <h3 class="directory-item-title">UniFi Protect Assistant</h3>
+                </div>
+                <div class="directory-item-links">
+                  <a href="https://github.com/andrewtryder/unifi-protect-assistant" class="directory-action-link directory-action-link--primary" target="_blank" rel="noopener">View source code <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+              <p class="directory-item-headline">Organize UniFi Protect events into a private dashboard with reporting and diagnostics.</p>
+              <p class="directory-item-desc">Receives authenticated UniFi Protect alarm webhooks (<code>X-Webhook-Secret</code>), stores normalized face and optional license-plate events in Cloudflare D1, tracks presence-session history, and gates the dashboard behind Cloudflare Access with scheduled retention cleanup.</p>
+            </article>
+            <article class="directory-item">
+              <div class="directory-item-header">
+                <div>
+                  <h3 class="directory-item-title">CyberPower UPS</h3>
+                  <p class="directory-item-meta">C++17 library &amp; CLI · MIT</p>
+                </div>
+                <div class="directory-item-links">
+                  <a href="https://github.com/andrewtryder/cyberpower-ups" class="directory-action-link directory-action-link--primary" target="_blank" rel="noopener">View source code <span aria-hidden="true">&rarr;</span></a>
+                  <a href="/projects/cyberpower-ups/" class="directory-action-link">View project details <span class="visually-hidden">for CyberPower UPS</span> <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+              <p class="directory-item-headline">Communicate directly with supported CyberPower UPS hardware without legacy vendor software.</p>
+              <p class="directory-item-desc">Modern C++17 library, C API, and <code>cpups</code> command-line tool for reading CyberPower UPS telemetry over USB HID and serial without PowerPanel’s legacy x86_64 driver.</p>
+            </article>
+            <article class="directory-item">
+              <div class="directory-item-header">
+                <div>
+                  <h3 class="directory-item-title">Plex Cast Bridge</h3>
+                </div>
+                <div class="directory-item-links">
+                  <a href="https://github.com/andrewtryder/plex-cast-bridge" class="directory-action-link directory-action-link--primary" target="_blank" rel="noopener">View source code <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+              <p class="directory-item-headline">Play music from your own Plex library on Google Home and Chromecast speakers.</p>
+              <p class="directory-item-desc">Self-hosted Docker web app for browsing a Plex music library and streaming to Google Home, Nest, and Chromecast speakers without Home Assistant. Includes optional Gemini-powered radio mixes and optional Google Home voice playback controls (pause/next) via your own Google Cloud project.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="automation-productivity" class="project-category">
+          <div class="section-header section-header--compact">
+            <h2 class="section-title">Automation and productivity</h2>
+            <p class="section-intro">Focused utilities and scheduled workflows that cut down on repetitive manual checks.</p>
+          </div>
+          <div class="directory-list">
+            <article class="directory-item">
+              <div class="directory-item-header">
+                <div>
+                  <h3 class="directory-item-title">Car Part Watcher</h3>
+                </div>
+                <div class="directory-item-links">
+                  <a href="https://github.com/andrewtryder/car-part-watcher" class="directory-action-link directory-action-link--primary" target="_blank" rel="noopener">View source code <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+              <p class="directory-item-headline">Stop repeating the same searches for used vehicle parts.</p>
+              <p class="directory-item-desc">Deno-powered operations console with a React and Vite web UI that runs saved Car-Part searches on a schedule using browser automation, reconciles inventory in PostgreSQL, and sends notifications when new or changed listings appear.</p>
+            </article>
+            <article class="directory-item">
+              <div class="directory-item-header">
+                <div>
+                  <h3 class="directory-item-title">Telegram Financial Bot</h3>
+                </div>
+                <div class="directory-item-links">
+                  <a href="https://github.com/andrewtryder/telegram-finance-bot" class="directory-action-link directory-action-link--primary" target="_blank" rel="noopener">View source code <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+              <p class="directory-item-headline">Look up stock quotes, indices, crypto, and charts directly in Telegram.</p>
+              <p class="directory-item-desc">Lightweight, stateless Python Telegram bot (running on Cloudflare Workers Python or Docker/Railway) for regular and extended-hours stock quotes, market indices, crypto quotes, company fundamentals, and PNG price charts without requiring a database.</p>
+            </article>
+            <article class="directory-item">
+              <div class="directory-item-header">
+                <div>
+                  <h3 class="directory-item-title">Delete Facebook Messages</h3>
+                </div>
+                <div class="directory-item-links">
+                  <a href="https://github.com/andrewtryder/chrome-delete-facebook-messages/releases/latest" class="directory-action-link directory-action-link--primary" target="_blank" rel="noopener">Download release <span aria-hidden="true">&rarr;</span></a>
+                  <a href="https://github.com/andrewtryder/chrome-delete-facebook-messages" class="directory-action-link" target="_blank" rel="noopener">View source code <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+              <p class="directory-item-headline">Manage Facebook Messenger conversations locally from your browser.</p>
+              <p class="directory-item-desc">Manifest V3 Chrome extension for archiving, restoring, or permanently deleting Messenger and Marketplace conversations in bulk. Includes a dry-run preview mode, run limits, and explicit confirmation before permanent deletion.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="home-assistant" class="project-category">
+          <div class="section-header section-header--compact">
+            <p class="section-eyebrow">Home Assistant · Custom integrations</p>
+            <h2 class="section-title">Home Assistant integrations</h2>
+            <p class="ha-subheadline">Connect more of your devices and services.</p>
+            <p class="section-intro">
+              Many useful devices and online services operate within their own applications, making it difficult to monitor them together or include them in existing automations. I build Home Assistant integrations that bring their information and capabilities into a common platform across household hardware, heating and electricity, water treatment, communications, and online services.
+            </p>
+          </div>
+
+          <div class="ha-grid">
+            <article class="ha-card">
+              <div class="ha-card-header">
+                <h3 class="ha-card-title">Smart Oil Gauge</h3>
+                <span class="ha-card-meta">MIT</span>
+              </div>
+              <p class="ha-card-desc">Track heating oil tank levels, estimated daily consumption, refills, and projected runout dates in Home Assistant.</p>
+              <div class="ha-card-links">
+                <a href="https://github.com/andrewtryder/ha-smart-oil-gauge" target="_blank" rel="noopener">Repository &amp; docs <span aria-hidden="true">&rarr;</span></a>
+                <a href="https://github.com/andrewtryder/ha-smart-oil-gauge/releases" target="_blank" rel="noopener">Releases <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+            <article class="ha-card">
+              <div class="ha-card-header">
+                <h3 class="ha-card-title">Eversource Rates</h3>
+                <span class="ha-card-meta">MIT</span>
+              </div>
+              <p class="ha-card-desc">Bring published Eversource residential supply and delivery tariffs into the Home Assistant Energy dashboard, with optional municipal outage reporting.</p>
+              <div class="ha-card-links">
+                <a href="https://github.com/andrewtryder/ha-eversource" target="_blank" rel="noopener">Repository &amp; docs <span aria-hidden="true">&rarr;</span></a>
+                <a href="https://github.com/andrewtryder/ha-eversource/releases" target="_blank" rel="noopener">Releases <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+            <article class="ha-card">
+              <div class="ha-card-header">
+                <h3 class="ha-card-title">EcoWater Cloud</h3>
+                <span class="ha-card-meta">MIT</span>
+              </div>
+              <p class="ha-card-desc">Read-only monitoring for water usage, salt levels, estimated days remaining, and regeneration status on compatible EcoWater softeners.</p>
+              <div class="ha-card-links">
+                <a href="https://github.com/andrewtryder/ha-ecowater-cloud" target="_blank" rel="noopener">Repository &amp; docs <span aria-hidden="true">&rarr;</span></a>
+                <a href="https://github.com/andrewtryder/ha-ecowater-cloud/releases" target="_blank" rel="noopener">Releases <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+            <article class="ha-card">
+              <div class="ha-card-header">
+                <h3 class="ha-card-title">VoIP.ms</h3>
+                <span class="ha-card-meta">MIT</span>
+              </div>
+              <p class="ha-card-desc">Monitor account balance, call activity, and SIP subaccount registration status, with inbound SMS webhooks and outbound SMS actions.</p>
+              <div class="ha-card-links">
+                <a href="https://github.com/andrewtryder/ha-voipms" target="_blank" rel="noopener">Repository &amp; docs <span aria-hidden="true">&rarr;</span></a>
+                <a href="https://github.com/andrewtryder/ha-voipms/releases" target="_blank" rel="noopener">Releases <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+            <article class="ha-card">
+              <div class="ha-card-header">
+                <h3 class="ha-card-title">iGuardStove</h3>
+                <span class="ha-card-meta">MIT</span>
+              </div>
+              <p class="ha-card-desc">Monitor iGuardStove and iGuardFire activity, temperature, and lockout state. Optional Master Lock controls are disabled by default, with remote unlock gated behind an explicit separate setting.</p>
+              <div class="ha-card-links">
+                <a href="https://github.com/andrewtryder/ha-iguardstove" target="_blank" rel="noopener">Repository &amp; docs <span aria-hidden="true">&rarr;</span></a>
+                <a href="https://github.com/andrewtryder/ha-iguardstove/releases" target="_blank" rel="noopener">Releases <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+            <article class="ha-card">
+              <div class="ha-card-header">
+                <h3 class="ha-card-title">SunsetHue</h3>
+                <span class="ha-card-meta">MIT</span>
+              </div>
+              <p class="ha-card-desc">Bring multi-day sunrise and sunset quality forecasts, cloud coverage, event azimuth, and golden/blue hour windows into Home Assistant.</p>
+              <div class="ha-card-links">
+                <a href="https://github.com/andrewtryder/ha-sunsethue" target="_blank" rel="noopener">Repository &amp; docs <span aria-hidden="true">&rarr;</span></a>
+                <a href="https://github.com/andrewtryder/ha-sunsethue/releases" target="_blank" rel="noopener">Releases <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+            <article class="ha-card">
+              <div class="ha-card-header">
+                <h3 class="ha-card-title">Xfinity</h3>
+                <span class="ha-card-meta">MIT</span>
+              </div>
+              <p class="ha-card-desc">Unofficial integration for monitoring residential service outages, scheduled maintenance, monthly internet usage, and billing status.</p>
+              <div class="ha-card-links">
+                <a href="https://github.com/andrewtryder/ha-xfinity" target="_blank" rel="noopener">Repository &amp; docs <span aria-hidden="true">&rarr;</span></a>
+                <a href="https://github.com/andrewtryder/ha-xfinity/releases" target="_blank" rel="noopener">Releases <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+            <article class="ha-card">
+              <div class="ha-card-header">
+                <h3 class="ha-card-title">eBay</h3>
+                <span class="ha-card-meta">MIT</span>
+              </div>
+              <p class="ha-card-desc">Unofficial read-only integration for tracking watched items, bids, active listings, recent sales, and optional seller account metrics.</p>
+              <div class="ha-card-links">
+                <a href="https://github.com/andrewtryder/ha-ebay" target="_blank" rel="noopener">Repository &amp; docs <span aria-hidden="true">&rarr;</span></a>
+                <a href="https://github.com/andrewtryder/ha-ebay/releases" target="_blank" rel="noopener">Releases <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+            <article class="ha-card">
+              <div class="ha-card-header">
+                <h3 class="ha-card-title">Hero Health</h3>
+                <span class="ha-card-meta">MIT</span>
+              </div>
+              <p class="ha-card-desc">Monitor Hero medication dispenser status, scheduled doses, adherence, and refill alerts, with separate safety-gated dispense controls.</p>
+              <div class="ha-card-links">
+                <a href="https://github.com/andrewtryder/ha-herohealth" target="_blank" rel="noopener">Repository &amp; docs <span aria-hidden="true">&rarr;</span></a>
+                <a href="https://github.com/andrewtryder/ha-herohealth/releases" target="_blank" rel="noopener">Releases <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+            <article class="ha-card">
+              <div class="ha-card-header">
+                <h3 class="ha-card-title">USCCB Daily Readings</h3>
+                <span class="ha-card-meta">MIT</span>
+              </div>
+              <p class="ha-card-desc">Display daily Catholic Mass reading citations and links from the official USCCB RSS feed with midnight refresh and optional full-text attributes.</p>
+              <div class="ha-card-links">
+                <a href="https://github.com/andrewtryder/ha-usccb-daily-readings" target="_blank" rel="noopener">Repository &amp; docs <span aria-hidden="true">&rarr;</span></a>
+                <a href="https://github.com/andrewtryder/ha-usccb-daily-readings/releases" target="_blank" rel="noopener">Releases <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="editorial-note ha-editorial-note">
+            <p>
+              These projects involve working with third-party APIs, authentication, asynchronous Python, device state, and the constraints of external services. Each integration is MIT-licensed and maintained in its own public repository with documentation and installation guidance for HACS and the Home Assistant Marketplace.
+            </p>
+          </div>
+        </section>
+
+        <section id="developer-libraries" class="project-category">
+          <div class="section-header section-header--compact">
+            <h2 class="section-title">Developer libraries</h2>
+            <p class="section-intro">Reusable SDKs, parsers, and command-line packages published for developers and scripts.</p>
+          </div>
+          <div class="directory-list">
+            <article class="directory-item">
+              <div class="directory-item-header">
+                <div>
+                  <h3 class="directory-item-title">Hero Health Python SDK</h3>
+                </div>
+                <div class="directory-item-links">
+                  <a href="https://pypi.org/project/herohealth/" class="directory-action-link directory-action-link--primary" target="_blank" rel="noopener">View on PyPI <span aria-hidden="true">&rarr;</span></a>
+                  <a href="https://github.com/andrewtryder/py-herohealth" class="directory-action-link" target="_blank" rel="noopener">View source code <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+              <p class="directory-item-headline">Connect Python scripts and apps to Hero medication dispenser data.</p>
+              <p class="directory-item-desc">Unofficial typed Python SDK and CLI (published on PyPI as <code>herohealth</code>) for authenticating with the HeroConnect cloud API, managing token refresh, and reading scheduled doses, medication configs, and dispenser status.</p>
+            </article>
+            <article class="directory-item">
+              <div class="directory-item-header">
+                <div>
+                  <h3 class="directory-item-title">Catholic Mass Readings</h3>
+                </div>
+                <div class="directory-item-links">
+                  <a href="https://github.com/andrewtryder/catholic-mass-readings" class="directory-action-link directory-action-link--primary" target="_blank" rel="noopener">View source code <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+              <p class="directory-item-headline">Access daily Catholic Mass readings in structured JSON and TypeScript.</p>
+              <p class="directory-item-desc">JavaScript/TypeScript library and CLI (<code>catholic-mass-readings</code> on npm) for fetching daily and Sunday Mass readings, responsorial psalms, alleluia verses, and Scripture citations from published USCCB pages.</p>
+            </article>
+          </div>
+        </section>
+<!-- site:projects-directory:end -->
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <p class="footer-note">
-        Andrew Ryder
-      </p>
-      <div class="footer-links">
-        <a href="https://github.com/andrewtryder" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.flickr.com/photos/andrewtryder/" target="_blank" rel="noopener">Flickr</a>
-        <a href="mailto:atr@andrewtryder.com">Email</a>
+  <!-- site:footer:start -->
+<footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-lockup brand-lockup--footer">
+            <img src="/assets/brand/atr-monogram-positive.svg" alt="" width="34" height="23" class="brand-lockup__mark" decoding="async">
+        <span class="brand-lockup__name">Andrew Ryder</span>
+          </div>
+          <p class="footer-tagline">Building useful software. Supporting meaningful work.</p>
+          <p class="footer-location">Based in New Hampshire.</p>
+        </div>
+        <div class="footer-group">
+          <h2 class="footer-heading">Explore</h2>
+          <ul class="footer-list">
+            <li><a href="/projects/">Projects</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/creative/">Photography</a></li>
+          </ul>
+        </div>
+        <div class="footer-group">
+          <h2 class="footer-heading">Connect</h2>
+          <ul class="footer-list">
+            <li><a href="/contact/">Work with me</a></li>
+            <li><a href="https://github.com/andrewtryder" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="mailto:atr@andrewtryder.com">Email</a></li>
+            <li><a href="https://www.flickr.com/photos/andrewtryder/" target="_blank" rel="noopener">Flickr</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 Andrew Ryder</p>
       </div>
     </div>
   </footer>
-
-  <!-- PoaIndex Modal -->
-  <dialog id="modal-poaindex" class="project-modal" aria-labelledby="modal-poaindex-title" aria-describedby="modal-poaindex-desc">
-    <div class="modal-inner">
-      <div class="modal-header">
-        <div class="modal-title-wrap">
-          <h2 id="modal-poaindex-title" class="modal-title">PoaIndex</h2>
-          <p id="modal-poaindex-desc" class="modal-subtitle">
-            Historical turfgrass evaluation data synthesis and evidence-based cultivar recommendations.
-          </p>
-        </div>
-        <button type="button" class="modal-close-btn" data-modal-close aria-label="Close PoaIndex modal">
-          &times; Close
-        </button>
-      </div>
-
-      <div class="modal-body">
-        <div class="modal-section">
-          <h3 class="modal-section-title">The Problem</h3>
-          <p>
-            The National Turfgrass Evaluation Program (NTEP) publishes valuable agronomic trial data, but the records are dispersed across decades of disparate PDF and tabular reports. Comparing turfgrass cultivars across multiple multi-year trial cycles and identifying varieties proven to perform in specific geographic regions requires laborious manual cross-referencing.
-          </p>
-        </div>
-
-        <div class="modal-section">
-          <h3 class="modal-section-title">The Approach</h3>
-          <p>
-            PoaIndex extracts, audits, and normalizes historical trial results into a structured turfgrass quality corpus. Its recommendations weigh local trial evidence, regional multi-year support, recency, and confidence adjustments; turf-zone information is presented separately as supporting context.
-          </p>
-        </div>
-
-        <div class="modal-section">
-          <h3 class="modal-section-title">Selected Features</h3>
-          <ul class="modal-features-list">
-            <li>Curated historical quality corpus covering multiple grass species and multi-year trial cycles.</li>
-            <li>Recommendations informed by local trial evidence, regional support, recency, and confidence.</li>
-            <li>Cultivar search and side-by-side trial quality comparisons.</li>
-            <li>Read-only edge API designed for high-availability querying without credential barriers.</li>
-            <li>Clean static web exploration interface requiring zero account creation.</li>
-          </ul>
-        </div>
-
-        <div class="modal-section">
-          <h3 class="modal-section-title">Technical Description</h3>
-          <div class="modal-tech-box">
-            Ingestion &amp; certification pipeline built in Node.js and TypeScript. Read-only HTTP API hosted on Cloudflare Workers backed by Cloudflare D1 serverless SQLite. Static web front end built with Vite and React. Cold-storage source archive stored in Cloudflare R2.
-          </div>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <div class="modal-footer-actions">
-          <a href="/blog/how-i-built-poaindex/" class="modal-footer-link">How I built this &rarr;</a>
-          <a href="https://www.poaindex.com/" target="_blank" rel="noopener" class="btn btn-primary">
-            Visit poaindex.com &rarr;
-          </a>
-        </div>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- NH Fuel Watch Modal -->
-  <dialog id="modal-nhfuelwatch" class="project-modal" aria-labelledby="modal-nhfuelwatch-title" aria-describedby="modal-nhfuelwatch-desc">
-    <div class="modal-inner">
-      <div class="modal-header">
-        <div class="modal-title-wrap">
-          <h2 id="modal-nhfuelwatch-title" class="modal-title">NH Fuel Watch</h2>
-          <p id="modal-nhfuelwatch-desc" class="modal-subtitle">
-            Civic heating-fuel price transparency and municipal provider discovery for New Hampshire residents.
-          </p>
-        </div>
-        <button type="button" class="modal-close-btn" data-modal-close aria-label="Close NH Fuel Watch modal">
-          &times; Close
-        </button>
-      </div>
-
-      <div class="modal-body">
-        <div class="modal-section">
-          <h3 class="modal-section-title">The Problem</h3>
-          <p>
-            Residential heating oil and propane pricing varies considerably across New Hampshire suppliers and fluctuates frequently throughout the winter. Because pricing is scattered across dozens of individual company websites, homeowners lack a centralized, neutral reference for posted cash rates or seasonal price trends.
-          </p>
-        </div>
-
-        <div class="modal-section">
-          <h3 class="modal-section-title">The Approach</h3>
-          <p>
-            NH Fuel Watch is an independent public-benefit information resource for provider-published prices and service-area details. It is not a broker, middleman, or marketplace; each recorded observation includes its source and when that source was checked. Advertised prices may differ from a provider's final delivered price.
-          </p>
-        </div>
-
-        <div class="modal-section">
-          <h3 class="modal-section-title">Selected Features</h3>
-          <ul class="modal-features-list">
-            <li>Tracked public price observations for #2 heating oil and propane where providers publish them.</li>
-            <li>Provider discovery based on documented municipal service coverage.</li>
-            <li>Price observations recorded as immutable integers in mills ($0.001) with source disclosures.</li>
-            <li>Historical price trend visualizations across seasons and regions.</li>
-            <li>Source links and observation dates to support direct verification with each provider.</li>
-          </ul>
-        </div>
-
-        <div class="modal-section">
-          <h3 class="modal-section-title">Technical Description</h3>
-          <div class="modal-tech-box">
-            Full-stack TypeScript application built with React Router v8 using Server-Side Rendering (SSR). Deployed on Cloudflare Workers edge runtime with Cloudflare D1 serverless SQLite. Includes automated scheduled ingestion pipelines with fixture-based scraper verification.
-          </div>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <a href="https://nhfuelwatch.com/" target="_blank" rel="noopener" class="btn btn-primary">
-          Visit nhfuelwatch.com &rarr;
-        </a>
-      </div>
-    </div>
-  </dialog>
-
-  <dialog id="modal-granite-state-catholic" class="project-modal" aria-labelledby="modal-granite-state-catholic-title" aria-describedby="modal-granite-state-catholic-desc">
-    <div class="modal-inner">
-      <div class="modal-header">
-        <div class="modal-title-wrap">
-          <h2 id="modal-granite-state-catholic-title" class="modal-title">Granite State Catholic</h2>
-          <p id="modal-granite-state-catholic-desc" class="modal-subtitle">
-            Parish events across New Hampshire gathered from weekly bulletins into a searchable public directory.
-          </p>
-        </div>
-        <button type="button" class="modal-close-btn" data-modal-close aria-label="Close Granite State Catholic modal">
-          &times; Close
-        </button>
-      </div>
-
-      <div class="modal-body">
-        <div class="modal-section">
-          <h3 class="modal-section-title">The Problem</h3>
-          <p>
-            Catholic parish life in New Hampshire spans hundreds of recurring events&mdash;Masses, adoration, food pantries, classes, and seasonal feasts&mdash;but each parish publishes them in separate weekly bulletins. Residents lack a single neutral place to discover what is happening statewide without opening dozens of PDFs.
-          </p>
-        </div>
-
-        <div class="modal-section">
-          <h3 class="modal-section-title">The Approach</h3>
-          <p>
-            Granite State Catholic ingests parish bulletin sources on a regular schedule, normalizes event records, and publishes them as a public benefit directory. The site emphasizes clarity and verification: every listing ties back to its host parish, and visitors are encouraged to confirm times before attending.
-          </p>
-        </div>
-
-        <div class="modal-section">
-          <h3 class="modal-section-title">Selected Features</h3>
-          <ul class="modal-features-list">
-            <li>Statewide event directory covering parish bulletins from across New Hampshire.</li>
-            <li>Calendar views for daily and upcoming events, including special Masses and feasts.</li>
-            <li>Parish map and location context for each published event.</li>
-            <li>Deterministic bulletin ingestion with Gemini-assisted extraction guarded by validation rules.</li>
-            <li>Server-rendered pages for fast initial load and reliable sharing links.</li>
-          </ul>
-        </div>
-
-        <div class="modal-section">
-          <h3 class="modal-section-title">Technical Description</h3>
-          <div class="modal-tech-box">
-            Deployed on Cloudflare Pages with Cloudflare D1 for structured event storage. A Gemini plus deterministic JEV bulletin ingestion pipeline normalizes weekly parish sources; the public site uses SSR for the event directory, calendar, and parish map.
-          </div>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <a href="https://granite-state-catholic.pages.dev/" target="_blank" rel="noopener" class="btn btn-primary">
-          Visit granite-state-catholic.pages.dev &rarr;
-        </a>
-      </div>
-    </div>
-  </dialog>
+<!-- site:footer:end -->
 
   <script src="/js/main.js"></script>
 </body>
+
 </html>

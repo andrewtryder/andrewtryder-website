@@ -1,21 +1,27 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Andrew Ryder — Software, Systems &amp; Practical Problem-Solving</title>
-  <meta name="description" content="Personal website of Andrew Ryder, a hands-on technology professional with experience spanning software development, IT support, networking, and infrastructure.">
+  <title>Andrew Ryder — Independent Developer &amp; Technology Professional</title>
+  <meta name="description"
+    content="Independent developer based in New Hampshire. Building useful software, open-source tools, and practical technology for small businesses and mission-driven organizations.">
   <link rel="canonical" href="https://www.andrewtryder.com/">
+  <link rel="alternate" type="application/rss+xml" title="Andrew Ryder — Technical Notes &amp; Articles"
+    href="/blog/feed.xml">
 
   <!-- Favicon -->
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/brand/atr-favicon.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
   <!-- Open Graph / Meta -->
-  <meta property="og:title" content="Andrew Ryder — Software, Systems &amp; Practical Problem-Solving">
-  <meta property="og:description" content="Personal website of Andrew Ryder, a hands-on technology professional with experience spanning software development, IT support, networking, and infrastructure.">
+  <meta property="og:title" content="Andrew Ryder — Independent Developer &amp; Technology Professional">
+  <meta property="og:description"
+    content="Independent developer based in New Hampshire. Building useful software, open-source tools, and practical technology for small businesses and mission-driven organizations.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.andrewtryder.com/">
   <meta property="og:site_name" content="Andrew Ryder">
@@ -23,423 +29,487 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Andrew Ryder — Software, systems, and practical problem-solving">
+  <meta property="og:image:alt" content="Andrew Ryder — Building useful software. Supporting meaningful work.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.andrewtryder.com/assets/images/og-andrew-ryder.jpg">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Andrew Ryder",
+        "url": "https://www.andrewtryder.com/"
+      },
+      {
+        "@type": "Person",
+        "name": "Andrew Ryder",
+        "url": "https://www.andrewtryder.com/",
+        "jobTitle": "Independent Developer",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "New Hampshire"
+        },
+        "sameAs": [
+          "https://github.com/andrewtryder",
+          "https://www.flickr.com/photos/andrewtryder/"
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="/css/style.css">
 </head>
+
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <header class="site-header">
+  <!-- site:header:start -->
+<header class="site-header">
     <div class="container nav-wrap">
-      <a href="/" class="site-title" aria-label="Andrew Ryder Home">Andrew Ryder</a>
-      <nav class="site-nav" aria-label="Primary Navigation">
-        <a href="/" class="nav-link active" aria-current="page">Home</a>
-        <a href="/projects/" class="nav-link">Projects</a>
-        <a href="/blog/" class="nav-link">Blog</a>
-        <a href="/creative/" class="nav-link">Photography</a>
-        <a href="/about/" class="nav-link">About</a>
-        <a href="/contact/" class="nav-link">Contact</a>
+      <a href="/" class="brand-lockup brand-lockup--header">
+        <img src="/assets/brand/atr-monogram-positive.svg" alt="" width="34" height="23" class="brand-lockup__mark" decoding="async">
+        <span class="brand-lockup__name">Andrew Ryder</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          type="button"
+          class="nav-toggle"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+          aria-expanded="false"
+        >
+          <svg class="nav-toggle-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="2" y1="4" x2="14" y2="4"></line>
+            <line x1="2" y1="8" x2="14" y2="8"></line>
+            <line x1="2" y1="12" x2="14" y2="12"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/projects/" class="nav-link">Projects</a></li>
+          <li><a href="/about/" class="nav-link">About</a></li>
+          <li><a href="/blog/" class="nav-link">Blog</a></li>
+          <li><a href="/creative/" class="nav-link">Photography</a></li>
+          <li><a href="/contact/" class="nav-link nav-link--cta">Work with me</a></li>
+        </ul>
       </nav>
     </div>
   </header>
+<!-- site:header:end -->
 
   <main id="main-content">
-    <!-- Restrained Editorial Introduction -->
+    <!-- Hero -->
     <section class="hero-intro">
       <div class="container">
-        <h1 class="hero-headline">Software, systems, and practical <span class="hero-keep">problem-solving.</span></h1>
+        <h1 class="hero-headline">Building useful software. Supporting meaningful work.</h1>
         <p class="hero-body">
-          I'm a hands-on technology professional with experience spanning software development, IT support, networking, and infrastructure.
+          I'm an independent developer and hands-on technology professional based in New Hampshire. I build
+          applications, organize fragmented information, connect systems, and develop tools that solve everyday
+          problems and automate repetitive work.
         </p>
         <p class="hero-body">
-          I enjoy building useful tools, figuring out why things aren't working, and helping people and organizations make technology work better for them.
+          My background spans software development, infrastructure, networking, IT, and automation. I particularly enjoy
+          working with small businesses and mission-driven organizations, including those rooted in faith.
         </p>
         <div class="hero-links">
-          <a href="/projects/">Explore my projects &rarr;</a>
-          <a href="/contact/">Get in touch &rarr;</a>
+          <a href="/projects/" class="btn btn-primary">Explore my work <span aria-hidden="true">&rarr;</span></a>
+          <a href="/contact/" class="btn btn-outline">Work with me <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </section>
 
-    <!-- Selected Work Section -->
-    <section id="selected-work">
-      <div class="container">
-        <div class="section-header">
-          <span class="label-tech">Featured Applications</span>
-          <h2 class="section-title">Selected Work</h2>
-          <p class="section-intro">
-            Three independently developed web applications focused on civic utility, domain data synthesis, and reliable edge infrastructure.
-          </p>
-        </div>
-
-        <div class="selected-work-grid">
-          <!-- Card 1: PoaIndex -->
-          <a class="project-card" href="https://www.poaindex.com/" data-modal-target="modal-poaindex" aria-haspopup="dialog">
-            <div class="project-card-header">
-              <h3 class="project-card-title">
-                PoaIndex
-              </h3>
-              <p class="project-card-description">
-                Making historical turfgrass trial research easier to compare, with cultivar recommendations grounded in local and regional evidence.
-              </p>
-            </div>
-            <div class="project-card-footer">
-              <span class="card-action-link">Learn more <span class="visually-hidden">about PoaIndex</span> &rarr;</span>
-            </div>
-          </a>
-
-          <!-- Card 2: NH Fuel Watch -->
-          <a class="project-card" href="https://nhfuelwatch.com/" data-modal-target="modal-nhfuelwatch" aria-haspopup="dialog">
-            <div class="project-card-header">
-              <h3 class="project-card-title">
-                NH Fuel Watch
-              </h3>
-              <p class="project-card-description">
-                Helping New Hampshire residents discover heating-fuel providers, compare publicly posted oil and propane prices, and explore historical trends.
-              </p>
-            </div>
-            <div class="project-card-footer">
-              <span class="card-action-link">Learn more <span class="visually-hidden">about NH Fuel Watch</span> &rarr;</span>
-            </div>
-          </a>
-
-          <a class="project-card" href="https://granite-state-catholic.pages.dev/" data-modal-target="modal-granite-state-catholic" aria-haspopup="dialog">
-            <div class="project-card-header">
-              <h3 class="project-card-title">
-                Granite State Catholic
-              </h3>
-              <p class="project-card-description">
-                Statewide New Hampshire parish events gathered from weekly bulletins into a public directory and calendar.
-              </p>
-            </div>
-            <div class="project-card-footer">
-              <span class="card-action-link">Learn more <span class="visually-hidden">about Granite State Catholic</span> &rarr;</span>
-            </div>
-          </a>
-        </div>
-
-        <!-- Additional Selected Projects (Compact text-first entries) -->
-        <div class="additional-projects">
-          <div class="section-header section-header--compact">
-            <h3 class="additional-projects-title">Other public projects</h3>
-            <p class="muted">Focused tools built to solve specific hardware, monitoring, and educational problems.</p>
-          </div>
-
-          <div class="compact-project-list">
-            <!-- NetWatcher for UniFi -->
-            <article class="compact-project-item">
-              <div class="compact-project-header">
-                <h4 class="compact-project-title">NetWatcher for UniFi</h4>
-                <div class="compact-project-links">
-                  <a href="https://github.com/andrewtryder/unifi-netwatcher" target="_blank" rel="noopener">GitHub &rarr;</a>
-                </div>
-              </div>
-              <p class="compact-project-desc">
-                A lightweight unknown-device monitor for UniFi network controllers featuring an integrated Web UI, SQLite history, approval workflows, and pluggable Pushover and webhook alerts.
-              </p>
-            </article>
-
-            <!-- SNHU Tools -->
-            <article class="compact-project-item">
-              <div class="compact-project-header">
-                <h4 class="compact-project-title">SNHU Tools</h4>
-                <div class="compact-project-links">
-                  <a href="https://snhu-tools.vercel.app" target="_blank" rel="noopener">Live Site &rarr;</a>
-                  <a href="https://github.com/andrewtryder/snhu-tools" target="_blank" rel="noopener">GitHub &rarr;</a>
-                </div>
-              </div>
-              <p class="compact-project-desc">
-                Unofficial interactive academic planning, degree maps, course prerequisite graphs, and transfer equivalency tools built for SNHU students based on published catalog data.
-              </p>
-            </article>
-
-            <!-- CyberPower UPS -->
-            <article class="compact-project-item">
-              <div class="compact-project-header">
-                <h4 class="compact-project-title">CyberPower UPS</h4>
-                <div class="compact-project-links">
-                  <a href="https://github.com/andrewtryder/cyberpower-ups" target="_blank" rel="noopener">GitHub &rarr;</a>
-                </div>
-              </div>
-              <p class="compact-project-desc">
-                A modern C++17 library and command-line tool for communicating directly with CyberPower UPS hardware over USB HID and serial, engineered to eliminate legacy x86 driver dependencies on Apple Silicon.
-              </p>
-            </article>
-
-            <!-- DockNet -->
-            <article class="compact-project-item">
-              <div class="compact-project-header">
-                <h4 class="compact-project-title">DockNet</h4>
-                <div class="compact-project-links">
-                  <a href="https://github.com/andrewtryder/docknet" target="_blank" rel="noopener">GitHub &rarr;</a>
-                </div>
-              </div>
-              <p class="compact-project-desc">
-                A native Swift macOS menu bar utility providing quiet visibility into physical Ethernet and Wi-Fi failover transitions without interfering with system routing or VPN tunnels.
-              </p>
-            </article>
-          </div>
-          <p class="additional-projects-more">
-            <a href="/projects/" class="text-link">View all projects &amp; Home Assistant integrations <span aria-hidden="true">&rarr;</span></a>
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <div class="container">
-      <div class="home-split">
-        <section id="about" class="home-split__section">
-          <div class="section-header section-header--compact">
-            <h2 class="section-title">A practical, broad-based practice</h2>
-            <p class="section-intro">My work spans software, infrastructure, IT operations, and the small details that make systems feel reliable to the people who use them.</p>
-          </div>
-          <a href="/about/" class="text-link">Read about my background and experience <span aria-hidden="true">&rarr;</span></a>
-        </section>
-
-        <section id="creative" class="home-split__section">
-          <div class="section-header section-header--compact">
-            <h2 class="section-title">Photography</h2>
-            <p class="section-intro">Outside of software and systems, photography offers a way to slow down and explore observation, composition, and light.</p>
-          </div>
-          <a href="/creative/" class="text-link">Explore photography <span aria-hidden="true">&rarr;</span></a>
-        </section>
-      </div>
-    </div>
-
-  <!-- Contact Section -->
-    <section id="contact" class="home-split__section">
+    <!-- Featured Independent Applications -->
+    <section id="selected-work" class="section-divider">
       <div class="container">
         <div class="section-header section-header--compact">
-          <h2 class="section-title">Contact</h2>
+          <h2 class="section-title">Featured independent applications</h2>
           <p class="section-intro">
-            I am always open to thoughtful conversations about practical software, infrastructure problems, or community technology.
+            Web and automation platforms built to organize public data, community schedules, research, and daily
+            publishing.
           </p>
         </div>
 
-        <div class="contact-grid">
-          <div>
-            <p class="contact-lead">
-              If you have a real-world problem that needs solving, an interesting integration project, or simply want to compare notes on tools and systems, feel free to reach out directly.
+        <!-- site:featured-apps:start -->
+<div class="featured-apps-grid">
+          <article class="project-card">
+              <div class="project-card-media">
+                <img
+                  src="/assets/images/projects/granite-state-catholic.jpg"
+                  alt="Granite State Catholic web application showing event search filters and upcoming New Hampshire parish listings"
+                  width="1024"
+                  height="640"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <div class="project-card-body">
+                <h3 class="project-card-title">Granite State Catholic</h3>
+                <p class="project-card-meta">Web application</p>
+                <p class="project-card-description">A searchable public calendar, directory, and parish map that brings together events from parish bulletins across the state.</p>
+              </div>
+              <div class="project-card-footer">
+                <div class="project-card-actions">
+                <a href="https://granite-state-catholic.pages.dev/" class="card-action-link" target="_blank" rel="noopener">Visit application <span aria-hidden="true">&rarr;</span></a>
+                <a href="/projects/granite-state-catholic/" class="card-secondary-link">View project details <span class="visually-hidden">for Granite State Catholic</span> <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+            </article>
+          <article class="project-card">
+              <div class="project-card-media">
+                <img
+                  src="/assets/images/projects/nh-kids-events.jpg"
+                  alt="NH Kids Events web interface for finding local library and community activities by New Hampshire location or ZIP code"
+                  width="1024"
+                  height="640"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <div class="project-card-body">
+                <h3 class="project-card-title">NH Kids Events</h3>
+                <p class="project-card-meta">Community web application</p>
+                <p class="project-card-description">A community event calendar that brings together children’s programs, family activities, library events, and recreation opportunities from local organizations throughout the state.</p>
+              </div>
+              <div class="project-card-footer">
+                <div class="project-card-actions">
+                <a href="/projects/nh-kids-events/" class="card-action-link">View project details <span class="visually-hidden">for NH Kids Events</span> <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+            </article>
+          <article class="project-card">
+              <div class="project-card-media project-card-media--diagram">
+                <img
+                  src="/assets/images/projects/muni-monitor-architecture.svg"
+                  alt="Sanitized conceptual pipeline diagram of Muni Monitor showing municipal sources, discovery, AI and audio processing, structured records, and town publications"
+                  width="640"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <div class="project-card-body">
+                <h3 class="project-card-title">Muni Monitor</h3>
+                <p class="project-card-meta">Private civic automation</p>
+                <p class="project-card-description">An automated municipal meeting monitoring system that collects public agendas, recordings, and official minutes, generates AI-assisted summaries, and publishes updates to local community channels.</p>
+              </div>
+              <div class="project-card-footer">
+                <div class="project-card-actions">
+                <a href="/projects/muni-monitor/" class="card-action-link">View project details <span class="visually-hidden">for Muni Monitor</span> <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+            </article>
+          <article class="project-card">
+              <div class="project-card-media">
+                <img
+                  src="/assets/images/projects/nh-fuel-watch.jpg"
+                  alt="NH Fuel Watch web application showing New Hampshire heating oil and propane price comparisons and provider tables"
+                  width="1024"
+                  height="640"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <div class="project-card-body">
+                <h3 class="project-card-title">NH Fuel Watch</h3>
+                <p class="project-card-meta">Web application</p>
+                <p class="project-card-description">Find suppliers that serve your town, compare publicly posted heating oil and propane prices, and explore historical price trends.</p>
+              </div>
+              <div class="project-card-footer">
+                <div class="project-card-actions">
+                <a href="https://nhfuelwatch.com/" class="card-action-link" target="_blank" rel="noopener">Visit application <span aria-hidden="true">&rarr;</span></a>
+                <a href="/projects/nh-fuel-watch/" class="card-secondary-link">View project details <span class="visually-hidden">for NH Fuel Watch</span> <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+            </article>
+          <article class="project-card">
+              <div class="project-card-media">
+                <img
+                  src="/assets/images/projects/poaindex.jpg"
+                  alt="PoaIndex web application showing ZIP-based turfgrass cultivar research lookup and sample locations"
+                  width="1024"
+                  height="640"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <div class="project-card-body">
+                <h3 class="project-card-title">PoaIndex</h3>
+                <p class="project-card-meta">Research web application</p>
+                <p class="project-card-description">Explore historical turfgrass trials and compare cultivars using published research relevant to your location.</p>
+              </div>
+              <div class="project-card-footer">
+                <div class="project-card-actions">
+                <a href="https://www.poaindex.com/" class="card-action-link" target="_blank" rel="noopener">Visit application <span aria-hidden="true">&rarr;</span></a>
+                <a href="/blog/how-i-built-poaindex/" class="card-secondary-link">Read engineering notes <span aria-hidden="true">&rarr;</span></a>
+                <a href="/projects/poaindex/" class="card-secondary-link">View project details <span class="visually-hidden">for PoaIndex</span> <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+            </article>
+          <article class="project-card">
+              <div class="project-card-media">
+                <img
+                  src="/assets/images/projects/esoteric-vernacular.jpg"
+                  alt="Esoteric Vernacular daily devotional website showing a Bible verse, an AI-generated devotional reflection, and a nature photograph backdrop"
+                  width="1024"
+                  height="640"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <div class="project-card-body">
+                <h3 class="project-card-title">Esoteric Vernacular</h3>
+                <p class="project-card-meta">Automated publishing · Web</p>
+                <p class="project-card-description">A Christian devotional website pairing Scripture, AI-generated reflections, and nature photography through an automated daily publishing system.</p>
+              </div>
+              <div class="project-card-footer">
+                <div class="project-card-actions">
+                <a href="https://www.esotericvernacular.com/" class="card-action-link" target="_blank" rel="noopener">Visit website <span aria-hidden="true">&rarr;</span></a>
+                <a href="/projects/esoteric-vernacular/" class="card-secondary-link">View project details <span class="visually-hidden">for Esoteric Vernacular</span> <span aria-hidden="true">&rarr;</span></a>
+                </div>
+              </div>
+            </article>
+        </div>
+<!-- site:featured-apps:end -->
+
+        <p class="featured-more">
+          <a href="/projects/" class="text-link">Browse all projects <span aria-hidden="true">&rarr;</span></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- How I Can Help -->
+    <section id="how-i-help" class="section-divider">
+      <div class="container">
+        <div class="section-header section-header--compact">
+          <h2 class="section-title">How I can help</h2>
+        </div>
+
+        <div class="help-grid">
+          <div class="help-block">
+            <h3 class="help-block-title">Software development</h3>
+            <p>
+              Build web applications, internal tools, dashboards, APIs, and desktop software tailored to the way an
+              organization works.
             </p>
-            <ul class="contact-channels">
-              <li class="contact-channel-item">
-                <span class="channel-label">Email</span>
-                <span class="channel-value"><a href="mailto:atr@andrewtryder.com">atr@andrewtryder.com</a></span>
-              </li>
-              <li class="contact-channel-item">
-                <span class="channel-label">GitHub</span>
-                <span class="channel-value"><a href="https://github.com/andrewtryder" target="_blank" rel="noopener">github.com/andrewtryder</a></span>
-              </li>
-              <li class="contact-channel-item">
-                <span class="channel-label">Flickr</span>
-                <span class="channel-value"><a href="https://www.flickr.com/photos/andrewtryder/" target="_blank" rel="noopener">flickr.com/photos/andrewtryder</a></span>
-              </li>
-            </ul>
+          </div>
+
+          <div class="help-block">
+            <h3 class="help-block-title">Organize information &amp; AI</h3>
+            <p>
+              Collect records from disparate sources, build searchable directories, automate updates, and apply AI
+              carefully where it helps structure unstructured data.
+            </p>
+          </div>
+
+          <div class="help-block">
+            <h3 class="help-block-title">Automation &amp; integrations</h3>
+            <p>
+              Connect existing applications, services, and devices with reliable scheduled workflows that reduce manual
+              maintenance and keep everyday systems running smoothly.
+            </p>
+          </div>
+
+          <div class="help-block">
+            <h3 class="help-block-title">Systems, IT &amp; guidance</h3>
+            <p>
+              Troubleshoot networks, servers, and software, improve monitoring, and help evaluate practical technical
+              solutions that fit an organization's needs and resources.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Tools and Integrations -->
+    <section id="tools-and-integrations" class="section-divider">
+      <div class="container">
+        <div class="section-header section-header--compact">
+          <h2 class="section-title">Selected tools and integrations</h2>
+          <p class="section-intro">
+            Open-source macOS utilities, self-hosted monitors, hardware libraries, and Home Assistant integrations built
+            to solve everyday technical problems.
+          </p>
+        </div>
+
+        <!-- site:selected-tools:start -->
+<div class="tools-list">
+          <article class="tools-row">
+            <div class="tools-row-main">
+              <div class="tools-row-heading">
+                <h3 class="tools-row-title">Bond Scanner</h3> <span class="tools-row-meta">macOS application</span>
+              </div>
+              <p class="tools-row-desc">A native macOS application that captures paper savings bonds, extracts their details locally, and organizes them into an offline inventory.</p>
+            </div>
+            <div class="tools-row-actions">
+                <a href="https://github.com/andrewtryder/bondscanner-macos" class="tools-action-link tools-action-link--primary" target="_blank" rel="noopener">View source code <span aria-hidden="true">&rarr;</span></a>
+                <a href="/projects/bond-scanner/" class="tools-action-link">View project details <span class="visually-hidden">for Bond Scanner</span> <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="tools-row">
+            <div class="tools-row-main">
+              <div class="tools-row-heading">
+                <h3 class="tools-row-title">SunsetHue for macOS</h3> <span class="tools-row-meta">macOS menu-bar app</span>
+              </div>
+              <p class="tools-row-desc">Monitor sunrise and sunset quality forecasts across your favorite locations directly from your Mac’s menu bar.</p>
+            </div>
+            <div class="tools-row-actions">
+                <a href="https://github.com/andrewtryder/sunsethue-macos/releases/latest" class="tools-action-link tools-action-link--primary" target="_blank" rel="noopener">Download for macOS <span aria-hidden="true">&rarr;</span></a>
+                <a href="https://github.com/andrewtryder/sunsethue-macos" class="tools-action-link" target="_blank" rel="noopener">View source code <span aria-hidden="true">&rarr;</span></a>
+                <a href="/projects/sunsethue-macos/" class="tools-action-link">View project details <span class="visually-hidden">for SunsetHue for macOS</span> <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="tools-row">
+            <div class="tools-row-main">
+              <div class="tools-row-heading">
+                <h3 class="tools-row-title">NetWatcher for UniFi</h3> <span class="tools-row-meta">Self-hosted · Docker</span>
+              </div>
+              <p class="tools-row-desc">Monitor connected devices, review detection history, and receive notifications when new devices are discovered.</p>
+            </div>
+            <div class="tools-row-actions">
+                <a href="https://github.com/andrewtryder/unifi-netwatcher" class="tools-action-link tools-action-link--primary" target="_blank" rel="noopener">View source code <span aria-hidden="true">&rarr;</span></a>
+                <a href="/projects/netwatcher-unifi/" class="tools-action-link">View project details <span class="visually-hidden">for NetWatcher for UniFi</span> <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="tools-row">
+            <div class="tools-row-main">
+              <div class="tools-row-heading">
+                <h3 class="tools-row-title">CyberPower UPS</h3> <span class="tools-row-meta">macOS &amp; Linux · C++17</span>
+              </div>
+              <p class="tools-row-desc">A C++17 library, pure C API, and CLI developed through protocol reverse engineering to monitor CyberPower UPS hardware natively on Apple Silicon macOS and Linux.</p>
+            </div>
+            <div class="tools-row-actions">
+                <a href="https://github.com/andrewtryder/cyberpower-ups" class="tools-action-link tools-action-link--primary" target="_blank" rel="noopener">View source code <span aria-hidden="true">&rarr;</span></a>
+                <a href="/projects/cyberpower-ups/" class="tools-action-link">View project details <span class="visually-hidden">for CyberPower UPS</span> <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="tools-row">
+            <div class="tools-row-main">
+              <div class="tools-row-heading">
+                <h3 class="tools-row-title">DockNet</h3> <span class="tools-row-meta">macOS menu-bar utility</span>
+              </div>
+              <p class="tools-row-desc">Lightweight macOS menu bar utility that observes physical Ethernet and Wi-Fi connection changes without modifying routing, Wi-Fi settings, or VPN tunnels.</p>
+            </div>
+            <div class="tools-row-actions">
+                <a href="https://github.com/andrewtryder/docknet/releases/latest" class="tools-action-link tools-action-link--primary" target="_blank" rel="noopener">Download for macOS <span aria-hidden="true">&rarr;</span></a>
+                <a href="https://github.com/andrewtryder/docknet" class="tools-action-link" target="_blank" rel="noopener">View source code <span aria-hidden="true">&rarr;</span></a>
+                <a href="/projects/docknet/" class="tools-action-link">View project details <span class="visually-hidden">for DockNet</span> <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="tools-row">
+            <div class="tools-row-main">
+              <div class="tools-row-heading">
+                <h3 class="tools-row-title">Home Assistant integrations</h3> <span class="tools-row-meta">Python · HACS</span>
+              </div>
+              <p class="tools-row-desc">Ten open-source custom integrations for heating oil, electricity tariffs, water treatment, communications, safety devices, and daily forecasts.</p>
+            </div>
+            <div class="tools-row-actions">
+              <a href="/projects/#home-assistant" class="tools-action-link tools-action-link--primary">Browse integrations <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+        </div>
+<!-- site:selected-tools:end -->
+
+        <div class="section-actions">
+          <a href="/projects/" class="text-link">Browse open-source projects <span aria-hidden="true">&rarr;</span></a>
+          <a href="https://github.com/andrewtryder" target="_blank" rel="noopener" class="text-link">Explore my GitHub
+            repositories <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Working with Smaller Organizations -->
+    <section id="smaller-organizations" class="section-divider">
+      <div class="container">
+        <div class="prose-section">
+          <div class="section-header section-header--compact">
+            <h2 class="section-title">Good technology should support good work.</h2>
+          </div>
+          <p>
+            I particularly enjoy working with smaller organizations—family-owned businesses, schools, nonprofits, and
+            faith-based ministries—where relationships matter and the purpose behind the work is clear.
+          </p>
+          <p>
+            I help teams solve practical technical problems, build dependable custom software, and get more out of the
+            tools they already have. I'm open to consulting, project-based work, and longer-term partnerships.
+          </p>
+          <div class="section-actions">
+            <a href="/about/" class="text-link">More about me <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Invitation -->
+    <section id="contact" class="section-divider">
+      <div class="container">
+        <div class="prose-section">
+          <div class="section-header section-header--compact">
+            <h2 class="section-title">Let's talk.</h2>
+          </div>
+          <p>
+            Have something you'd like to build, a problem you need help solving, or an opportunity that might be a good
+            fit? I'd welcome a conversation.
+          </p>
+          <div class="section-actions">
+            <a href="/contact/" class="btn btn-primary">Work with me <span aria-hidden="true">&rarr;</span></a>
+            <a href="mailto:atr@andrewtryder.com" class="home-contact-email">atr@andrewtryder.com</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Site Footer -->
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <p class="footer-note">
-        Andrew Ryder
-      </p>
-      <div class="footer-links">
-        <a href="https://github.com/andrewtryder" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.flickr.com/photos/andrewtryder/" target="_blank" rel="noopener">Flickr</a>
-        <a href="mailto:atr@andrewtryder.com">Email</a>
+  <!-- site:footer:start -->
+<footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-lockup brand-lockup--footer">
+            <img src="/assets/brand/atr-monogram-positive.svg" alt="" width="34" height="23" class="brand-lockup__mark" decoding="async">
+        <span class="brand-lockup__name">Andrew Ryder</span>
+          </div>
+          <p class="footer-tagline">Building useful software. Supporting meaningful work.</p>
+          <p class="footer-location">Based in New Hampshire.</p>
+        </div>
+        <div class="footer-group">
+          <h2 class="footer-heading">Explore</h2>
+          <ul class="footer-list">
+            <li><a href="/projects/">Projects</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/creative/">Photography</a></li>
+          </ul>
+        </div>
+        <div class="footer-group">
+          <h2 class="footer-heading">Connect</h2>
+          <ul class="footer-list">
+            <li><a href="/contact/">Work with me</a></li>
+            <li><a href="https://github.com/andrewtryder" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="mailto:atr@andrewtryder.com">Email</a></li>
+            <li><a href="https://www.flickr.com/photos/andrewtryder/" target="_blank" rel="noopener">Flickr</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 Andrew Ryder</p>
       </div>
     </div>
   </footer>
-
-  <!-- =======================================================================
-       Accessible Native HTML <dialog> Modals
-       ======================================================================= -->
-
-  <!-- Modal 1: PoaIndex -->
-  <dialog id="modal-poaindex" class="project-modal" aria-labelledby="modal-poaindex-title" aria-describedby="modal-poaindex-desc">
-    <div class="modal-inner">
-      <div class="modal-header">
-        <div class="modal-title-wrap">
-          <h2 id="modal-poaindex-title" class="modal-title">PoaIndex</h2>
-          <p id="modal-poaindex-desc" class="modal-subtitle">
-            Historical turfgrass evaluation data synthesis and evidence-based cultivar recommendations.
-          </p>
-        </div>
-        <button type="button" class="modal-close-btn" data-modal-close aria-label="Close PoaIndex modal">
-          &times; Close
-        </button>
-      </div>
-
-      <div class="modal-body">
-        <div class="modal-section">
-          <h3 class="modal-section-title">The Problem</h3>
-          <p>
-            The National Turfgrass Evaluation Program (NTEP) publishes valuable agronomic trial data, but the records are dispersed across decades of disparate PDF and tabular reports. Comparing turfgrass cultivars across multiple multi-year trial cycles and identifying varieties proven to perform in specific geographic regions requires laborious manual cross-referencing.
-          </p>
-        </div>
-
-        <div class="modal-section">
-          <h3 class="modal-section-title">The Approach</h3>
-          <p>
-            PoaIndex extracts, audits, and normalizes historical trial results into a structured turfgrass quality corpus. Its recommendations weigh local trial evidence, regional multi-year support, recency, and confidence adjustments; turf-zone information is presented separately as supporting context.
-          </p>
-        </div>
-
-        <div class="modal-section">
-          <h3 class="modal-section-title">Selected Features</h3>
-          <ul class="modal-features-list">
-            <li>Curated historical quality corpus covering multiple grass species and multi-year trial cycles.</li>
-            <li>Recommendations informed by local trial evidence, regional support, recency, and confidence.</li>
-            <li>Cultivar search and side-by-side trial quality comparisons.</li>
-            <li>Read-only edge API designed for high-availability querying without credential barriers.</li>
-            <li>Clean static web exploration interface requiring zero account creation.</li>
-          </ul>
-        </div>
-
-        <div class="modal-section">
-          <h3 class="modal-section-title">Technical Description</h3>
-          <div class="modal-tech-box">
-            Ingestion &amp; certification pipeline built in Node.js and TypeScript. Read-only HTTP API hosted on Cloudflare Workers backed by Cloudflare D1 serverless SQLite. Static web front end built with Vite and React. Cold-storage source archive stored in Cloudflare R2.
-          </div>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <div class="modal-footer-actions">
-          <a href="/blog/how-i-built-poaindex/" class="modal-footer-link">How I built this &rarr;</a>
-          <a href="https://www.poaindex.com/" target="_blank" rel="noopener" class="btn btn-primary">
-            Visit poaindex.com &rarr;
-          </a>
-        </div>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- Modal 2: NH Fuel Watch -->
-  <dialog id="modal-nhfuelwatch" class="project-modal" aria-labelledby="modal-nhfuelwatch-title" aria-describedby="modal-nhfuelwatch-desc">
-    <div class="modal-inner">
-      <div class="modal-header">
-        <div class="modal-title-wrap">
-          <h2 id="modal-nhfuelwatch-title" class="modal-title">NH Fuel Watch</h2>
-          <p id="modal-nhfuelwatch-desc" class="modal-subtitle">
-            Civic heating-fuel price transparency and municipal provider discovery for New Hampshire residents.
-          </p>
-        </div>
-        <button type="button" class="modal-close-btn" data-modal-close aria-label="Close NH Fuel Watch modal">
-          &times; Close
-        </button>
-      </div>
-
-      <div class="modal-body">
-        <div class="modal-section">
-          <h3 class="modal-section-title">The Problem</h3>
-          <p>
-            Residential heating oil and propane pricing varies considerably across New Hampshire suppliers and fluctuates frequently throughout the winter. Because pricing is scattered across dozens of individual company websites, homeowners lack a centralized, neutral reference for posted cash rates or seasonal price trends.
-          </p>
-        </div>
-
-        <div class="modal-section">
-          <h3 class="modal-section-title">The Approach</h3>
-          <p>
-            NH Fuel Watch is an independent public-benefit information resource for provider-published prices and service-area details. It is not a broker, middleman, or marketplace; each recorded observation includes its source and when that source was checked. Advertised prices may differ from a provider's final delivered price.
-          </p>
-        </div>
-
-        <div class="modal-section">
-          <h3 class="modal-section-title">Selected Features</h3>
-          <ul class="modal-features-list">
-            <li>Tracked public price observations for #2 heating oil and propane where providers publish them.</li>
-            <li>Provider discovery based on documented municipal service coverage.</li>
-            <li>Price observations recorded as immutable integers in mills ($0.001) with source disclosures.</li>
-            <li>Historical price trend visualizations across seasons and regions.</li>
-            <li>Source links and observation dates to support direct verification with each provider.</li>
-          </ul>
-        </div>
-
-        <div class="modal-section">
-          <h3 class="modal-section-title">Technical Description</h3>
-          <div class="modal-tech-box">
-            Full-stack TypeScript application built with React Router v8 using Server-Side Rendering (SSR). Deployed on Cloudflare Workers edge runtime with Cloudflare D1 serverless SQLite. Includes automated scheduled ingestion pipelines with fixture-based scraper verification.
-          </div>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <a href="https://nhfuelwatch.com/" target="_blank" rel="noopener" class="btn btn-primary">
-          Visit nhfuelwatch.com &rarr;
-        </a>
-      </div>
-    </div>
-  </dialog>
-
-  <dialog id="modal-granite-state-catholic" class="project-modal" aria-labelledby="modal-granite-state-catholic-title" aria-describedby="modal-granite-state-catholic-desc">
-    <div class="modal-inner">
-      <div class="modal-header">
-        <div class="modal-title-wrap">
-          <h2 id="modal-granite-state-catholic-title" class="modal-title">Granite State Catholic</h2>
-          <p id="modal-granite-state-catholic-desc" class="modal-subtitle">
-            Parish events across New Hampshire gathered from weekly bulletins into a searchable public directory.
-          </p>
-        </div>
-        <button type="button" class="modal-close-btn" data-modal-close aria-label="Close Granite State Catholic modal">
-          &times; Close
-        </button>
-      </div>
-
-      <div class="modal-body">
-        <div class="modal-section">
-          <h3 class="modal-section-title">The Problem</h3>
-          <p>
-            Catholic parish life in New Hampshire spans hundreds of recurring events&mdash;Masses, adoration, food pantries, classes, and seasonal feasts&mdash;but each parish publishes them in separate weekly bulletins. Residents lack a single neutral place to discover what is happening statewide without opening dozens of PDFs.
-          </p>
-        </div>
-
-        <div class="modal-section">
-          <h3 class="modal-section-title">The Approach</h3>
-          <p>
-            Granite State Catholic ingests parish bulletin sources on a regular schedule, normalizes event records, and publishes them as a public benefit directory. The site emphasizes clarity and verification: every listing ties back to its host parish, and visitors are encouraged to confirm times before attending.
-          </p>
-        </div>
-
-        <div class="modal-section">
-          <h3 class="modal-section-title">Selected Features</h3>
-          <ul class="modal-features-list">
-            <li>Statewide event directory covering parish bulletins from across New Hampshire.</li>
-            <li>Calendar views for daily and upcoming events, including special Masses and feasts.</li>
-            <li>Parish map and location context for each published event.</li>
-            <li>Deterministic bulletin ingestion with Gemini-assisted extraction guarded by validation rules.</li>
-            <li>Server-rendered pages for fast initial load and reliable sharing links.</li>
-          </ul>
-        </div>
-
-        <div class="modal-section">
-          <h3 class="modal-section-title">Technical Description</h3>
-          <div class="modal-tech-box">
-            Deployed on Cloudflare Pages with Cloudflare D1 for structured event storage. A Gemini plus deterministic JEV bulletin ingestion pipeline normalizes weekly parish sources; the public site uses SSR for the event directory, calendar, and parish map.
-          </div>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <a href="https://granite-state-catholic.pages.dev/" target="_blank" rel="noopener" class="btn btn-primary">
-          Visit granite-state-catholic.pages.dev &rarr;
-        </a>
-      </div>
-    </div>
-  </dialog>
+<!-- site:footer:end -->
 
   <script src="/js/main.js"></script>
 </body>
+
 </html>
