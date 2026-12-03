@@ -134,7 +134,10 @@ function headMeta({
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${safeOgImageAlt}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${safeTitle}">
+  <meta name="twitter:description" content="${safeDescription}">
   <meta name="twitter:image" content="${safeOgImage}">
+  <meta name="twitter:image:alt" content="${safeOgImageAlt}">
 
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">

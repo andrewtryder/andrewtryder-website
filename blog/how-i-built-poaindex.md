@@ -1,5 +1,5 @@
 ---
-title: "How I Built PoaIndex"
+title: "How I built PoaIndex"
 date: 2026-12-02
 summary: "How I turned decades of published turfgrass research into a searchable database, with regional recommendations based on evidence rather than retail availability."
 project:
@@ -7,13 +7,19 @@ project:
   url: "https://www.poaindex.com/"
 ---
 
+Choosing a grass variety for your lawn shouldn't require reading decades of agricultural research reports.
+
+I built PoaIndex to make published turfgrass research easier to explore. It brings historical trial results into a searchable application, helping people compare varieties based on regional evidence rather than what's currently available in stores.
+
+This article explains how I collected and organized the research, built the ranking system, and deployed the application.
+
 If you have ever tried to pick grass seed for a yard using actual agronomic data instead of bag marketing, you eventually land on the [National Turfgrass Evaluation Program (NTEP)](https://ntep.org/). NTEP runs multi-year, multi-site university turfgrass trials across North America and publishes the results openly.
 
 The catch is usability. The data lives across decades of plain-text tables, PDFs, HTML pages, and CSV files with inconsistent headers, legacy character encodings, and cultivar designations that change once an experimental line becomes a commercial variety. Comparing how cultivars actually performed near your ZIP code meant opening dozens of files and mentally reconciling names across trial cycles.
 
 I built [PoaIndex](https://www.poaindex.com/) to bridge that gap: enter a ZIP code, answer a few questions about sun, irrigation, traffic, and maintenance, and see cultivar rankings grounded in local and regional NTEP trial evidence—with no accounts, no paywalls, and no affiliate bias.
 
-## 1. Starting With an Offline, Certified Data Pipeline
+## 1. Starting with an offline, certified data pipeline
 
 The first commits in early August 2026 were not a web app at all—they were an ingestion and verification pipeline (`apps/ntep`). Rather than scraping or parsing NTEP files dynamically, PoaIndex treats the corpus like a build artifact:
 
@@ -35,7 +41,7 @@ Raw trial scores are only half the problem. Two other pieces had to be modeled c
 - **Geography (`packages/location-data`, `packages/turf-zones`)**: Resolving USPS ZIP codes and ZCTAs into turf zones so recommendations can weight nearby NTEP trial sites instead of flattening the country into a single national average.
 - **Cultivar identity (`packages/aosca-data`)**: Enriching NTEP entries with AOSCA identity records and a reviewed commercial-to-designation equivalence overlay, so an experimental code tested in one trial is properly linked to its commercial name without merging distinct cultivars.
 
-## 2. How the Recommendation Engine Evolved
+## 2. How the recommendation engine evolved
 
 The recommendation methodology went through four distinct iterations—and each cutover ran in shadow mode first:
 
@@ -46,7 +52,7 @@ The recommendation methodology went through four distinct iterations—and each 
 
 Keeping methodology versions explicit and running shadow parity checks made it possible to improve the scoring math without guessing whether rankings drifted for edge-case ZIP codes.
 
-## 3. Adding Retail and Sod Availability Without Biasing the Science
+## 3. Adding retail and sod availability without biasing the science
 
 Once the rankings worked, the obvious next question from any user is: *"Okay, this cultivar tested well near me—where can I actually buy it?"*
 
@@ -57,7 +63,7 @@ I wanted to answer that without ever letting commercial availability influence t
 
 If a cultivar ranks high in NTEP trials but isn't carried by any tracked retailer, it stays ranked high. Availability is helpful context, never a ranking signal.
 
-## 4. Retiring Postgres for a Cloudflare-Only Stack (D1 + R2)
+## 4. Retiring Postgres for a Cloudflare-only stack (D1 + R2)
 
 PoaIndex originally served its read-only API from PostgreSQL behind Cloudflare Hyperdrive (hosted on Supabase). That worked for early iteration, but for a read-only, periodically refreshed scientific dataset, maintaining a live Postgres instance and connection pooler was unnecessary overhead.
 
@@ -67,7 +73,7 @@ In mid-August 2026, I moved both staging and production serving entirely to **Cl
 - Added a same-origin Cloudflare Pages Functions BFF (`/resources/...`) in front of the private API Worker so workers.dev stays locked down, with plan-aware edge rate limiting and Cloudflare Turnstile protecting recommendation endpoints.
 - Added an Access-JWT-gated Admin v2 dashboard for monitoring data freshness and runner health, plus external readiness checks (`/resources/health/ready`) wired into my central Uptime Kuma instance.
 
-## 5. Static Prerendering Meets an Interactive SPA
+## 5. Static prerendering meets an interactive SPA
 
 The frontend (`apps/web`) is a Vite + React + TypeScript application styled with CSS custom properties bridged to Tailwind CSS v4 and shadcn/ui. It has to do two different jobs well:
 
@@ -79,11 +85,11 @@ Two production gotchas surfaced along the way and led to clean fixes:
 - **The SPA fallback split**: Prerendering `/` directly into `dist/index.html` meant dynamic routes like `/z/03053/results` briefly inherited the homepage's `<title>`, meta tags, and `<h1>` when Cloudflare Pages served `index.html` as a 200 fallback. The fix was saving the clean Vite shell to `dist/spa.html` before overwriting `dist/index.html` with the prerendered homepage, then having `apps/web/functions/_middleware.ts` serve `/spa` (using the pretty URL to avoid Cloudflare Pages' 308 redirect on `/spa.html`) for allowlisted SPA routes.
 - **Trimming the public JS bundle**: Shared Zod + OpenAPI contracts (`@poaindex/api-contract`) were pulling `AdminV2*` schemas and `.openapi(...)` metadata into the public entry bundle. Splitting the package into `/public`, `/admin`, and `/errors` subpaths, stripping `.openapi(...)` calls via a Vite AST transform for browser builds (while keeping the Worker's `/openapi.json` intact), and lazy-loading the results routes cut the main JS entry chunk by 26.7% (from ~640 KB down to ~469 KB raw).
 
-## 6. Privacy-First Observability
+## 6. Privacy-first observability
 
 I initially wired up Cloudflare Zaraz for product analytics, then moved to a first-party, same-origin **PostHog** ingest proxy (`/resources/ph`) with session recording and autocapture disabled, hidden source-map uploads for clean stack traces, and explicit filters to drop browser-extension noise and automated probe traffic.
 
-## What I'd Repeat on Future Projects
+## What I'd repeat on future projects
 
 Looking back at the repository history, three habits paid off more than anything else:
 

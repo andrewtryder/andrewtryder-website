@@ -2746,3 +2746,6 @@ dialog.photo-lightbox::backdrop {
     padding: 2.75rem 0 3.5rem;
   }
 }
+
+.directory-item-links { margin-top: 0.8rem; }
+.directory-action-link { display: inline-flex; align-items: center; min-height: 2.75rem; }

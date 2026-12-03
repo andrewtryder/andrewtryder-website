@@ -8,7 +8,8 @@ import {
 
 export const SITE_ORIGIN = 'https://www.andrewtryder.com';
 export const OG_IMAGE = `${SITE_ORIGIN}/assets/images/og-andrew-ryder.jpg`;
-export const OG_IMAGE_ALT = 'Andrew Ryder — Building useful software. Supporting meaningful work.';
+export const OG_IMAGE_ALT =
+  'Andrew Ryder — Building useful software. Supporting meaningful work. Software, systems, infrastructure, and automation.';
 
 const CATEGORY_LABELS = Object.fromEntries(PROJECT_CATEGORIES.map((cat) => [cat.id, cat.title]));
 
@@ -21,9 +22,9 @@ const PROJECT_TYPE_LABELS = {
 const PUBLIC_AVAILABILITY_LABELS = {
   'public-web': 'Publicly accessible website',
   'private-application': 'Private application (no public site)',
-  'pending-domain': 'Public website withheld pending custom domain',
+  'pending-domain': 'Dedicated website planned',
   'open-source-download': 'Open-source download & repository',
-  'source-only': 'Open-source repository',
+  'source-only': 'Public repository',
   'static-demo': 'Public static demo & repository',
 };
 
@@ -336,12 +337,12 @@ export function renderProjectsDirectory() {
                 <div>
                   <h3 class="directory-item-title">${escapeHtml(project.name)}</h3>${metaHtml}
                 </div>
-                <div class="directory-item-links">
-${linksHtml}
-                </div>
               </div>
               <p class="directory-item-headline">${escapeHtml(project.headline)}</p>
               <p class="directory-item-desc">${renderInlineCode(project.directorySummary || project.summary)}</p>
+              <div class="directory-item-links">
+${linksHtml}
+              </div>
             </article>`;
       })
       .join('\n');
@@ -485,11 +486,11 @@ export function renderMuniMonitorArchitectureDiagram() {
             Conceptual data flow from municipal document and media sources through isolated town-scoped processing and publication workflows.
           </figcaption>
           <ol class="architecture-stages-list">
-            <li><strong>Municipal document and recording sources:</strong> Public agendas, official minutes PDFs, and municipal broadcasting platforms configured per municipality.</li>
-            <li><strong>Automated discovery and collection:</strong> Scheduled Worker checks validate candidates, compute SHA-256 hashes, and match recordings by date and approved board mapping.</li>
-            <li><strong>AI-assisted document and audio processing:</strong> Durable Cloudflare Workflows orchestrate Gemini summarization and transient FFmpeg container audio extraction without retaining source video files.</li>
-            <li><strong>Structured meeting records:</strong> Cloudflare D1 persists meeting dossiers, revision diffs, processing queues, and strict town-by-town isolation boundaries.</li>
-            <li><strong>Town-specific publication workflows:</strong> Deterministic formatters render agenda previews, observational audio recaps, official minutes updates, and weekly digests with fail-closed mode gates.</li>
+            <li><strong>Sources:</strong> Public agendas, minutes, and meeting recordings.</li>
+            <li><strong>Collection:</strong> Reusable integrations find new and updated material.</li>
+            <li><strong>Processing:</strong> AI-assisted tools help summarize documents and audio.</li>
+            <li><strong>Records:</strong> Meeting information is organized separately for each town.</li>
+            <li><strong>Publication:</strong> Updates reach town-specific community channels.</li>
           </ol>
         </figure>`;
 }
@@ -509,13 +510,6 @@ ${actions
     : '';
 
   const categoryLabel = CATEGORY_LABELS[project.category] || 'Project';
-  const typeLabel = PROJECT_TYPE_LABELS[project.projectType] || 'Application';
-  const sourceLabel =
-    project.sourceAvailability === 'private'
-      ? 'Private repository'
-      : project.license
-        ? `Public repository (${project.license})`
-        : 'Public repository';
   const availabilityLabel = PUBLIC_AVAILABILITY_LABELS[project.publicAvailability] || 'Active';
 
   const isPortraitShot = cs.screenshot && cs.screenshot.height > cs.screenshot.width;
@@ -589,25 +583,13 @@ ${actions
 
         <dl class="project-meta-grid">
           <div class="project-meta-item">
-            <dt>Category</dt>
-            <dd>${escapeHtml(categoryLabel)}</dd>
-          </div>
-          <div class="project-meta-item">
-            <dt>Type</dt>
-            <dd>${escapeHtml(typeLabel)}</dd>
-          </div>
-          <div class="project-meta-item">
-            <dt>Source</dt>
-            <dd>${escapeHtml(sourceLabel)}</dd>
-          </div>
-          <div class="project-meta-item">
             <dt>Availability</dt>
             <dd>${escapeHtml(availabilityLabel)}</dd>
-          </div>
+          </div>${project.license ? `
           <div class="project-meta-item">
-            <dt>Status</dt>
-            <dd>${escapeHtml(project.status)}</dd>
-          </div>
+            <dt>License</dt>
+            <dd>${escapeHtml(project.license)}</dd>
+          </div>` : ''}
         </dl>
 
         <div class="project-detail-body">
@@ -621,13 +603,13 @@ ${screenshotHtml}${overviewHtml}      <section class="project-detail-section">
         <p>${renderInlineCode(cs.whatIBuilt)}</p>
       </section>
 
-${diagramHtml}      <section class="project-detail-section">
+${diagramHtml}${cs.whatItDoes.length ? `      <section class="project-detail-section">
         <h2>Key capabilities</h2>
         <ul class="project-detail-list">
 ${featuresHtml}
         </ul>
       </section>
-
+` : ''}
       <section class="project-detail-section">
         <h2>Technical architecture</h2>
         <div class="project-tech-box">${renderInlineCode(cs.howItWorks)}</div>
@@ -638,7 +620,11 @@ ${extraSectionsHtml ? `${extraSectionsHtml}\n\n` : ''}      <section class="proj
         <p>${renderInlineCode(cs.engineeringDecisions)}</p>
       </section>
 
-      <section class="project-detail-section">
+${cs.result ? `      <section class="project-detail-section">
+        <h2>The result</h2>
+        <p>${renderInlineCode(cs.result)}</p>
+      </section>
+` : ''}      <section class="project-detail-section">
         <h2>Availability &amp; notes</h2>
         <div class="editorial-note">
           <p>${renderInlineCode(cs.availability)}</p>

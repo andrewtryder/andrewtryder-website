@@ -128,14 +128,14 @@ export const PROJECTS_BY_ID = {
     detailPagePath: '/projects/nh-kids-events/',
     featured: true,
     featuredGroup: 'independent-applications',
-    status: 'Active · Dedicated domain planned',
+    status: 'Dedicated website planned',
     cardVisual: {
       src: '/assets/images/projects/nh-kids-events.jpg',
       width: 1024,
       height: 640,
       alt: 'NH Kids Events web interface for finding local library and community activities by New Hampshire location or ZIP code',
     },
-    cardNote: 'Dedicated public website planned.',
+    cardNote: 'Dedicated website planned.',
     headline: 'Find things to do with your kids.',
     summary:
       'Discover children’s activities and family events from libraries, museums, recreation departments, and community organizations across New Hampshire.',
@@ -170,7 +170,7 @@ export const PROJECTS_BY_ID = {
       engineeringDecisions:
         'A core engineering priority is skipping unchanged source material so the pipeline avoids unnecessary repeated AI processing. Volatile HTML boilerplate (`<script>`, `<style>`, `<nav>`, `<footer>`, and comments) is stripped before computing a SHA-256 hash so unchanged pages short-circuit before parsing. At the event layer, normalized deduplication keys (`dedup_key`) paired with `content_hash` skip events already stored unchanged in D1, and a per-run recurring-series cache avoids re-classifying identical recurring event instances.',
       availability:
-        'Private source code. A dedicated custom domain is planned, so the public website link is withheld until that domain is live. NH Kids Events aggregates publicly published event listings and is not exhaustive; schedules change for weather, holidays, and full registration, so readers should always confirm details with the original organizer before attending.',
+        'Dedicated website planned. NH Kids Events aggregates publicly published event listings and is not exhaustive; schedules change for weather, holidays, and full registration, so readers should always confirm details with the original organizer before attending.',
     },
   },
 
@@ -214,54 +214,13 @@ export const PROJECTS_BY_ID = {
     caseStudy: {
       subtitle: 'Making local government easier to follow.',
       diagram: 'muni-monitor-architecture',
-      overview:
-        'Following local government often requires searching municipal websites, reading lengthy documents, and watching meeting recordings across different broadcasting platforms. Muni Monitor is an automated information processing and publishing system built to make municipal activity easier to follow—monitoring configured New Hampshire municipalities from upcoming agendas and meeting recordings to officially published minutes.',
-      problem:
-        'Residents trying to stay informed about local selectboards, planning boards, and school boards face fragmented public records: PDFs posted inside municipal AgendaCenter tables, multi-hour videos spread across separate community media platforms, and occasional amendments that are easy to miss.',
-      whatIBuilt:
-        'Muni Monitor is a multi-municipality monitoring, document and audio processing, and publishing system running on Cloudflare Workers, Cloudflare D1, Cloudflare Workflows, and Cloudflare Containers, paired with an internal React operations console.',
-      whatItDoes: [
-        'Discovers municipal agenda and official minutes PDFs from CivicPlus AgendaCenter portals and configured legacy archive pages, validating and SHA-256 hashing document bytes before enqueuing work.',
-        'Integrates with multiple municipal broadcasting platforms—Cablecast, CASTUS, Town Hall Streams, Vimeo, TelVue CloudCast, and metadata-only discovery for VieBit—matching recordings strictly by Eastern meeting date and approved board aliases while rejecting non-meeting programming.',
-        'Extracts broadcast audio transiently through an isolated FFmpeg Cloudflare Container (stream-copy AAC chunks) without persistently storing source MP4 video files.',
-        'Generates structured JSON summaries for agendas, meeting audio, and official minutes using Google Gemini (alongside configurable transcription routing such as Groq where authorized), plus deterministic weekly upcoming-meeting and minutes-recap digests.',
-        'Maintains meeting revision history (document hashes, structured summaries, and deterministic textual change notes without retaining PDF bytes) and publishes separate, independent updates—agenda previews, audio recaps, and official or amended minutes recaps—to each town’s dedicated community Facebook Page.',
-        'Provides a private React operations console with authenticated operator sessions, queue inspection, audio audit views, publication previews and reconciliation, meeting dossiers, runtime policy settings, provider-to-board mapping approvals, and operational diagnostics.',
-      ],
-      howItWorks:
-        'Built in TypeScript and deployed on Cloudflare Workers with Cloudflare D1 for authoritative relational state (meetings, revisions, queues, publications, runtime settings, and operator audit events), Cloudflare Workflows (`ProcessingWorkflow`) for durable claim-and-process execution, a Cloudflare Container running FFmpeg for bounded audio extraction, Cloudflare Cron Triggers for scheduled discovery and publishing, a dedicated document-fetch Worker service binding, and Worker Assets serving the operations SPA.',
-      sections: [
-        {
-          title: 'Multi-municipality isolation & configuration boundaries',
-          paragraphs: [
-            'Muni Monitor separates application-global infrastructure (API credentials, AI rate and quota arbitration, scheduler orchestration, and operator authentication) from typed per-town manifests and D1 runtime configuration. Each municipality defines its own document hosts, media adapters, board alias mappings, timezone expectations, and destination channel identity.',
-            'Database writes and publication checks enforce strict town isolation so content from one municipality can never be routed to another town’s channel. Seven New Hampshire municipalities are registered in the production catalog (`Sandown`, `Hampstead`, `Danville`, `Chester`, `Plaistow`, `Derry`, and `Windham`), using manifest-selected board monitoring.',
-          ],
-        },
-        {
-          title: 'Implemented vs. gated & unsupported capabilities',
-          paragraphs: [
-            'Catalog membership is intentionally decoupled from runtime activation, and every automated processing and publication switch fails closed by default. Not every configured municipality is actively publishing or running every media pipeline:',
-          ],
-          list: [
-            'Official minutes summarization is the baseline track when configured, while agenda processing, broadcast discovery, and audio analysis remain explicitly gated per town and runtime policy.',
-            'Active automated audio processing is enabled selectively (for example on specific configured towns such as Chester and Derry) rather than across the entire catalog, and Windham is currently configured as a documents-only onboarding manifest without media sources wired.',
-            'Media adapter support varies by platform capability: Cablecast, CASTUS, Town Hall Streams, Vimeo, and TelVue CloudCast support acquisition and audio workflows when enabled, whereas VieBit supports folder/VOD metadata discovery and folder-to-board mapping only (audio extraction and audio recap publication are unsupported).',
-            'Optional third-party transcription experiments (such as Deepgram automatic runs) remain disabled unless explicitly authorized, and recording confirmation associations exist as schema-level scaffolding rather than an active operator workflow.',
-          ],
-        },
-        {
-          title: 'Publication safety, revision history & verification',
-          paragraphs: [
-            'Completed Gemini summaries are formatted deterministically into community briefs without making a second AI call at publish time. A database uniqueness constraint across platform, destination, meeting, publication kind, and revision prevents duplicate posts while keeping audio recaps and official minutes recaps independent—so an audio recap and an authoritative minutes recap can coexist for the same meeting, and amended minutes publish as a distinct update.',
-            'Automated publishing includes daily and per-interval rate limits, historical backlog cutoffs to prevent flooding older records when onboarding a town, and an `unknown` review state if a social API network response is ambiguous rather than blindly retrying. Changes are gated through a multi-stage verification suite covering formatting, linting, multi-target TypeScript checks, isolated unit tests, Cloudflare runtime safety tests, D1 compatibility and integration tests, frontend SPA build checks, and Wrangler dry-run certification.',
-          ],
-        },
-      ],
-      engineeringDecisions:
-        'Using fail-closed defaults, per-town destination isolation, transient FFmpeg audio extraction, and separate tracks for prospective agendas, observational audio recaps, and official written minutes keeps automation predictable and auditable even when municipal websites or broadcast feeds change.',
-      availability:
-        'Private application with no public-facing website; source code is private. Muni Monitor is an independent project and is not an official municipal service. AI-assisted summaries and audio recaps are informational aids intended to supplement—and never replace—official municipal agendas, recordings, and written minutes.',
+      problem: 'Following local government often means searching municipal websites, reading lengthy documents, and watching hours of meeting recordings. Important information is publicly available, but it isn’t always easy to find or keep up with.',
+      whatIBuilt: 'Muni Monitor automatically collects municipal agendas, meeting recordings, and official minutes. It uses AI-assisted processing to summarize meetings and publish updates through town-specific community channels. The system handles multiple municipalities through shared infrastructure, while keeping their records, configurations, and publishing destinations separate.',
+      whatItDoes: [],
+      howItWorks: 'Built with TypeScript, Cloudflare Workers, D1, Workflows and Containers, with AI-assisted document and audio processing.',
+      engineeringDecisions: 'Automated collection uses reusable integrations for different municipal websites and broadcasting platforms. Meeting lifecycle tracking updates records as agendas, recordings, and official minutes become available. AI-assisted document and audio processing helps turn lengthy source material into more accessible summaries.',
+      result: 'An automated system that makes municipal information easier to follow without requiring someone to manually monitor each source.',
+      availability: 'An independent private application with no public-facing website. Its summaries supplement, rather than replace, official municipal records.',
     },
   },
 
@@ -451,7 +410,7 @@ export const PROJECTS_BY_ID = {
       engineeringDecisions:
         'Pre-generating each day’s entry in an atomic Firestore batch write with stale-lock recovery prevents partial publishes and reverts source photo status if a run fails. Generating sized WebP assets during publishing and pairing them with a custom Next.js image loader keeps full-screen nature photography responsive without on-the-fly image resizing.',
       availability:
-        'Publicly accessible website at www.esotericvernacular.com, free to read with no account required. Source code is private. Devotional reflections are explicitly AI-generated with Google Gemini from curated Scripture passages and paired with Andrew Ryder’s photography.',
+        'Publicly accessible website at www.esotericvernacular.com, free to read with no account required. Source code is private. Devotional reflections are explicitly AI-generated with Google Gemini from curated Scripture passages and paired with my photography.',
     },
   },
 
@@ -527,7 +486,7 @@ export const PROJECTS_BY_ID = {
     status: 'Open source',
     headline: 'Turn a Google Drive folder into a searchable, web-ready photo catalog.',
     summary:
-      'Uses Google Drive `appProperties` as the metadata source of truth for tags, sort order, and collections, caches the catalog in Cloudflare D1, processes derivative renders asynchronously via Cloudflare Queues, and stores assets in R2 behind a REST API and React admin UI.',
+      'Organizes a photography catalog and creates image derivatives using Google Drive and Cloudflare services.',
   },
 
   'sunsethue-helper': {
@@ -584,13 +543,6 @@ export const PROJECTS_BY_ID = {
       'Captures U.S. Series E, EE, and I paper savings bonds with a Mac webcam or iPhone Continuity Camera, extracts series, denomination, serial numbers, and issue dates with Apple Vision OCR, and stores everything locally in SQLite with CSV and JSON exports.',
     caseStudy: {
       subtitle: 'Digitize paper savings bonds privately on your Mac.',
-      screenshot: {
-        src: '/assets/images/projects/bondscanner-macos.jpg',
-        width: 1024,
-        height: 520,
-        alt: 'Bond Scanner for macOS showing camera viewfinder, auto-contrast controls, and local bond inventory table',
-        caption: 'Bond Scanner live capture view and local inventory table on macOS.',
-      },
       problem:
         'Paper U.S. savings bonds often sit in drawers or safe deposit boxes for decades. Typing serial numbers, issue dates, and denominations into spreadsheets by hand is slow and error-prone, and uploading scans containing names or Social Security numbers to third-party cloud OCR services creates unnecessary privacy risk.',
       whatIBuilt:
@@ -639,13 +591,6 @@ export const PROJECTS_BY_ID = {
       'Unofficial native macOS menu-bar and multi-day forecast app for SunsetHue. Track sunrise and sunset quality scores, cloud layers, and golden/blue hour windows across saved locations with configurable threshold alerts and Keychain API key storage.',
     caseStudy: {
       subtitle: 'Know when the light is worth heading out for.',
-      screenshot: {
-        src: '/assets/images/projects/sunsethue-macos.png',
-        width: 900,
-        height: 612,
-        alt: 'SunsetHue for macOS window showing sunrise and sunset quality forecasts, cloud cover, direction, and golden hour times',
-        caption: 'SunsetHue for macOS multi-day location forecast window.',
-      },
       problem:
         'Good landscape light rarely happens by accident. Checking separate web forecasts for multiple locations before dawn or dusk adds friction when you just want to know whether conditions look promising enough to pack a camera.',
       whatIBuilt:
@@ -667,13 +612,13 @@ export const PROJECTS_BY_ID = {
   docknet: {
     id: 'docknet',
     name: 'DockNet',
-    tag: 'macOS utility · Public repository',
+    tag: 'macOS utility · MIT',
     cardType: 'Menu bar utility',
     directoryMeta: 'macOS utility',
     category: 'native-macos',
     projectType: 'tool',
     sourceAvailability: 'public',
-    license: null,
+    license: 'MIT',
     publicAvailability: 'open-source-download',
     publicUrl: null,
     publicUrlLabel: null,
@@ -693,13 +638,6 @@ export const PROJECTS_BY_ID = {
       'Native Swift menu bar utility that shows the active physical connection and optionally notifies you when it switches, while leaving macOS routing, Wi-Fi, and VPN/Tailscale overlays completely untouched.',
     caseStudy: {
       subtitle: 'Know whether your Mac is using Ethernet or Wi-Fi.',
-      screenshot: {
-        src: '/assets/images/projects/docknet.png',
-        width: 467,
-        height: 1024,
-        alt: 'DockNet macOS menu bar popover displaying active Wi-Fi interface, wired Ethernet adapters, and connection status',
-        caption: 'DockNet menu bar popover showing physical Ethernet and Wi-Fi link states.',
-      },
       problem:
         'When docking and undocking a MacBook between wired Ethernet and Wi-Fi, macOS switches routes automatically — but the standard menu bar doesn’t make it obvious which physical interface is actually carrying traffic, especially when a VPN or Tailscale tunnel is active.',
       whatIBuilt:
@@ -714,7 +652,7 @@ export const PROJECTS_BY_ID = {
       engineeringDecisions:
         'DockNet intentionally observes macOS networking instead of controlling failover itself. It never disables Wi-Fi, rewrites routing tables, interferes with VPN tunnels, or installs a privileged network daemon — macOS handles failover while DockNet makes the result visible.',
       availability:
-        'Public GitHub repository (no license file is currently specified). Pre-built Apple Silicon (`arm64`) DMGs are ad-hoc signed and not notarized, so first launch requires one-time approval in macOS Privacy & Security settings, or you can build locally with Xcode.',
+        'MIT-licensed open-source software with a public GitHub repository. Pre-built Apple Silicon (`arm64`) DMGs are ad-hoc signed and not notarized, so first launch requires one-time approval in macOS Privacy & Security settings, or you can build locally with Xcode.',
     },
   },
 
@@ -747,13 +685,6 @@ export const PROJECTS_BY_ID = {
       'Self-hosted dashboard and alert monitor for UniFi Network controllers. Track new MAC addresses, keep a local SQLite history of connections and Wi-Fi roaming, trust or ignore known devices, and send Pushover or webhook notifications.',
     caseStudy: {
       subtitle: 'Know when unfamiliar devices appear on your network.',
-      screenshot: {
-        src: '/assets/images/projects/unifi-netwatcher.png',
-        width: 1024,
-        height: 601,
-        alt: 'NetWatcher for UniFi web dashboard displaying total, trusted, unknown, and ignored devices plus scanner status',
-        caption: 'NetWatcher local web dashboard showing device status counts and scanner state.',
-      },
       problem:
         'A busy home or small-office network accumulates dozens of phones, IoT sensors, and appliances. Noticeable changes — an unfamiliar MAC address joining, or a device dropping and roaming — are easy to miss inside a full controller interface.',
       whatIBuilt:
@@ -794,7 +725,7 @@ export const PROJECTS_BY_ID = {
     status: 'Open source',
     headline: 'Organize UniFi Protect events into a private dashboard with reporting and diagnostics.',
     summary:
-      'Receives authenticated UniFi Protect alarm webhooks (`X-Webhook-Secret`), stores normalized face and optional license-plate events in Cloudflare D1, tracks presence-session history, and gates the dashboard behind Cloudflare Access with scheduled retention cleanup.',
+      'Receives UniFi Protect alerts and presents event and presence history in a protected dashboard.',
   },
 
   'cyberpower-ups': {
