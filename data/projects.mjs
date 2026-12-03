@@ -152,8 +152,6 @@ export const PROJECTS_BY_ID = {
         alt: 'NH Kids Events web interface for finding local library and community activities by New Hampshire location or ZIP code',
         caption: 'NH Kids Events location lookup and activity discovery interface.',
       },
-      overview:
-        'Libraries, recreation departments, museums, farms, and community organizations offer activities for children and families throughout New Hampshire, often publishing schedules on separate websites, calendars, and event feeds. NH Kids Events brings those scattered listings into a single calendar designed for families—automatically collecting published events, identifying activities appropriate for children and families, and organizing them into a more accessible resource.',
       problem:
         'Finding children’s and family activities across New Hampshire often means visiting dozens of individual library calendars, municipal recreation pages, museum schedules, and community websites that each publish events in different formats.',
       whatIBuilt:
@@ -200,7 +198,7 @@ export const PROJECTS_BY_ID = {
       src: '/assets/images/projects/muni-monitor-architecture.svg',
       width: 640,
       height: 400,
-      alt: 'Sanitized conceptual pipeline diagram of Muni Monitor showing municipal sources, discovery, AI and audio processing, structured records, and town publications',
+      alt: 'Muni Monitor workflow from municipal sources through AI-assisted summaries to town updates',
       isDiagram: true,
     },
     cardNote: 'Private application. No public website.',
@@ -543,6 +541,13 @@ export const PROJECTS_BY_ID = {
       'Captures U.S. Series E, EE, and I paper savings bonds with a Mac webcam or iPhone Continuity Camera, extracts series, denomination, serial numbers, and issue dates with Apple Vision OCR, and stores everything locally in SQLite with CSV and JSON exports.',
     caseStudy: {
       subtitle: 'Digitize paper savings bonds privately on your Mac.',
+      screenshot: {
+        src: '/assets/images/projects/bondscanner-demo.jpg',
+        width: 1100,
+        height: 800,
+        alt: 'Bond Scanner database with six clearly labeled demonstration records awaiting review',
+        caption: 'Bond Scanner database with synthetic demonstration records; the camera was disabled for this capture.',
+      },
       problem:
         'Paper U.S. savings bonds often sit in drawers or safe deposit boxes for decades. Typing serial numbers, issue dates, and denominations into spreadsheets by hand is slow and error-prone, and uploading scans containing names or Social Security numbers to third-party cloud OCR services creates unnecessary privacy risk.',
       whatIBuilt:
@@ -819,7 +824,7 @@ export const PROJECTS_BY_ID = {
     detailPagePath: null,
     featured: false,
     featuredGroup: null,
-    status: 'Open source',
+    status: 'Public repository',
     headline: 'Stop repeating the same searches for used vehicle parts.',
     summary:
       'Deno-powered operations console with a React and Vite web UI that runs saved Car-Part searches on a schedule using browser automation, reconciles inventory in PostgreSQL, and sends notifications when new or changed listings appear.',

@@ -13,12 +13,6 @@ export const OG_IMAGE_ALT =
 
 const CATEGORY_LABELS = Object.fromEntries(PROJECT_CATEGORIES.map((cat) => [cat.id, cat.title]));
 
-const PROJECT_TYPE_LABELS = {
-  'independent-application': 'Independent application',
-  tool: 'Tool / open-source software',
-  library: 'Developer library',
-};
-
 const PUBLIC_AVAILABILITY_LABELS = {
   'public-web': 'Publicly accessible website',
   'private-application': 'Private application (no public site)',
@@ -411,7 +405,7 @@ ${cards}
 
 export function renderMuniMonitorArchitectureDiagram() {
   return `        <figure class="architecture-figure">
-          <div class="architecture-svg-wrap">
+          <div class="architecture-svg-wrap" tabindex="0" role="region" aria-label="Muni Monitor architecture diagram">
             <svg
               class="architecture-svg"
               viewBox="0 0 920 220"

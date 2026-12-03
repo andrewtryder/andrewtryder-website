@@ -205,7 +205,7 @@ async function loadBlogPosts() {
       date,
       updated,
       project,
-      htmlBody: marked.parse(content),
+      htmlBody: marked.parse(content).replaceAll('<pre><code', '<pre tabindex="0"><code'),
       sortKey: parsePostDate(date),
     });
   }

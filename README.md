@@ -72,6 +72,16 @@ npm run preview:dist
 
 Then visit [http://localhost:8000](http://localhost:8000). The generated `dist/` directory contains the site pages, blog output under `dist/blog/` (index, per-post HTML, and `feed.xml`), and shared CSS and JavaScript assets.
 
+For the local cross-browser release checks, install Playwright's browsers once, then run the build and verification script:
+
+```bash
+npx playwright install chromium firefox webkit
+npm run build
+npm run verify:site
+```
+
+The script runs against a temporary local server and checks the generated pages at mobile, tablet, and desktop sizes, sharing metadata, responsive image descriptors, keyboard interactions, lightbox behavior, internal links, text enlargement, and automated accessibility rules. It does not deploy the site or save browser screenshots.
+
 ### 3. Simple source preview
 
 ```bash
