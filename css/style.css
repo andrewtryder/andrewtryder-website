@@ -1255,6 +1255,169 @@ body:has(dialog[open]) {
 }
 
 /* ==========================================================================
+   Photography — Gallery & Lightbox
+   ========================================================================== */
+
+.photo-gallery {
+  margin-top: 3.5rem;
+}
+
+.photo-gallery__title {
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  margin: 0 0 1.25rem;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin: 0;
+}
+
+@media (min-width: 720px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.photo-grid__item {
+  margin: 0;
+  min-width: 0;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.photo-grid__trigger {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.photo-grid__trigger:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.photo-grid__frame {
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background-color: var(--bg-subtle);
+}
+
+.photo-grid__frame picture,
+.photo-grid__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.photo-grid__frame img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.photo-grid__caption {
+  margin: 0;
+  padding: 0.7rem 1rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+dialog.photo-lightbox {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background-color: var(--bg);
+  color: var(--text-primary);
+  width: calc(100% - 2rem);
+  max-width: min(1024px, calc(100% - 2rem));
+  margin: auto;
+  padding: 0;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+dialog.photo-lightbox::backdrop {
+  background-color: rgba(32, 42, 40, 0.65);
+  backdrop-filter: blur(2px);
+}
+
+.photo-lightbox__inner {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 2rem);
+}
+
+.photo-lightbox__toolbar {
+  display: flex;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg-card);
+}
+
+.photo-lightbox__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 1rem;
+  overflow: auto;
+  background-color: var(--bg-subtle);
+}
+
+.photo-lightbox__media picture,
+.photo-lightbox__media img {
+  display: block;
+  max-width: 100%;
+}
+
+.photo-lightbox__media img {
+  width: auto;
+  height: auto;
+  max-height: min(72vh, calc(100dvh - 8rem));
+  object-fit: contain;
+}
+
+.photo-lightbox__caption {
+  margin: 0;
+  flex-shrink: 0;
+  padding: 0.85rem 1.25rem;
+  border-top: 1px solid var(--border);
+  background-color: var(--bg-card);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+@media (max-width: 680px) {
+  dialog.photo-lightbox {
+    width: calc(100% - 1rem);
+    max-width: calc(100% - 1rem);
+  }
+
+  .photo-lightbox__media {
+    padding: 0.5rem;
+  }
+}
+
+/* ==========================================================================
    Blog — Index, Post Layout, Prose
    ========================================================================== */
 
