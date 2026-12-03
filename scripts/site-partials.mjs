@@ -175,7 +175,7 @@ export function renderSiteFooter(year = new Date().getFullYear()) {
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          ${renderBrandLockup({ asLink: false, variant: 'footer' })}
+          ${renderBrandLockup({ asLink: true, variant: 'footer' })}
           <p class="footer-tagline">Building useful software. Supporting meaningful work.</p>
           <p class="footer-location">Based in New Hampshire.</p>
         </div>
