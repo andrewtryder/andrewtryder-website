@@ -1,3 +1,15 @@
+[[redirects]]
+  from = "/home-assistant"
+  to = "/projects/#home-assistant"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/home-assistant/"
+  to = "/projects/#home-assistant"
+  status = 301
+  force = true
+
 [build]
   publish = "dist"
   command = "npm run build"

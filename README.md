@@ -30,9 +30,7 @@ A typography-first, restrained editorial aesthetic communicating hands-on engine
 andrewtryder-website/
 ├── index.html                  # Homepage (editorial intro, selected work, experience, contact)
 ├── projects/
-│   └── index.html              # Dedicated projects page & native <dialog> modals
-├── home-assistant/
-│   └── index.html              # Complete index of 9 public Home Assistant integrations
+│   └── index.html              # Projects, featured apps, open-source tools, HACS index (#home-assistant)
 ├── about/
 │   └── index.html              # Technical experience & background
 ├── creative/
@@ -102,4 +100,6 @@ This is useful for quick source-only iteration; it does not reproduce Netlify's 
 
 ## Content maintenance
 
-The two project dialogs are intentionally duplicated in `index.html` and `projects/index.html` so their content remains available in static HTML on both routes. Update the matching PoaIndex and NH Fuel Watch blocks together; their cards and dialogs use the same wording.
+Featured application cards and dialogs (PoaIndex, NH Fuel Watch, Granite State Catholic) are intentionally duplicated in `index.html` and `projects/index.html` so content remains available on both routes. Update matching blocks together.
+
+Home Assistant integrations live at `/projects/#home-assistant`. Legacy `/home-assistant/` URLs redirect with `301` via `netlify.toml`.

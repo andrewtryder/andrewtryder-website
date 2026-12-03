@@ -43,10 +43,9 @@
       <nav class="site-nav" aria-label="Primary Navigation">
         <a href="/" class="nav-link active" aria-current="page">Home</a>
         <a href="/projects/" class="nav-link">Projects</a>
-        <a href="/home-assistant/" class="nav-link">Home Assistant</a>
         <a href="/blog/" class="nav-link">Blog</a>
-        <a href="/about/" class="nav-link">About</a>
         <a href="/creative/" class="nav-link">Photography</a>
+        <a href="/about/" class="nav-link">About</a>
         <a href="/contact/" class="nav-link">Contact</a>
       </nav>
     </div>
@@ -77,16 +76,14 @@
           <span class="label-tech">Featured Applications</span>
           <h2 class="section-title">Selected Work</h2>
           <p class="section-intro">
-            Two independently developed web applications focused on civic utility, domain data synthesis, and reliable edge infrastructure.
+            Three independently developed web applications focused on civic utility, domain data synthesis, and reliable edge infrastructure.
           </p>
         </div>
 
-        <!-- Primary Cards (Two equal-width minimal cards on desktop, stacked on mobile) -->
         <div class="selected-work-grid">
           <!-- Card 1: PoaIndex -->
           <a class="project-card" href="https://www.poaindex.com/" data-modal-target="modal-poaindex" aria-haspopup="dialog">
             <div class="project-card-header">
-              <span class="project-card-tag">Independent project &middot; Private source</span>
               <h3 class="project-card-title">
                 PoaIndex
               </h3>
@@ -102,7 +99,6 @@
           <!-- Card 2: NH Fuel Watch -->
           <a class="project-card" href="https://nhfuelwatch.com/" data-modal-target="modal-nhfuelwatch" aria-haspopup="dialog">
             <div class="project-card-header">
-              <span class="project-card-tag">Independent project &middot; Private source</span>
               <h3 class="project-card-title">
                 NH Fuel Watch
               </h3>
@@ -112,6 +108,20 @@
             </div>
             <div class="project-card-footer">
               <span class="card-action-link">Learn more <span class="visually-hidden">about NH Fuel Watch</span> &rarr;</span>
+            </div>
+          </a>
+
+          <a class="project-card" href="https://granite-state-catholic.pages.dev/" data-modal-target="modal-granite-state-catholic" aria-haspopup="dialog">
+            <div class="project-card-header">
+              <h3 class="project-card-title">
+                Granite State Catholic
+              </h3>
+              <p class="project-card-description">
+                Statewide New Hampshire parish events gathered from weekly bulletins into a public directory and calendar.
+              </p>
+            </div>
+            <div class="project-card-footer">
+              <span class="card-action-link">Learn more <span class="visually-hidden">about Granite State Catholic</span> &rarr;</span>
             </div>
           </a>
         </div>
@@ -177,42 +187,35 @@
               </p>
             </article>
           </div>
+          <p class="additional-projects-more">
+            <a href="/projects/" class="text-link">View all projects &amp; Home Assistant integrations <span aria-hidden="true">&rarr;</span></a>
+          </p>
         </div>
       </div>
     </section>
 
-    <section id="home-assistant">
-      <div class="container">
-        <div class="section-header section-header--compact">
-          <h2 class="section-title">Home Assistant</h2>
-          <p class="section-intro">I build and maintain public integrations that bring household devices, utilities, and communications services into local dashboards and automations.</p>
-        </div>
-        <a href="/home-assistant/" class="text-link">Browse all nine integrations <span aria-hidden="true">&rarr;</span></a>
-      </div>
-    </section>
+    <div class="container">
+      <div class="home-split">
+        <section id="about" class="home-split__section">
+          <div class="section-header section-header--compact">
+            <h2 class="section-title">A practical, broad-based practice</h2>
+            <p class="section-intro">My work spans software, infrastructure, IT operations, and the small details that make systems feel reliable to the people who use them.</p>
+          </div>
+          <a href="/about/" class="text-link">Read about my background and experience <span aria-hidden="true">&rarr;</span></a>
+        </section>
 
-    <section id="about">
-      <div class="container">
-        <div class="section-header section-header--compact">
-          <h2 class="section-title">A practical, broad-based practice</h2>
-          <p class="section-intro">My work spans software, infrastructure, IT operations, and the small details that make systems feel reliable to the people who use them.</p>
-        </div>
-        <a href="/about/" class="text-link">Read about my background and experience <span aria-hidden="true">&rarr;</span></a>
+        <section id="creative" class="home-split__section">
+          <div class="section-header section-header--compact">
+            <h2 class="section-title">Photography</h2>
+            <p class="section-intro">Outside of software and systems, photography offers a way to slow down and explore observation, composition, and light.</p>
+          </div>
+          <a href="/creative/" class="text-link">Explore photography <span aria-hidden="true">&rarr;</span></a>
+        </section>
       </div>
-    </section>
+    </div>
 
-    <section id="creative">
-      <div class="container">
-        <div class="section-header section-header--compact">
-          <h2 class="section-title">Photography</h2>
-          <p class="section-intro">Outside of software and systems, photography offers a way to slow down and explore observation, composition, and light.</p>
-        </div>
-        <a href="/creative/" class="text-link">Explore photography <span aria-hidden="true">&rarr;</span></a>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact">
+  <!-- Contact Section -->
+    <section id="contact" class="home-split__section">
       <div class="container">
         <div class="section-header section-header--compact">
           <h2 class="section-title">Contact</h2>
@@ -223,7 +226,7 @@
 
         <div class="contact-grid">
           <div>
-            <p style="font-size: 1.05rem; line-height: 1.65; max-width: 54ch;">
+            <p class="contact-lead">
               If you have a real-world problem that needs solving, an interesting integration project, or simply want to compare notes on tools and systems, feel free to reach out directly.
             </p>
             <ul class="contact-channels">
@@ -269,7 +272,6 @@
     <div class="modal-inner">
       <div class="modal-header">
         <div class="modal-title-wrap">
-          <span class="modal-tag">Independent project &middot; Private source</span>
           <h2 id="modal-poaindex-title" class="modal-title">PoaIndex</h2>
           <p id="modal-poaindex-desc" class="modal-subtitle">
             Historical turfgrass evaluation data synthesis and evidence-based cultivar recommendations.
@@ -315,7 +317,6 @@
       </div>
 
       <div class="modal-footer">
-        <span class="modal-privacy-note">Source code is private.</span>
         <div class="modal-footer-actions">
           <a href="/blog/how-i-built-poaindex/" class="modal-footer-link">How I built this &rarr;</a>
           <a href="https://www.poaindex.com/" target="_blank" rel="noopener" class="btn btn-primary">
@@ -331,7 +332,6 @@
     <div class="modal-inner">
       <div class="modal-header">
         <div class="modal-title-wrap">
-          <span class="modal-tag">Independent project &middot; Private source</span>
           <h2 id="modal-nhfuelwatch-title" class="modal-title">NH Fuel Watch</h2>
           <p id="modal-nhfuelwatch-desc" class="modal-subtitle">
             Civic heating-fuel price transparency and municipal provider discovery for New Hampshire residents.
@@ -377,9 +377,64 @@
       </div>
 
       <div class="modal-footer">
-        <span class="modal-privacy-note">Source code is private.</span>
         <a href="https://nhfuelwatch.com/" target="_blank" rel="noopener" class="btn btn-primary">
           Visit live website (nhfuelwatch.com) &rarr;
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="modal-granite-state-catholic" class="project-modal" aria-labelledby="modal-granite-state-catholic-title" aria-describedby="modal-granite-state-catholic-desc">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h2 id="modal-granite-state-catholic-title" class="modal-title">Granite State Catholic</h2>
+          <p id="modal-granite-state-catholic-desc" class="modal-subtitle">
+            Parish events across New Hampshire gathered from weekly bulletins into a searchable public directory.
+          </p>
+        </div>
+        <button type="button" class="modal-close-btn" data-modal-close aria-label="Close Granite State Catholic modal">
+          &times; Close
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-section">
+          <span class="modal-section-title">The Problem</span>
+          <p>
+            Catholic parish life in New Hampshire spans hundreds of recurring events&mdash;Masses, adoration, food pantries, classes, and seasonal feasts&mdash;but each parish publishes them in separate weekly bulletins. Residents lack a single neutral place to discover what is happening statewide without opening dozens of PDFs.
+          </p>
+        </div>
+
+        <div class="modal-section">
+          <span class="modal-section-title">The Approach</span>
+          <p>
+            Granite State Catholic ingests parish bulletin sources on a regular schedule, normalizes event records, and publishes them as a public benefit directory. The site emphasizes clarity and verification: every listing ties back to its host parish, and visitors are encouraged to confirm times before attending.
+          </p>
+        </div>
+
+        <div class="modal-section">
+          <span class="modal-section-title">Selected Features</span>
+          <ul class="modal-features-list">
+            <li>Statewide event directory covering parish bulletins from across New Hampshire.</li>
+            <li>Calendar views for daily and upcoming events, including special Masses and feasts.</li>
+            <li>Parish map and location context for each published event.</li>
+            <li>Deterministic bulletin ingestion with Gemini-assisted extraction guarded by validation rules.</li>
+            <li>Server-rendered pages for fast initial load and reliable sharing links.</li>
+          </ul>
+        </div>
+
+        <div class="modal-section">
+          <span class="modal-section-title">Technical Description</span>
+          <div class="modal-tech-box">
+            Deployed on Cloudflare Pages with Cloudflare D1 for structured event storage. A Gemini plus deterministic JEV bulletin ingestion pipeline normalizes weekly parish sources; the public site uses SSR for the event directory, calendar, and parish map.
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <a href="https://granite-state-catholic.pages.dev/" target="_blank" rel="noopener" class="btn btn-primary">
+          Visit live website (granite-state-catholic.pages.dev) &rarr;
         </a>
       </div>
     </div>

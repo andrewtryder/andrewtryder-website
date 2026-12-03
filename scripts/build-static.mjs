@@ -13,7 +13,6 @@ const deployablePaths = [
   'about',
   'contact',
   'creative',
-  'home-assistant',
   'projects',
   'css',
   'js',
@@ -86,10 +85,9 @@ function siteNav(activePage) {
       <nav class="site-nav" aria-label="Primary Navigation">
         ${link('/', 'Home', 'home')}
         ${link('/projects/', 'Projects', 'projects')}
-        ${link('/home-assistant/', 'Home Assistant', 'home-assistant')}
         ${link('/blog/', 'Blog', 'blog')}
-        ${link('/about/', 'About', 'about')}
         ${link('/creative/', 'Photography', 'creative')}
+        ${link('/about/', 'About', 'about')}
         ${link('/contact/', 'Contact', 'contact')}
       </nav>`;
 }
