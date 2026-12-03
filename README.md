@@ -72,6 +72,16 @@ npm run preview:dist
 
 Then visit [http://localhost:8000](http://localhost:8000). The generated `dist/` directory contains the site pages, blog output under `dist/blog/` (index, per-post HTML, and `feed.xml`), and shared CSS and JavaScript assets.
 
+For the local cross-browser release checks, install Playwright's browsers once, then run the build and verification script:
+
+```bash
+npx playwright install chromium firefox webkit
+npm run build
+npm run verify:site
+```
+
+The script runs against a temporary local server and checks the generated pages at mobile, tablet, and desktop sizes, sharing metadata, responsive image descriptors, keyboard interactions, lightbox behavior, internal links, text enlargement, and automated accessibility rules. It does not deploy the site or save browser screenshots.
+
 ### 3. Simple source preview
 
 ```bash
@@ -100,6 +110,6 @@ This is useful for quick source-only iteration; it does not reproduce Netlify's 
 
 ## Content maintenance
 
-Featured application cards and dialogs (PoaIndex, NH Fuel Watch, Granite State Catholic) are intentionally duplicated in `index.html` and `projects/index.html` so content remains available on both routes. Update matching blocks together.
+Shared navigation, footer, project cards, Home Assistant integrations, and project detail pages are sourced from `data/projects.mjs` and `scripts/site-partials.mjs`. During `npm run build`, `scripts/build-static.mjs` injects these slots into `dist/`, generates per-project detail pages under `dist/projects/<id>/`, and renders blog pages from `blog/*.md`. To sync the generated slots back into the root HTML files for `npm run start`, run `node scripts/build-static.mjs --sync`.
 
 Home Assistant integrations live at `/projects/#home-assistant`. Legacy `/home-assistant/` URLs redirect with `301` via `netlify.toml`.

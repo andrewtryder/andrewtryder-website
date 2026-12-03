@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 40" role="img" aria-label="Andrew Ryder — Brand Lockup (Inverted)">
+  <title>Andrew Ryder — Brand Lockup (Inverted)</title>
+  <g transform="translate(0, 8.4) scale(0.29)">
+    <path d="M 27 0 H 36.182 L 22.513 40.5 H 59.682 V 49 H 19.645 L 9.182 80 H 0 Z" fill="#8C9691"/>
+    <path d="M 92.182 0 A 26 24.5 0 0 1 92.182 49 H 90.182 L 106.682 80 H 96.827 L 80.327 49 H 68.682 V 40.5 H 92.182 A 17 16 0 0 0 92.182 8.5 Z" fill="#8C9691"/>
+    <path d="M 36.182 0 H 92.182 V 8.5 H 68.682 V 80 H 59.682 V 8.5 H 36.182 Z" fill="#F5F3ED"/>
+  </g>
+  <text x="45" y="28.5" fill="#F5F3ED" font-family="'Newsreader', Georgia, 'Times New Roman', serif" font-size="24" font-weight="600" letter-spacing="-0.3">Andrew Ryder</text>
+</svg>

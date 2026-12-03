@@ -1,21 +1,27 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About &amp; Technical Experience — Andrew Ryder</title>
-  <meta name="description" content="Background and practical philosophy of Andrew Ryder. Technologist with experience spanning software engineering, infrastructure, IT operations, desktop support, and technical leadership.">
+  <title>About Andrew Ryder — Software, Systems &amp; Technology</title>
+  <meta name="description"
+    content="Learn about Andrew Ryder's approach to software development, systems, infrastructure, automation, and meaningful work with smaller organizations.">
   <link rel="canonical" href="https://www.andrewtryder.com/about/">
+  <link rel="alternate" type="application/rss+xml" title="Andrew Ryder — Technical Notes &amp; Articles"
+    href="/blog/feed.xml">
 
   <!-- Favicon -->
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/brand/atr-favicon.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="About &amp; Technical Experience — Andrew Ryder">
-  <meta property="og:description" content="Background and practical philosophy of Andrew Ryder. Technologist with experience spanning software engineering, infrastructure, IT operations, and technical leadership.">
+  <meta property="og:title" content="About Andrew Ryder — Software, Systems &amp; Technology">
+  <meta property="og:description"
+    content="Learn about Andrew Ryder's approach to software development, systems, infrastructure, automation, and meaningful work with smaller organizations.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.andrewtryder.com/about/">
   <meta property="og:site_name" content="Andrew Ryder">
@@ -23,198 +29,183 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Andrew Ryder — Software, systems, and practical problem-solving">
+  <meta property="og:image:alt" content="Andrew Ryder — Building useful software. Supporting meaningful work. Software, systems, infrastructure, and automation.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About Andrew Ryder — Software, Systems &amp; Technology">
+  <meta name="twitter:description"
+    content="Learn about Andrew Ryder's approach to software development, systems, infrastructure, automation, and meaningful work with smaller organizations.">
   <meta name="twitter:image" content="https://www.andrewtryder.com/assets/images/og-andrew-ryder.jpg">
+  <meta name="twitter:image:alt" content="Andrew Ryder — Building useful software. Supporting meaningful work. Software, systems, infrastructure, and automation.">
 
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="/css/style.css">
 </head>
+
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <header class="site-header">
+  <!-- site:header:start -->
+<header class="site-header">
     <div class="container nav-wrap">
-      <a href="/" class="site-title" aria-label="Andrew Ryder Home">Andrew Ryder</a>
-      <nav class="site-nav" aria-label="Primary Navigation">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/projects/" class="nav-link">Projects</a>
-        <a href="/blog/" class="nav-link">Blog</a>
-        <a href="/creative/" class="nav-link">Photography</a>
-        <a href="/about/" class="nav-link active" aria-current="page">About</a>
-        <a href="/contact/" class="nav-link">Contact</a>
+      <a href="/" class="brand-lockup brand-lockup--header">
+        <img src="/assets/brand/atr-monogram-positive.svg" alt="" width="34" height="23" class="brand-lockup__mark" decoding="async">
+        <span class="brand-lockup__name">Andrew Ryder</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          type="button"
+          class="nav-toggle"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+          aria-expanded="false"
+        >
+          <svg class="nav-toggle-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="2" y1="4" x2="14" y2="4"></line>
+            <line x1="2" y1="8" x2="14" y2="8"></line>
+            <line x1="2" y1="12" x2="14" y2="12"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/projects/" class="nav-link">Projects</a></li>
+          <li><a href="/about/" class="nav-link active" aria-current="page">About</a></li>
+          <li><a href="/blog/" class="nav-link">Blog</a></li>
+          <li><a href="/creative/" class="nav-link">Photography</a></li>
+          <li><a href="/contact/" class="nav-link nav-link--cta">Work with me</a></li>
+        </ul>
       </nav>
     </div>
   </header>
+<!-- site:header:end -->
 
   <main id="main-content">
     <section>
       <div class="container">
         <div class="section-header">
-          <span class="label-tech">Background &middot; Perspective</span>
-          <h1 class="section-title">About Me</h1>
+          <h1 class="section-title">About</h1>
         </div>
 
         <div class="about-intro-grid">
           <div class="about-intro-text">
             <p class="lead">
-              I have a broad background in technology, spanning software development, infrastructure, networking, IT operations, and technical leadership.
+              I'm an independent developer and technology professional based in New Hampshire.
             </p>
 
             <p>
-              Over the years, I've worked in a variety of roles, including Cofounder/CTO and Head of Technology. But I've always enjoyed being directly involved in the work—whether that's troubleshooting a difficult technical problem, building an application, maintaining systems, or helping someone get technology working the way it should.
+              Much of my work involves making information easier to access and use. I've built applications that
+              organize research, track local prices, monitor municipal meetings, collect community events, and automate
+              publishing.
             </p>
 
             <p>
-              More recently, I've been spending a lot of time working with AI. I use it in my own development workflows and continue exploring how language models, automation, and integrations can make software more useful and solve practical problems. I'm particularly interested in understanding both what these tools can do and where their limitations matter.
-            </p>
-
-            <p>
-              Across all of this, what I enjoy most is learning how things work, solving problems, and building things that are genuinely useful.
+              My background spans software development, infrastructure, networking, IT operations, and technical
+              leadership, including experience as a Cofounder and CTO and as a Head of Technology.
             </p>
           </div>
 
           <div class="about-portrait-wrap">
             <picture>
-              <source srcset="/assets/images/andrew-ryder-portrait.webp" type="image/webp">
-              <img
-                src="/assets/images/andrew-ryder-portrait.jpg"
-                alt="Portrait of Andrew Ryder"
-                width="1013"
-                height="766"
-                class="about-portrait"
-                loading="eager"
-                decoding="async"
-              >
+              <source srcset="/assets/images/andrew-ryder-hedcut.webp" type="image/webp">
+              <img src="/assets/images/andrew-ryder-hedcut.png" alt="Illustrated portrait of Andrew Ryder." width="1024"
+                height="764" class="about-portrait" loading="eager" decoding="async">
             </picture>
           </div>
         </div>
 
-        <!-- Areas of Practice Grid -->
-        <div style="margin-top: 3.5rem;">
-          <h2 style="font-size: 1.55rem; margin-bottom: 0.5rem;">Areas of Practical Experience</h2>
-          <p class="muted" style="margin-bottom: 2rem;">My experience covers software, systems, infrastructure, support, and the technologies that connect them.</p>
-
-          <div class="experience-grid">
-            <div class="experience-block">
-              <h3 class="experience-block-title">Software Engineering</h3>
-              <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1rem;">
-                Designing clean, maintainable web applications and edge services with modern TypeScript, Python, and C++. Focus on typed architectures, pragmatic test suites, and schema-backed persistence using SQLite and PostgreSQL.
-              </p>
-              <ul class="experience-list">
-                <li class="experience-item">
-                  <strong>Languages</strong>
-                  <span>TypeScript, Python, C++, Swift, SQL</span>
-                </li>
-                <li class="experience-item">
-                  <strong>Web &amp; Edge</strong>
-                  <span>React Router SSR, Vite, Cloudflare Workers</span>
-                </li>
-                <li class="experience-item">
-                  <strong>Databases</strong>
-                  <span>Cloudflare D1, SQLite, PostgreSQL</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="experience-block">
-              <h3 class="experience-block-title">Infrastructure &amp; Networking</h3>
-              <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1rem;">
-                Operating local and cloud infrastructure with an emphasis on reliability and security. Building automated ingestion workflows, network monitoring daemons, and reliable telecommunications bridges.
-              </p>
-              <ul class="experience-list">
-                <li class="experience-item">
-                  <strong>Operating Systems</strong>
-                  <span>Debian/Ubuntu Linux, macOS, Windows Server</span>
-                </li>
-                <li class="experience-item">
-                  <strong>Networking</strong>
-                  <span>UniFi, VLAN segmentation, DNS, VoIP (SIP)</span>
-                </li>
-                <li class="experience-item">
-                  <strong>Automation</strong>
-                  <span>Docker, cron orchestration, reverse proxies</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="experience-block">
-              <h3 class="experience-block-title">IT Operations &amp; Support</h3>
-              <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1rem;">
-                Direct, empathetic technical support for real people. Diagnosing hardware failures, managing workstation deployments, configuring peripherals, and designing workflows that reduce confusion.
-              </p>
-              <ul class="experience-list">
-                <li class="experience-item">
-                  <strong>Mac Support</strong>
-                  <span>Apple Silicon fleet maintenance, native tools</span>
-                </li>
-                <li class="experience-item">
-                  <strong>Identity &amp; Auth</strong>
-                  <span>Single Sign-On, password managers, MFA</span>
-                </li>
-                <li class="experience-item">
-                  <strong>Internal Tools</strong>
-                  <span>Administrative panels, approval workflows</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="experience-block">
-              <h3 class="experience-block-title">AI, Automation &amp; Integrations</h3>
-              <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1rem;">
-                I work with AI-assisted development, language models, APIs, and automation to build and improve practical tools. My interests include integrating AI into existing workflows, evaluating its output, and understanding where it can reliably reduce manual work.
-              </p>
-              <ul class="experience-list">
-                <li class="experience-item">
-                  <strong>AI &amp; Language Models</strong>
-                  <span>AI-assisted development, workflow integration, output evaluation</span>
-                </li>
-                <li class="experience-item">
-                  <strong>Home Assistant &amp; IoT</strong>
-                  <span>Custom Home Assistant Community Store (HACS) integrations, async Python, local automation</span>
-                </li>
-                <li class="experience-item">
-                  <strong>APIs &amp; Data Services</strong>
-                  <span>REST endpoints, webhook pipelines, OAuth, resilient retries</span>
-                </li>
-              </ul>
-            </div>
-          </div>
+        <div class="prose-section" style="margin-top: 3rem;">
+          <h2>How I approach technology</h2>
+          <p>
+            I believe technology should make things simpler, not more complicated. Sometimes that means building a new
+            application. Other times, it means connecting existing systems, automating a repetitive task, or making
+            better use of the tools already in place.
+          </p>
+          <p>
+            I value straightforward solutions, thoughtful engineering, clear documentation, and software that can be
+            maintained long after it's built.
+          </p>
         </div>
 
-        <!-- Education & Current Focus -->
-        <div style="margin-top: 4rem; max-width: var(--reading-width);">
-          <h2 style="font-size: 1.55rem; margin-bottom: 1rem;">Education &amp; Current Focus</h2>
-          
+        <div class="prose-section" style="margin-top: 3rem;">
+          <h2>The work that interests me</h2>
           <p>
-            I earned a Bachelor of Science in Computer Information Systems from Southern New Hampshire University.
+            I particularly enjoy working with smaller, established organizations, where relationships matter and the connection
+            between the work and its purpose is clear. Small businesses, family-owned companies, schools, nonprofits, and
+            faith-based organizations are especially appealing to me.
           </p>
+          <p>
+            I'm open to consulting, project-based work, and full-time opportunities. Finding the right people and the
+            right purpose matters more to me than the particular arrangement.
+          </p>
+          <p>
+            If you'd like to know more about my professional background or discuss working together, I'd welcome a
+            conversation.
+          </p>
+        </div>
 
+        <div class="prose-section about-work-summary" style="margin-top: 3rem;">
+          <h2>My independent work</h2>
           <p>
-            I continue to build independent software and infrastructure projects, with a growing focus on AI, automation, and tools that solve practical problems. I'm interested in opportunities where I can apply my experience across software, systems, and IT to do useful work.
+            My projects include community applications, research tools, native macOS software, networking utilities, and
+            Home Assistant integrations. Most began with a problem I encountered myself or a need I saw someone else
+            struggling with.
           </p>
+          <div class="section-actions">
+            <a href="/projects/" class="text-link">Explore my projects <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+        <div class="section-actions" style="margin-top: 2rem;">
+          <a href="/contact/" class="btn btn-primary">Get in touch <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <p class="footer-note">
-        Andrew Ryder
-      </p>
-      <div class="footer-links">
-        <a href="https://github.com/andrewtryder" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.flickr.com/photos/andrewtryder/" target="_blank" rel="noopener">Flickr</a>
-        <a href="mailto:atr@andrewtryder.com">Email</a>
+  <!-- site:footer:start -->
+<footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="brand-lockup brand-lockup--footer">
+        <img src="/assets/brand/atr-monogram-positive.svg" alt="" width="34" height="23" class="brand-lockup__mark" decoding="async">
+        <span class="brand-lockup__name">Andrew Ryder</span>
+      </a>
+          <p class="footer-tagline">Building useful software. Supporting meaningful work.</p>
+          <p class="footer-location">Based in New Hampshire.</p>
+        </div>
+        <div class="footer-group">
+          <h2 class="footer-heading">Explore</h2>
+          <ul class="footer-list">
+            <li><a href="/projects/">Projects</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/creative/">Photography</a></li>
+          </ul>
+        </div>
+        <div class="footer-group">
+          <h2 class="footer-heading">Connect</h2>
+          <ul class="footer-list">
+            <li><a href="/contact/">Work with me</a></li>
+            <li><a href="https://github.com/andrewtryder" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="mailto:atr@andrewtryder.com">Email</a></li>
+            <li><a href="https://www.flickr.com/photos/andrewtryder/" target="_blank" rel="noopener">Flickr</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 Andrew Ryder</p>
       </div>
     </div>
   </footer>
+<!-- site:footer:end -->
 
   <script src="/js/main.js"></script>
 </body>
+
 </html>

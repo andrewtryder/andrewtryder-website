@@ -9,12 +9,16 @@
     "dev": "netlify dev",
     "preview:netlify": "netlify dev",
     "start": "python3 -m http.server 8000",
-    "preview:dist": "python3 -m http.server 8000 --directory dist"
+    "preview:dist": "python3 -m http.server 8000 --directory dist",
+    "verify:site": "node scripts/verify-site.mjs"
   },
   "devDependencies": {
+    "@netlify/plugin-sitemap": "^0.8.1",
+    "axe-core": "^4.14.1",
     "gray-matter": "^4.0.3",
     "marked": "^18.4.0",
     "netlify-cli": "^27.12.0",
-    "netlify-plugin-checklinks": "^4.1.1"
+    "netlify-plugin-checklinks": "^4.1.1",
+    "playwright": "^1.65.2"
   }
 }

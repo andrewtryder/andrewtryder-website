@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Andrew Ryder ATR Monogram (Filled Square)">
+  <title>Andrew Ryder ATR Monogram (Filled Square)</title>
+  <rect x="0" y="0" width="160" height="160" fill="#202A28"/>
+  <g transform="translate(17.5, 36)">
+    <path d="M 30.818 4 H 40 L 26.331 44.5 H 63.5 V 53 H 23.462 L 13 84 H 3.818 Z" fill="#8C9691"/>
+    <path d="M 96 4 A 26 24.5 0 0 1 96 53 H 94 L 110.5 84 H 100.644 L 84.144 53 H 72.5 V 44.5 H 96 A 17 16 0 0 0 96 12.5 Z" fill="#8C9691"/>
+    <path d="M 40 4 H 96 V 12.5 H 72.5 V 84 H 63.5 V 12.5 H 40 Z" fill="#F5F3ED"/>
+  </g>
+</svg>

@@ -27,3 +27,11 @@
       "https://www.flickr.com",
       "https://github.com"
     ]
+
+[[plugins]]
+  package = "@netlify/plugin-sitemap"
+
+  [plugins.inputs]
+    buildDir = "dist"
+    prettyURLs = true
+    trailingSlash = true
