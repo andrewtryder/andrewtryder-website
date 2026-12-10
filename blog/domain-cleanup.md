@@ -40,7 +40,6 @@ Next came the names themselves:
 
 - **Removed stale subdomains,** such as an old status-check host with nothing behind it. A record pointing at a service that's gone is a dangling record, and in the wrong circumstances someone else can take over what it points to.
 - **Made redirects deliberate.** A short-link subdomain now redirects where it should, and `www` and platform default addresses redirect to the canonical domain, so visitors and search engines see one address.
-- **Kept home-lab names intentional.** A few names deliberately point at home. Separately, I moved the local network's own naming to `home.arpa`, so public names resolve correctly from inside the house too.
 
 I also checked Search Console domain verification and sitemaps so the search side matched the canonical setup.
 
@@ -76,6 +75,5 @@ I made the decisions, especially ones with consequences like auto-renew and emai
 
 - **Inventory first, change second.**
 - **Verify from the outside.** A record in a dashboard and the answer the internet gets aren't always the same story.
-- **Make it a habit.** Put a domain audit on the calendar once or twice a year, and after any site or service is retired.
 
 Domain hygiene isn't glamorous, but it protects your name, your mail, and your visitors, and it quietly prevents a bad day. If you own domains, make it routine maintenance. Start with email policy and DNSSEC.
