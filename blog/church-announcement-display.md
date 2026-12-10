@@ -1,6 +1,6 @@
 ---
 title: "A church announcement board my wife can update from Canva"
-date: 2025-11-16
+date: 2026-11-18
 summary: "How I paired Canva, Make.com, Google Cloud Storage, and AbleSign to turn an old 32-inch TV and a Fire Stick into an announcement board for a local church, one that picks up my wife's slide changes on its own within a few hours."
 ---
 
