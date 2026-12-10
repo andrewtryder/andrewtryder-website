@@ -71,9 +71,4 @@ I made the decisions, especially ones with consequences like auto-renew and emai
 - **CAA (optional):** limit which certificate authorities can issue certificates for a domain.
 - **Registrar settings:** confirm transfer locks, contact details, and a deliberate auto-renew choice.
 
-## What I'd do again
-
-- **Inventory first, change second.**
-- **Verify from the outside.** A record in a dashboard and the answer the internet gets aren't always the same story.
-
 Domain hygiene isn't glamorous, but it protects your name, your mail, and your visitors, and it quietly prevents a bad day. If you own domains, make it routine maintenance. Start with email policy and DNSSEC.
