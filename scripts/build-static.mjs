@@ -1,7 +1,7 @@
 import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { basename, resolve } from 'node:path';
 import matter from 'gray-matter';
-import { marked } from 'marked';
+import { marked, Renderer } from 'marked';
 import { PROJECT_DETAIL_IDS, PROJECTS_BY_ID } from '../data/projects.mjs';
 import {
   escapeHtml,
@@ -28,6 +28,7 @@ const staticAssetPaths = [
   'assets',
   'favicon.ico',
   'apple-touch-icon.png',
+  'robots.txt',
 ];
 
 const htmlPages = [
@@ -169,6 +170,24 @@ ${mainContent}
 `;
 }
 
+// Bare URLs in Markdown are auto-linked by marked's built-in GFM support.
+// External links open in a new tab, matching the rest of the site's
+// `target="_blank" rel="noopener"` convention. Relative, mailto:, and
+// same-site links are left unchanged.
+class BlogRenderer extends Renderer {
+  link(token) {
+    const html = super.link(token);
+    const href = token.href ?? '';
+    const isExternal =
+      /^https?:\/\//i.test(href) && !href.startsWith(`${SITE_ORIGIN}/`) && href !== SITE_ORIGIN;
+    return isExternal ? html.replace(/^<a /, '<a target="_blank" rel="noopener" ') : html;
+  }
+}
+
+function renderMarkdown(content) {
+  return marked.parse(content, { gfm: true, renderer: new BlogRenderer() });
+}
+
 async function loadBlogPosts() {
   const blogDir = resolve(root, 'blog');
   let entries;
@@ -205,7 +224,7 @@ async function loadBlogPosts() {
       date,
       updated,
       project,
-      htmlBody: marked.parse(content).replaceAll('<pre><code', '<pre tabindex="0"><code'),
+      htmlBody: renderMarkdown(content).replaceAll('<pre><code', '<pre tabindex="0"><code'),
       sortKey: parsePostDate(date),
     });
   }
@@ -214,8 +233,36 @@ async function loadBlogPosts() {
   return posts;
 }
 
-function renderBlogIndex(posts) {
-  const entries = posts
+// Blog index pagination: number of posts shown per index page.
+const BLOG_POSTS_PER_PAGE = 10;
+
+function blogIndexPagePath(pageNumber) {
+  return pageNumber === 1 ? '/blog/' : `/blog/page/${pageNumber}/`;
+}
+
+function renderBlogPagination(pageNumber, totalPages) {
+  if (totalPages <= 1) return '';
+
+  const newer = pageNumber > 1
+    ? `<a class="blog-pagination-link blog-pagination-link--newer" href="${blogIndexPagePath(pageNumber - 1)}" rel="prev">&larr; Newer posts</a>`
+    : '<span class="blog-post-nav-spacer" aria-hidden="true"></span>';
+  const older = pageNumber < totalPages
+    ? `<a class="blog-pagination-link blog-pagination-link--older" href="${blogIndexPagePath(pageNumber + 1)}" rel="next">Older posts &rarr;</a>`
+    : '<span class="blog-post-nav-spacer" aria-hidden="true"></span>';
+
+  return `
+        <nav class="blog-pagination" aria-label="Blog pages">
+          ${newer}
+          <span class="blog-pagination-status">Page ${pageNumber} of ${totalPages}</span>
+          ${older}
+        </nav>`;
+}
+
+function renderBlogIndex(posts, pageNumber = 1) {
+  const totalPages = Math.max(1, Math.ceil(posts.length / BLOG_POSTS_PER_PAGE));
+  const pagePosts = posts.slice((pageNumber - 1) * BLOG_POSTS_PER_PAGE, pageNumber * BLOG_POSTS_PER_PAGE);
+
+  const entries = pagePosts
     .map((post) => {
       const projectLabel = post.project
         ? `<span class="blog-entry-project">${escapeHtml(post.project.name)}</span>`
@@ -241,15 +288,17 @@ function renderBlogIndex(posts) {
         </div>
         <div class="blog-list">
 ${entries || '          <p class="muted">No posts yet.</p>'}
-        </div>
+        </div>${renderBlogPagination(pageNumber, totalPages)}
       </div>
     </section>`;
 
+  const pageSuffix = pageNumber > 1 ? ` (Page ${pageNumber})` : '';
+
   return pageShell({
-    title: 'Notes on Building Software — Andrew Ryder',
+    title: `Notes on Building Software${pageSuffix} — Andrew Ryder`,
     description:
       'Writing about the problems behind my projects, how I solve them, and what I learn along the way.',
-    canonical: `${SITE_ORIGIN}/blog/`,
+    canonical: `${SITE_ORIGIN}${blogIndexPagePath(pageNumber)}`,
     activePage: 'blog',
     mainContent,
   });
@@ -386,8 +435,18 @@ async function buildBlog() {
   const blogOutput = resolve(output, 'blog');
   await mkdir(blogOutput, { recursive: true });
 
-  await writeFile(resolve(blogOutput, 'index.html'), renderBlogIndex(posts), 'utf8');
+  await writeFile(resolve(blogOutput, 'index.html'), renderBlogIndex(posts, 1), 'utf8');
   await writeFile(resolve(blogOutput, 'feed.xml'), renderBlogFeed(posts), 'utf8');
+
+  const totalPages = Math.ceil(posts.length / BLOG_POSTS_PER_PAGE);
+  for (let pageNumber = 2; pageNumber <= totalPages; pageNumber += 1) {
+    const pageDir = resolve(blogOutput, 'page', String(pageNumber));
+    await mkdir(pageDir, { recursive: true });
+    await writeFile(resolve(pageDir, 'index.html'), renderBlogIndex(posts, pageNumber), 'utf8');
+  }
+  if (totalPages > 1) {
+    console.log(`Generated ${totalPages - 1} additional blog index page(s) in ${resolve(blogOutput, 'page')}`);
+  }
 
   for (let index = 0; index < posts.length; index += 1) {
     const post = posts[index];
