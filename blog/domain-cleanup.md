@@ -2,7 +2,6 @@
 title: "Cleaning up close to 20 domains, with an assistant that checks its own work"
 date: 2026-12-10
 summary: "How I did a cleanup pass across close to 20 domains for personal and client projects, covering DNSSEC, email authentication, stale records, and redirects, and why having Grok Bot both verify and implement made it go well."
-draft: true
 ---
 
 I maintain close to 20 domains across personal and client projects. All of them are registered and served through Cloudflare, while the sites behind them live in different places, including Cloudflare Pages, Cloudflare Workers, Netlify, Vercel, and Google Cloud. Over the years, things pile up: an old subdomain nobody uses, a mail policy that was never set, a redirect that isn't quite right.
