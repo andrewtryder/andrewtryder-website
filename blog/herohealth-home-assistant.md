@@ -1,6 +1,6 @@
 ---
 title: "Teaching Home Assistant to tell us when the pills are running low"
-date: 2026-12-01
+date: 2026-11-25
 summary: "Why I built a Home Assistant integration and a Python library for the Hero Health pill dispenser, how the low-medication announcements work, and what it took to ship them to HACS and PyPI."
 ---
 
