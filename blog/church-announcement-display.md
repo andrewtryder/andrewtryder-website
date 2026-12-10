@@ -6,9 +6,9 @@ summary: "How I paired Canva, Make.com, Google Cloud Storage, and AbleSign to tu
 
 Every church has the same small problem: the announcements change every week, and somebody has to get them in front of people.
 
-At a local church, the "somebody" is my wife, and she is not (and should not have to be) a developer. She builds the weekly announcements as a slideshow in Canva. What I wanted was for that to be the *only* thing she ever has to touch: she edits the slides, hits save, and the TV on the wall catches up on its own. No USB sticks, no re-exporting, no calling me.
+At a local church, the "somebody" is my wife, and she is not (and should not have to be) a developer. She builds the weekly announcements as a slideshow in [Canva](https://www.canva.com/). What I wanted was for that to be the *only* thing she ever has to touch: she edits the slides, hits save, and the TV on the wall catches up on its own. No USB sticks, no re-exporting, no calling me.
 
-This post is how I got there, using an old 32-inch TV that a church member donated, a $20 Amazon Fire Stick, Make.com, and a little bit of Google Cloud.
+This post is how I got there, using an old 32-inch TV that a church member donated, a $20 Amazon Fire Stick, [Make.com](https://www.make.com/), and a little bit of [Google Cloud](https://cloud.google.com/).
 
 ![Viewed from behind and below, an old 32-inch TV hangs on a black articulating wall arm above a window, with a bundle of power and video cables tucked around the mount.](/assets/images/blog/church-announcement-display/church-display-tv.jpg)
 
@@ -30,7 +30,7 @@ There was a second constraint, too. The weekly announcements are one Canva file,
 
 Here is the whole chain:
 
-**Canva → Make.com → Google Cloud Storage → AbleSign on the Fire Stick → TV**
+**Canva → Make.com → Google Cloud Storage → [AbleSign](https://www.ablesign.tv/) on the Fire Stick → TV**
 
 - **Canva** is where my wife designs the slides. Each slide is one announcement: weekly services, adult groups, a bake sale, a save-the-date.
 - **Make.com** watches the "last saved" time on one specific Canva design. When that changes, it exports the design as an MP4 and puts the new file in Google Cloud Storage. Because it watches one specific file, we can keep other Canva files for special events and switch between them without losing the original.

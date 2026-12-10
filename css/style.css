@@ -2758,3 +2758,38 @@ dialog.photo-lightbox::backdrop {
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
+
+/* Blog index pagination */
+.blog-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.blog-pagination-link {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--accent-evergreen);
+  text-decoration: none;
+}
+
+.blog-pagination-link:hover {
+  color: var(--accent-evergreen-hover);
+}
+
+.blog-pagination-link--older {
+  text-align: right;
+  margin-left: auto;
+}
+
+.blog-pagination-status {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  order: 0;
+}

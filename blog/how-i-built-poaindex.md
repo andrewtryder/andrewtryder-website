@@ -32,7 +32,7 @@ pnpm ntep:audit
 pnpm ntep:verify
 ```
 
-Parsing real-world NTEP archives meant dealing with grouped-month table layouts, Latin-1 HTML encodings, orphan report versions, and PDF tables from older trial cycles. Every parser behavior is pinned against golden fixtures (`fixtures/txt/`, `fixtures/pdf/`, `fixtures/html/`, `fixtures/expected/`), and nothing gets promoted to production without passing an audit gate. Raw authoritative sources live in Git and a Cloudflare R2 cold-storage bucket (poaindex-source-archive) so the entire corpus can always be rebuilt from scratch.
+Parsing real-world NTEP archives meant dealing with grouped-month table layouts, Latin-1 HTML encodings, orphan report versions, and PDF tables from older trial cycles. Every parser behavior is pinned against golden fixtures (`fixtures/txt/`, `fixtures/pdf/`, `fixtures/html/`, `fixtures/expected/`), and nothing gets promoted to production without passing an audit gate. Raw authoritative sources live in Git and a [Cloudflare](https://www.cloudflare.com/) R2 cold-storage bucket (poaindex-source-archive) so the entire corpus can always be rebuilt from scratch.
 
 ### Reconciling Cultivar Names and Geography
 
