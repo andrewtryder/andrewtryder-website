@@ -2,10 +2,9 @@
 title: "Teaching Home Assistant to tell us when the pills are running low"
 date: 2026-12-01
 summary: "Why I built a Home Assistant integration and a Python library for the Hero Health pill dispenser, how the low-medication announcements work, and what it took to ship them to HACS and PyPI."
-draft: true
 ---
 
-Our house has a Hero Health pill dispenser, and it is a really good product. [Add one line on why it's in your house, in whatever level of detail you're comfortable sharing.] It holds the medications, knows the schedule, and keeps a record of what was taken and when.
+Our house has a Hero Health pill dispenser, and it is a really good product. It holds the medications, knows the schedule, and keeps a record of what was taken and when.
 
 What it doesn't do on its own is tell *the rest of the house* anything. And in our house, the thing we most need to know is the boring, practical one: **which pills are running low**, early enough to get a refill without a scramble.
 
@@ -27,11 +26,11 @@ The integration is also careful about privacy. Detailed medication information i
 
 ## 3. The announcement that started it all
 
-This is the use case I care about most. Twice a day, morning and evening, Home Assistant checks the dispenser's low-medication sensor. [Confirm: 7:30 AM and 6:30 PM in our house, as in the repo's example automation?] If nothing is low, it says nothing, because a device that talks all day gets muted. If something is low, it reads the medication names aloud: "Attention. One medication is running low," followed by the name.
+This is the use case I care about most. Twice a day, morning and evening, Home Assistant checks the dispenser's low-medication sensor. If nothing is low, it says nothing, because a device that talks all day gets muted. If something is low, it reads the medication names aloud: "Attention. One medication is running low," followed by the name.
 
 One small lesson is worth passing along. The sensor's main value is a *count*; the names live alongside it. My first instinct was to speak the count, which would have announced "1" instead of the medicine. The automation uses the names, so what the house hears is actually useful.
 
-[Describe your actual setup: which speakers or displays the announcement plays on.]
+The announcement plays over the speakers we already have around the house, so nobody has to open an app to find out it's time to call the pharmacy.
 
 It's a small thing, but it turns a number buried in an app into something the whole household hears at breakfast and dinner.
 
@@ -45,7 +44,7 @@ If you only want monitoring and announcements, you can ignore that button comple
 
 ## 5. How it got built and shipped
 
-I built this with a lot of help from AI coding agents, and I reviewed, tested and shipped the work myself. That combination let me move quickly without lowering the bar. [Optional: a line about your workflow.]
+I built this with a lot of help from AI coding agents, and I reviewed, tested and shipped the work myself. That combination let me move quickly without lowering the bar.
 
 A few highlights I'm proud of:
 
