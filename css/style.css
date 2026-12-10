@@ -2749,3 +2749,12 @@ dialog.photo-lightbox::backdrop {
 
 .directory-item-links { margin-top: 0.8rem; }
 .directory-action-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+.blog-post .prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem 0 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
