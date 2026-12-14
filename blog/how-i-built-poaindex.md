@@ -9,7 +9,7 @@ project:
 
 Choosing a grass variety for your lawn shouldn't require reading decades of agricultural research reports.
 
-I built PoaIndex to make published turfgrass research easier to explore. It brings historical trial results into a searchable application, helping people compare varieties based on regional evidence rather than what's currently available in stores.
+I built [PoaIndex](/projects/poaindex/) to make published turfgrass research easier to explore. It brings historical trial results into a searchable application, helping people compare varieties based on regional evidence rather than what's currently available in stores.
 
 This article explains how I collected and organized the research, built the ranking system, and deployed the application.
 
@@ -17,7 +17,7 @@ If you have ever tried to pick grass seed for a yard using actual agronomic data
 
 The catch is usability. The data lives across decades of plain-text tables, PDFs, HTML pages, and CSV files with inconsistent headers, legacy character encodings, and cultivar designations that change once an experimental line becomes a commercial variety. Comparing how cultivars actually performed near your ZIP code meant opening dozens of files and mentally reconciling names across trial cycles.
 
-I built [PoaIndex](https://www.poaindex.com/) to bridge that gap: enter a ZIP code, answer a few questions about sun, irrigation, traffic, and maintenance, and see cultivar rankings grounded in local and regional NTEP trial evidence—with no accounts, no paywalls, and no affiliate bias.
+I built PoaIndex to bridge that gap: enter a ZIP code, answer a few questions about sun, irrigation, traffic, and maintenance, and see cultivar rankings grounded in local and regional NTEP trial evidence—with no accounts, no paywalls, and no affiliate bias.
 
 ## 1. Starting with an offline, certified data pipeline
 
@@ -32,14 +32,14 @@ pnpm ntep:audit
 pnpm ntep:verify
 ```
 
-Parsing real-world NTEP archives meant dealing with grouped-month table layouts, Latin-1 HTML encodings, orphan report versions, and PDF tables from older trial cycles. Every parser behavior is pinned against golden fixtures (`fixtures/txt/`, `fixtures/pdf/`, `fixtures/html/`, `fixtures/expected/`), and nothing gets promoted to production without passing an audit gate. Raw authoritative sources live in Git and a Cloudflare R2 cold-storage bucket (poaindex-source-archive) so the entire corpus can always be rebuilt from scratch.
+Parsing real-world NTEP archives meant dealing with grouped-month table layouts, Latin-1 HTML encodings, orphan report versions, and PDF tables from older trial cycles. Every parser behavior is pinned against golden fixtures (`fixtures/txt/`, `fixtures/pdf/`, `fixtures/html/`, `fixtures/expected/`), and nothing gets promoted to production without passing an audit gate. Raw authoritative sources live in Git and a Cloudflare [R2](https://www.cloudflare.com/products/r2/) cold-storage bucket (poaindex-source-archive) so the entire corpus can always be rebuilt from scratch.
 
 ### Reconciling Cultivar Names and Geography
 
 Raw trial scores are only half the problem. Two other pieces had to be modeled cleanly in shared workspace packages:
 
 - **Geography (`packages/location-data`, `packages/turf-zones`)**: Resolving USPS ZIP codes and ZCTAs into turf zones so recommendations can weight nearby NTEP trial sites instead of flattening the country into a single national average.
-- **Cultivar identity (`packages/aosca-data`)**: Enriching NTEP entries with AOSCA identity records and a reviewed commercial-to-designation equivalence overlay, so an experimental code tested in one trial is properly linked to its commercial name without merging distinct cultivars.
+- **Cultivar identity (`packages/aosca-data`)**: Enriching NTEP entries with [AOSCA](https://www.aosca.org/) identity records and a reviewed commercial-to-designation equivalence overlay, so an experimental code tested in one trial is properly linked to its commercial name without merging distinct cultivars.
 
 ## 2. How the recommendation engine evolved
 
@@ -65,13 +65,13 @@ If a cultivar ranks high in NTEP trials but isn't carried by any tracked retaile
 
 ## 4. Retiring Postgres for a Cloudflare-only stack (D1 + R2)
 
-PoaIndex originally served its read-only API from PostgreSQL behind Cloudflare Hyperdrive (hosted on Supabase). That worked for early iteration, but for a read-only, periodically refreshed scientific dataset, maintaining a live Postgres instance and connection pooler was unnecessary overhead.
+PoaIndex originally served its read-only API from PostgreSQL behind [Cloudflare Hyperdrive](https://developers.cloudflare.com/hyperdrive/) (hosted on [Supabase](https://supabase.com/)). That worked for early iteration, but for a read-only, periodically refreshed scientific dataset, maintaining a live Postgres instance and connection pooler was unnecessary overhead.
 
-In mid-August 2026, I moved both staging and production serving entirely to **Cloudflare D1** (serverless SQLite) paired with **R2** for archived dumps and raw source blobs, retiring Postgres and Hyperdrive completely. Because updates are offline snapshots (`d1:import:snapshot` and `retail:d1:publish`), production serving is simple, fast, and cheap:
+In mid-August 2026, I moved both staging and production serving entirely to **Cloudflare [D1](https://www.cloudflare.com/products/d1/)** (serverless SQLite) paired with **R2** for archived dumps and raw source blobs, retiring Postgres and Hyperdrive completely. Because updates are offline snapshots (`d1:import:snapshot` and `retail:d1:publish`), production serving is simple, fast, and cheap:
 
 - Switched percentile lookups to batched `IN` queries and concurrent D1 reads to cut tall fescue recommendation latency.
-- Added a same-origin Cloudflare Pages Functions BFF (`/resources/...`) in front of the private API Worker so workers.dev stays locked down, with plan-aware edge rate limiting and Cloudflare Turnstile protecting recommendation endpoints.
-- Added an Access-JWT-gated Admin v2 dashboard for monitoring data freshness and runner health, plus external readiness checks (`/resources/health/ready`) wired into my central Uptime Kuma instance.
+- Added a same-origin [Cloudflare Pages](https://www.cloudflare.com/products/pages/) Functions BFF (`/resources/...`) in front of the private API Worker so workers.dev stays locked down, with plan-aware edge rate limiting and Cloudflare [Turnstile](https://www.cloudflare.com/products/turnstile/) protecting recommendation endpoints.
+- Added an Access-JWT-gated Admin v2 dashboard for monitoring data freshness and runner health, plus external readiness checks (`/resources/health/ready`) wired into my central [Uptime Kuma](https://github.com/louislam/uptime-kuma) instance.
 
 ## 5. Static prerendering meets an interactive SPA
 
@@ -87,7 +87,7 @@ Two production gotchas surfaced along the way and led to clean fixes:
 
 ## 6. Privacy-first observability
 
-I initially wired up Cloudflare Zaraz for product analytics, then moved to a first-party, same-origin **PostHog** ingest proxy (`/resources/ph`) with session recording and autocapture disabled, hidden source-map uploads for clean stack traces, and explicit filters to drop browser-extension noise and automated probe traffic.
+I initially wired up [Cloudflare Zaraz](https://developers.cloudflare.com/zaraz/) for product analytics, then moved to a first-party, same-origin **[PostHog](https://posthog.com/)** ingest proxy (`/resources/ph`) with session recording and autocapture disabled, hidden source-map uploads for clean stack traces, and explicit filters to drop browser-extension noise and automated probe traffic.
 
 ## What I'd repeat on future projects
 

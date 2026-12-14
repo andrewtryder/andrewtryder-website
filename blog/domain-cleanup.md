@@ -4,9 +4,9 @@ date: 2026-12-10
 summary: "How I did a cleanup pass across close to 20 domains for personal and client projects, covering DNSSEC, email authentication, stale records, and redirects, and why having Grok Bot both verify and implement made it go well."
 ---
 
-I maintain close to 20 domains across personal and client projects. All of them are registered and served through Cloudflare, while the sites behind them live in different places, including Cloudflare Pages, Cloudflare Workers, Netlify, Vercel, and Google Cloud. Over the years, things pile up: an old subdomain nobody uses, a mail policy that was never set, a redirect that isn't quite right.
+I maintain close to 20 domains across personal and client projects. All of them are registered and served through Cloudflare, while the sites behind them live in different places, including [Cloudflare Pages](https://www.cloudflare.com/products/pages/), [Cloudflare Workers](https://www.cloudflare.com/products/workers/), [Netlify](https://www.netlify.com/), [Vercel](https://vercel.com/), and [Google Cloud](https://cloud.google.com/). Over the years, things pile up: an old subdomain nobody uses, a mail policy that was never set, a redirect that isn't quite right.
 
-In early December I finally did a proper cleanup pass. Here's what I checked, what I changed, and why I leaned so heavily on Grok Bot, my AI assistant, to both verify the current state and carry out the changes.
+In early December I finally did a proper cleanup pass. Here's what I checked, what I changed, and why I leaned so heavily on [Grok Bot](https://grok.com/product/bot), my AI assistant, to both verify the current state and carry out the changes.
 
 ## 1. Why domain hygiene is easy to put off
 
@@ -31,7 +31,7 @@ The biggest piece was email authentication. Every domain falls into one of a few
 
 - **Domains that don't send mail.** I gave these an SPF record that authorizes no senders, plus a DMARC policy that tells receivers to reject anything claiming to come from them, including subdomains. It's a "null-mail" posture: parked as far as email goes, until the domain actually needs to send something.
 - **Domains that forward mail.** For some personal domains, Cloudflare Email Routing forwards addresses to a main inbox. The records that make that work have to be in place and agree with the SPF and DMARC policies around them.
-- **The domain that sends transactional mail.** One domain sends through Resend, which asks for its records under a dedicated sending subdomain. The key idea is **alignment**: DMARC checks that the domain in the visible "From" address matches what SPF and DKIM vouch for. Set up correctly, mail passes; set up wrong, legitimate mail can fail.
+- **The domain that sends transactional mail.** One domain sends through [Resend](https://resend.com/), which asks for its records under a dedicated sending subdomain. The key idea is **alignment**: DMARC checks that the domain in the visible "From" address matches what SPF and DKIM vouch for. Set up correctly, mail passes; set up wrong, legitimate mail can fail.
 
 ## 4. Stale names, redirects, and what's public
 
@@ -40,7 +40,7 @@ Next came the names themselves:
 - **Removed stale subdomains,** such as an old status-check host with nothing behind it. A record pointing at a service that's gone is a dangling record, and in the wrong circumstances someone else can take over what it points to.
 - **Made redirects deliberate.** A short-link subdomain now redirects where it should, and `www` and platform default addresses redirect to the canonical domain, so visitors and search engines see one address.
 
-I also checked Search Console domain verification and sitemaps so the search side matched the canonical setup.
+I also checked [Search Console](https://search.google.com/search-console/about) domain verification and sitemaps so the search side matched the canonical setup.
 
 ## 5. Auto-renew
 
