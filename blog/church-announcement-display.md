@@ -8,7 +8,7 @@ Every church has the same small problem: the announcements change every week, an
 
 At a local church, the "somebody" is my wife, and she is not (and should not have to be) a developer. She builds the weekly announcements as a slideshow in [Canva](https://www.canva.com/). What I wanted was for that to be the *only* thing she ever has to touch: she edits the slides, hits save, and the TV on the wall catches up on its own. No USB sticks, no re-exporting, no calling me.
 
-This post is how I got there, using an old 32-inch TV that a church member donated, a $20 Amazon Fire Stick, [Make.com](https://www.make.com/), and a little bit of [Google Cloud](https://cloud.google.com/).
+This post is how I got there, using an old 32-inch TV that a church member donated, a $20 [Amazon Fire Stick](https://www.amazon.com/fire-tv-stick), [Make.com](https://www.make.com/), and a little bit of [Google Cloud](https://cloud.google.com/).
 
 ![Viewed from behind and below, an old 32-inch TV hangs on a black articulating wall arm above a window, with a bundle of power and video cables tucked around the mount.](/assets/images/blog/church-announcement-display/church-display-tv.jpg)
 
@@ -34,10 +34,10 @@ Here is the whole chain:
 
 - **Canva** is where my wife designs the slides. Each slide is one announcement: weekly services, adult groups, a bake sale, a save-the-date.
 - **Make.com** watches the "last saved" time on one specific Canva design. When that changes, it exports the design as an MP4 and puts the new file in Google Cloud Storage. Because it watches one specific file, we can keep other Canva files for special events and switch between them without losing the original.
-- **Google Cloud Storage** holds the finished video under one fixed file name. Every new export replaces that same file, so the TV never has to be told where the new version is. The storage is readable by the public, which is what lets the Fire Stick fetch it without logging in, and nothing private lives there.
+- **[Google Cloud Storage](https://cloud.google.com/storage)** holds the finished video under one fixed file name. Every new export replaces that same file, so the TV never has to be told where the new version is. The storage is readable by the public, which is what lets the Fire Stick fetch it without logging in, and nothing private lives there.
 - **AbleSign** is the player on the Fire Stick. It loads a tiny web page I host in the same storage, and that page plays the video on a loop.
 
-On the Google Cloud side, there are no servers to keep running. There is no Cloud Run service, no Cloud Function, and no scheduled job. It is storage, plus the small web page. (I like deleting moving parts.)
+On the Google Cloud side, there are no servers to keep running. There is no [Cloud Run](https://cloud.google.com/run) service, no Cloud [Functions](https://cloud.google.com/functions) function, and no scheduled job. It is storage, plus the small web page. (I like deleting moving parts.)
 
 ### "Instantly" isn't quite right
 

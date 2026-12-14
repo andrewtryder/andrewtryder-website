@@ -91,7 +91,22 @@ function transformPageHtml(rawHtml, activePage, year) {
   html = replaceSlot(html, 'featured-apps', renderFeaturedApplicationsGrid());
   html = replaceSlot(html, 'selected-tools', renderSelectedToolsList());
   html = replaceSlot(html, 'projects-directory', renderProjectsDirectory());
+  const analytics = renderCloudflareAnalytics();
+  if (analytics && !html.includes('static.cloudflareinsights.com')) {
+    html = html.replace('</head>', `${analytics}\n</head>`);
+  }
   return html;
+}
+
+// Cloudflare Web Analytics site token for www.andrewtryder.com.
+// Leave empty to omit the beacon entirely (no broken script is emitted).
+// Set this to the site token from Cloudflare Web Analytics to enable it.
+const CLOUDFLARE_WEB_ANALYTICS_TOKEN = '';
+
+function renderCloudflareAnalytics() {
+  const token = CLOUDFLARE_WEB_ANALYTICS_TOKEN.trim();
+  if (!/^[A-Za-z0-9]+$/.test(token)) return '';
+  return `\n  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${token}"}'></script>`;
 }
 
 function headMeta({
@@ -152,6 +167,7 @@ function pageShell({ title, description, canonical, ogType, ogImage, ogImageAlt,
   return `<!doctype html>
 <html lang="en">
 <head>${headMeta({ title, description, canonical, ogType, ogImage, ogImageAlt })}
+${renderCloudflareAnalytics()}
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>

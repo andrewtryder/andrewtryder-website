@@ -6,7 +6,7 @@ summary: "How I did a cleanup pass across close to 20 domains for personal and c
 
 I maintain close to 20 domains across personal and client projects. All of them are registered and served through [Cloudflare](https://www.cloudflare.com/), while the sites behind them live in different places, including [Cloudflare Pages](https://www.cloudflare.com/products/pages/), [Cloudflare Workers](https://www.cloudflare.com/products/workers/), [Netlify](https://www.netlify.com/), [Vercel](https://vercel.com/), and [Google Cloud](https://cloud.google.com/). Over the years, things pile up: an old subdomain nobody uses, a mail policy that was never set, a redirect that isn't quite right.
 
-In early December I finally did a proper cleanup pass. Here's what I checked, what I changed, and why I leaned so heavily on Grok Bot, my AI assistant, to both verify the current state and carry out the changes.
+In early December I finally did a proper cleanup pass. Here's what I checked, what I changed, and why I leaned so heavily on [Grok Bot](https://grok.com/product/bot), my AI assistant, to both verify the current state and carry out the changes.
 
 ## 1. Why domain hygiene is easy to put off
 
@@ -29,9 +29,9 @@ If I ever move a domain's DNS to another provider, **turn DNSSEC off first**. Ot
 
 The biggest piece was email authentication. Every domain falls into one of a few buckets:
 
-- **Domains that don't send mail.** I gave these an SPF record that authorizes no senders, plus a DMARC policy that tells receivers to reject anything claiming to come from them, including subdomains. It's a "null-mail" posture: parked as far as email goes, until the domain actually needs to send something.
+- **Domains that don't send mail.** I gave these an [SPF](https://datatracker.ietf.org/doc/html/rfc7208) record that authorizes no senders, plus a [DMARC](https://datatracker.ietf.org/doc/html/rfc7489) policy that tells receivers to reject anything claiming to come from them, including subdomains. It's a "null-mail" posture: parked as far as email goes, until the domain actually needs to send something.
 - **Domains that forward mail.** For some personal domains, Cloudflare Email Routing forwards addresses to a main inbox. The records that make that work have to be in place and agree with the SPF and DMARC policies around them.
-- **The domain that sends transactional mail.** One domain sends through [Resend](https://resend.com/), which asks for its records under a dedicated sending subdomain. The key idea is **alignment**: DMARC checks that the domain in the visible "From" address matches what SPF and DKIM vouch for. Set up correctly, mail passes; set up wrong, legitimate mail can fail.
+- **The domain that sends transactional mail.** One domain sends through [Resend](https://resend.com/), which asks for its records under a dedicated sending subdomain. The key idea is **alignment**: DMARC checks that the domain in the visible "From" address matches what SPF and [DKIM](https://datatracker.ietf.org/doc/html/rfc6376) vouch for. Set up correctly, mail passes; set up wrong, legitimate mail can fail.
 
 ## 4. Stale names, redirects, and what's public
 
@@ -54,7 +54,7 @@ I have dedicated assistants for domains and hosting and for Cloudflare. Grok Bot
 
 **It implements.** Once I approved a change, it made it, then checked again to confirm the result. That closes the loop: the check after the change is the same as the one before it, so nothing is taken on faith.
 
-In the past, I'd have written a shell or Python script for a job like this. That means authenticating to the DNS provider's API, listing every zone and its records, parsing the responses, comparing them against what the lookups show, and handling edge cases like duplicate records or odd quoting in TXT values. Then comes writing the changes carefully, and testing them. It's doable, but it's a lot of plumbing. Grok Bot saved me hours of that work by verifying and implementing directly, while I reviewed and approved each change.
+In the past, I'd have written a shell or [Python](https://www.python.org/) script for a job like this. That means authenticating to the DNS provider's API, listing every zone and its records, parsing the responses, comparing them against what the lookups show, and handling edge cases like duplicate records or odd quoting in TXT values. Then comes writing the changes carefully, and testing them. It's doable, but it's a lot of plumbing. Grok Bot saved me hours of that work by verifying and implementing directly, while I reviewed and approved each change.
 
 I made the decisions, especially ones with consequences like auto-renew and email policy. The assistant did the legwork of reading, comparing, and executing.
 

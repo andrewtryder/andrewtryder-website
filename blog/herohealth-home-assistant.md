@@ -10,7 +10,7 @@ What it doesn't do on its own is tell *the rest of the house* anything. And in o
 
 We already use our [Home Assistant](https://www.home-assistant.io/) announcements for the things we want to hear without looking at a screen. So the goal was simple: when a medication is getting low, the house should say so out loud.
 
-This post is how that turned into two open-source projects: a Home Assistant integration and a Python library.
+This post is how that turned into two open-source projects: a Home Assistant integration and a [Python](https://www.python.org/) library.
 
 ## 1. Starting from a household need
 
@@ -53,7 +53,7 @@ A few highlights I'm proud of:
 - **Real users and reviewers made it better.** The HACS review caught a small resource leak that I fixed soon after, and a user's careful bug report about a setup failure led to a fix in the next release.
 - **The code grew into a Python library.** The part that talks to Hero's cloud became useful on its own, so I published it on [PyPI](https://pypi.org/) as an unofficial library and command-line tool. Releases go out through automated, trusted publishing rather than a long-lived password.
 
-Both projects are MIT licensed, and both say clearly that they're independent community projects, not affiliated with Hero Health.
+Both projects are [MIT](https://opensource.org/license/mit) licensed, and both say clearly that they're independent community projects, not affiliated with Hero Health.
 
 ## 6. A note for Hero Health
 

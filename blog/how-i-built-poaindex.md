@@ -9,7 +9,7 @@ project:
 
 Choosing a grass variety for your lawn shouldn't require reading decades of agricultural research reports.
 
-I built PoaIndex to make published turfgrass research easier to explore. It brings historical trial results into a searchable application, helping people compare varieties based on regional evidence rather than what's currently available in stores.
+I built [PoaIndex](/projects/poaindex/) to make published turfgrass research easier to explore. It brings historical trial results into a searchable application, helping people compare varieties based on regional evidence rather than what's currently available in stores.
 
 This article explains how I collected and organized the research, built the ranking system, and deployed the application.
 
@@ -32,14 +32,14 @@ pnpm ntep:audit
 pnpm ntep:verify
 ```
 
-Parsing real-world NTEP archives meant dealing with grouped-month table layouts, Latin-1 HTML encodings, orphan report versions, and PDF tables from older trial cycles. Every parser behavior is pinned against golden fixtures (`fixtures/txt/`, `fixtures/pdf/`, `fixtures/html/`, `fixtures/expected/`), and nothing gets promoted to production without passing an audit gate. Raw authoritative sources live in Git and a [Cloudflare](https://www.cloudflare.com/) R2 cold-storage bucket (poaindex-source-archive) so the entire corpus can always be rebuilt from scratch.
+Parsing real-world NTEP archives meant dealing with grouped-month table layouts, Latin-1 HTML encodings, orphan report versions, and PDF tables from older trial cycles. Every parser behavior is pinned against golden fixtures (`fixtures/txt/`, `fixtures/pdf/`, `fixtures/html/`, `fixtures/expected/`), and nothing gets promoted to production without passing an audit gate. Raw authoritative sources live in [Git](https://git-scm.com/) and a [Cloudflare](https://www.cloudflare.com/) [R2](https://www.cloudflare.com/products/r2/) cold-storage bucket (poaindex-source-archive) so the entire corpus can always be rebuilt from scratch.
 
 ### Reconciling Cultivar Names and Geography
 
 Raw trial scores are only half the problem. Two other pieces had to be modeled cleanly in shared workspace packages:
 
-- **Geography (`packages/location-data`, `packages/turf-zones`)**: Resolving USPS ZIP codes and ZCTAs into turf zones so recommendations can weight nearby NTEP trial sites instead of flattening the country into a single national average.
-- **Cultivar identity (`packages/aosca-data`)**: Enriching NTEP entries with AOSCA identity records and a reviewed commercial-to-designation equivalence overlay, so an experimental code tested in one trial is properly linked to its commercial name without merging distinct cultivars.
+- **Geography (`packages/location-data`, `packages/turf-zones`)**: Resolving [USPS](https://www.usps.com/) ZIP codes and ZCTAs into turf zones so recommendations can weight nearby NTEP trial sites instead of flattening the country into a single national average.
+- **Cultivar identity (`packages/aosca-data`)**: Enriching NTEP entries with [AOSCA](https://www.aosca.org/) identity records and a reviewed commercial-to-designation equivalence overlay, so an experimental code tested in one trial is properly linked to its commercial name without merging distinct cultivars.
 
 ## 2. How the recommendation engine evolved
 
@@ -58,24 +58,24 @@ Once the rankings worked, the obvious next question from any user is: *"Okay, th
 
 I wanted to answer that without ever letting commercial availability influence the scientific rankings. The rule became a hard architectural boundary: **retail and vegetative supplier evidence is attached strictly post-scoring.**
 
-- **Seeded cultivars (`apps/retail`)**: Offline adapters for Twin City Seed, United Seeds, Seed World USA, and Ernst (via its WooCommerce Store API) match observed retail listings conservatively against canonical cultivars using a reviewed alias table, tracking preorder and discontinued states.
+- **Seeded cultivars (`apps/retail`)**: Offline adapters for Twin City Seed, United Seeds, Seed World USA, and Ernst (via its [WooCommerce](https://woocommerce.com/) Store API) match observed retail listings conservatively against canonical cultivars using a reviewed alias table, tracking preorder and discontinued states.
 - **Vegetative cultivars (`apps/vegetative`)**: Warm-season grasses like bermudagrass, zoysiagrass, and paspalum are often sold as sod or sprigs rather than seed. Separate adapters ingest licensed producer directories from GCIA, Tahoma 31, Georgia paspalum, Sod Solutions, and NCCIA, alongside a consumer market-eligibility classification.
 
 If a cultivar ranks high in NTEP trials but isn't carried by any tracked retailer, it stays ranked high. Availability is helpful context, never a ranking signal.
 
 ## 4. Retiring Postgres for a Cloudflare-only stack (D1 + R2)
 
-PoaIndex originally served its read-only API from PostgreSQL behind Cloudflare Hyperdrive (hosted on Supabase). That worked for early iteration, but for a read-only, periodically refreshed scientific dataset, maintaining a live Postgres instance and connection pooler was unnecessary overhead.
+PoaIndex originally served its read-only API from [PostgreSQL](https://www.postgresql.org/) behind [Cloudflare Hyperdrive](https://developers.cloudflare.com/hyperdrive/) (hosted on [Supabase](https://supabase.com/)). That worked for early iteration, but for a read-only, periodically refreshed scientific dataset, maintaining a live Postgres instance and connection pooler was unnecessary overhead.
 
-In mid-August 2026, I moved both staging and production serving entirely to **Cloudflare D1** (serverless SQLite) paired with **R2** for archived dumps and raw source blobs, retiring Postgres and Hyperdrive completely. Because updates are offline snapshots (`d1:import:snapshot` and `retail:d1:publish`), production serving is simple, fast, and cheap:
+In mid-August 2026, I moved both staging and production serving entirely to **Cloudflare [D1](https://www.cloudflare.com/products/d1/)** (serverless SQLite) paired with **R2** for archived dumps and raw source blobs, retiring Postgres and Hyperdrive completely. Because updates are offline snapshots (`d1:import:snapshot` and `retail:d1:publish`), production serving is simple, fast, and cheap:
 
 - Switched percentile lookups to batched `IN` queries and concurrent D1 reads to cut tall fescue recommendation latency.
-- Added a same-origin Cloudflare Pages Functions BFF (`/resources/...`) in front of the private API Worker so workers.dev stays locked down, with plan-aware edge rate limiting and Cloudflare Turnstile protecting recommendation endpoints.
-- Added an Access-JWT-gated Admin v2 dashboard for monitoring data freshness and runner health, plus external readiness checks (`/resources/health/ready`) wired into my central Uptime Kuma instance.
+- Added a same-origin [Cloudflare Pages](https://www.cloudflare.com/products/pages/) Functions BFF (`/resources/...`) in front of the private API Worker so workers.dev stays locked down, with plan-aware edge rate limiting and Cloudflare [Turnstile](https://www.cloudflare.com/products/turnstile/) protecting recommendation endpoints.
+- Added an Access-JWT-gated Admin v2 dashboard for monitoring data freshness and runner health, plus external readiness checks (`/resources/health/ready`) wired into my central [Uptime Kuma](https://github.com/louislam/uptime-kuma) instance.
 
 ## 5. Static prerendering meets an interactive SPA
 
-The frontend (`apps/web`) is a Vite + React + TypeScript application styled with CSS custom properties bridged to Tailwind CSS v4 and shadcn/ui. It has to do two different jobs well:
+The frontend (`apps/web`) is a [Vite](https://vite.dev/) + [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) application styled with CSS custom properties bridged to [Tailwind CSS](https://tailwindcss.com/) v4 and [shadcn/ui](https://ui.shadcn.com/). It has to do two different jobs well:
 
 - Serve **68 statically prerendered SEO pages**—including editorial Guides, Grass Types landing pages, Methodology, and 45 Cultivar Explorer profiles (`/cultivars/...`)—with complete HTML, canonical URLs, and Open Graph metadata before JavaScript runs.
 - Serve an **interactive 3-step SPA flow** (`/` → `/z/:postalCode/conditions` → `/z/:postalCode/results`) plus same-species cultivar comparisons.
@@ -83,11 +83,11 @@ The frontend (`apps/web`) is a Vite + React + TypeScript application styled with
 Two production gotchas surfaced along the way and led to clean fixes:
 
 - **The SPA fallback split**: Prerendering `/` directly into `dist/index.html` meant dynamic routes like `/z/03053/results` briefly inherited the homepage's `<title>`, meta tags, and `<h1>` when Cloudflare Pages served `index.html` as a 200 fallback. The fix was saving the clean Vite shell to `dist/spa.html` before overwriting `dist/index.html` with the prerendered homepage, then having `apps/web/functions/_middleware.ts` serve `/spa` (using the pretty URL to avoid Cloudflare Pages' 308 redirect on `/spa.html`) for allowlisted SPA routes.
-- **Trimming the public JS bundle**: Shared Zod + OpenAPI contracts (`@poaindex/api-contract`) were pulling `AdminV2*` schemas and `.openapi(...)` metadata into the public entry bundle. Splitting the package into `/public`, `/admin`, and `/errors` subpaths, stripping `.openapi(...)` calls via a Vite AST transform for browser builds (while keeping the Worker's `/openapi.json` intact), and lazy-loading the results routes cut the main JS entry chunk by 26.7% (from ~640 KB down to ~469 KB raw).
+- **Trimming the public JS bundle**: Shared [Zod](https://zod.dev/) + [OpenAPI](https://openapis.org/) contracts (`@poaindex/api-contract`) were pulling `AdminV2*` schemas and `.openapi(...)` metadata into the public entry bundle. Splitting the package into `/public`, `/admin`, and `/errors` subpaths, stripping `.openapi(...)` calls via a Vite AST transform for browser builds (while keeping the Worker's `/openapi.json` intact), and lazy-loading the results routes cut the main JS entry chunk by 26.7% (from ~640 KB down to ~469 KB raw).
 
 ## 6. Privacy-first observability
 
-I initially wired up Cloudflare Zaraz for product analytics, then moved to a first-party, same-origin **PostHog** ingest proxy (`/resources/ph`) with session recording and autocapture disabled, hidden source-map uploads for clean stack traces, and explicit filters to drop browser-extension noise and automated probe traffic.
+I initially wired up [Cloudflare Zaraz](https://developers.cloudflare.com/zaraz/) for product analytics, then moved to a first-party, same-origin **[PostHog](https://posthog.com/)** ingest proxy (`/resources/ph`) with session recording and autocapture disabled, hidden source-map uploads for clean stack traces, and explicit filters to drop browser-extension noise and automated probe traffic.
 
 ## What I'd repeat on future projects
 
