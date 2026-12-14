@@ -10,13 +10,13 @@ What it doesn't do on its own is tell *the rest of the house* anything. And in o
 
 We already use our [Home Assistant](https://www.home-assistant.io/) announcements for the things we want to hear without looking at a screen. So the goal was simple: when a medication is getting low, the house should say so out loud.
 
-This post is how that turned into two open-source projects: a Home Assistant integration and a [Python](https://www.python.org/) library.
+This post is how that turned into two open-source projects: a Home Assistant integration and a Python library.
 
 ## 1. Starting from a household need
 
 Hero doesn't publish a public API, so getting the dispenser's data into Home Assistant took some digging. I'll leave that part at that, because the more interesting story is what happened once the data was flowing.
 
-My first attempt was a small private dashboard on [Cloudflare](https://www.cloudflare.com/). It proved the idea, but it sat off to the side of everything else in the house. Home Assistant is where our lights, sensors and announcements already live, so that was the right home. I rebuilt it as a proper integration, and eventually retired the one-off dashboard.
+My first attempt was a small private dashboard on Cloudflare. It proved the idea, but it sat off to the side of everything else in the house. Home Assistant is where our lights, sensors and announcements already live, so that was the right home. I rebuilt it as a proper integration, and eventually retired the one-off dashboard.
 
 ## 2. What the integration does
 
@@ -51,9 +51,9 @@ A few highlights I'm proud of:
 - **It was accepted into the default [HACS](https://www.hacs.xyz/) repository list**, so anyone can install it from inside Home Assistant.
 - **Safety came first.** Much of the early work was tightening the dispense logic, and the integration's tests run offline, never touching the live service or a real dispenser.
 - **Real users and reviewers made it better.** The HACS review caught a small resource leak that I fixed soon after, and a user's careful bug report about a setup failure led to a fix in the next release.
-- **The code grew into a Python library.** The part that talks to Hero's cloud became useful on its own, so I published it on [PyPI](https://pypi.org/) as an unofficial library and command-line tool. Releases go out through automated, trusted publishing rather than a long-lived password.
+- **The code grew into a Python library.** The part that talks to Hero's cloud became useful on its own, so I published it on PyPI as an unofficial library and command-line tool. Releases go out through automated, trusted publishing rather than a long-lived password.
 
-Both projects are [MIT](https://opensource.org/license/mit) licensed, and both say clearly that they're independent community projects, not affiliated with Hero Health.
+Both projects are MIT licensed, and both say clearly that they're independent community projects, not affiliated with Hero Health.
 
 ## 6. A note for Hero Health
 
