@@ -6,6 +6,7 @@
   },
   "scripts": {
     "build": "node scripts/build-static.mjs",
+    "csp:update": "node scripts/update-csp-hashes.mjs",
     "dev": "netlify dev",
     "preview:netlify": "netlify dev",
     "start": "python3 -m http.server 8000",

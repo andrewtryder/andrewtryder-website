@@ -102,6 +102,7 @@ The script runs against a temporary local server and checks the generated pages 
 
 - **Hosting:** Azure Static Web Apps (Free) app `swa-andrewtryder` in resource group `rg-ryder-websites` (East US 2). Default hostname: `polite-pond-042e1bc0f.8.azurestaticapps.net`.
 - **Deployment:** [.github/workflows/azure-static-web-apps.yml](.github/workflows/azure-static-web-apps.yml) deploys automatically on every push to `main`, using the GitHub Actions secret `AZURE_STATIC_WEB_APPS_API_TOKEN`. The workflow runs `npm run build`, copies `staticwebapp.config.json` into `dist/`, generates the sitemap, and publishes `dist/`.
+- **Security headers:** The deployment workflow automatically updates Content-Security-Policy hashes for inline scripts and styles using [scripts/update-csp-hashes.mjs](scripts/update-csp-hashes.mjs). Run `npm run build` and `npm run csp:update` to update `staticwebapp.config.json` locally.
 - **DNS and redirects:** Cloudflare manages DNS, with proxied (orange-cloud) CNAME records pointing to the `azurestaticapps.net` hostname. Cloudflare Redirect Rules redirect `andrewtryder.com` to the canonical address **https://www.andrewtryder.com/** and redirect andrewryder.net, andrewryder.org, and mrcoffee.org to the same site.
 - **Analytics:** Cloudflare Web Analytics is enabled in automatic mode.
 - The `redesign` branch is pushed to GitHub and remains separate from the production `main` branch. Merging to `main` is a deliberate production-release step.
