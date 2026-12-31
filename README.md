@@ -58,10 +58,14 @@ The site is authored as semantic HTML, vanilla CSS, and minimal vanilla JavaScri
 
 ```bash
 npm install
-npm run preview:netlify
+npm start
 ```
 
-Netlify CLI prints the local preview URL (normally `http://localhost:8888`). Use this as the primary development command because it follows the Netlify configuration.
+Then visit [http://localhost:8000](http://localhost:8000). This serves the source files for quick iteration; run `node scripts/build-static.mjs --sync` to update the shared content in the root HTML files.
+
+To preview the full generated site, including blog posts and project pages, use the build and preview commands below.
+
+While the legacy `netlify.toml` remains, you can optionally run `netlify dev` (`npm run dev`), which normally serves the site at `http://localhost:8888`.
 
 ### 2. Build and test the deployable output
 
@@ -70,7 +74,7 @@ npm run build
 npm run preview:dist
 ```
 
-Then visit [http://localhost:8000](http://localhost:8000). The generated `dist/` directory contains the site pages, blog output under `dist/blog/` (index, per-post HTML, and `feed.xml`), and shared CSS and JavaScript assets.
+Then visit [http://localhost:8000](http://localhost:8000). The generated `dist/` directory contains the site pages, blog output under `dist/blog/` (index, per-post HTML, and `feed.xml`), and shared CSS and JavaScript assets. Stop any other server on port 8000 first, and rerun `npm run build` after making changes.
 
 For the local cross-browser release checks, install Playwright's browsers once, then run the build and verification script:
 
@@ -81,14 +85,6 @@ npm run verify:site
 ```
 
 The script runs against a temporary local server and checks the generated pages at mobile, tablet, and desktop sizes, sharing metadata, responsive image descriptors, keyboard interactions, lightbox behavior, internal links, text enlargement, and automated accessibility rules. It does not deploy the site or save browser screenshots.
-
-### 3. Simple source preview
-
-```bash
-npm run start
-```
-
-This is useful for quick source-only iteration; it does not reproduce the production build step.
 
 ---
 
@@ -110,7 +106,7 @@ This is useful for quick source-only iteration; it does not reproduce the produc
 - **Analytics:** Cloudflare Web Analytics is enabled in automatic mode.
 - The `redesign` branch is pushed to GitHub and remains separate from the production `main` branch. Merging to `main` is a deliberate production-release step.
 - Do not deploy, merge, or push changes without explicit approval.
-- `netlify.toml` remains only as legacy configuration until Netlify is retired. Netlify still also builds pushes to `main`, but the custom domains point to Azure.
+- The former Netlify site has been deleted. `netlify.toml` remains only as legacy configuration for optional local development.
 
 ## Content maintenance
 
