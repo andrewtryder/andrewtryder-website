@@ -4,11 +4,6 @@
       "route": "/home-assistant",
       "redirect": "/projects/#home-assistant",
       "statusCode": 301
-    },
-    {
-      "route": "/home-assistant/",
-      "redirect": "/projects/#home-assistant",
-      "statusCode": 301
     }
   ]
 }
