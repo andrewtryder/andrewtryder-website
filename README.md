@@ -2,7 +2,7 @@
 
 Personal website for **Andrew Ryder**, technologist and builder.
 Production URL: [https://www.andrewtryder.com](https://www.andrewtryder.com/)
-Hosting: Netlify
+Hosting: Azure Static Web Apps (Free)
 
 ---
 
@@ -44,7 +44,7 @@ andrewtryder-website/
 ├── js/
 │   └── main.js                 # Native <dialog> modal controller with focus restoration
 ├── scripts/build-static.mjs    # Static copy builder + Markdown blog renderer
-├── netlify.toml                # Netlify deployment configuration
+├── netlify.toml                # Legacy Netlify configuration
 └── package.json                # Project metadata and local preview scripts
 ```
 
@@ -52,7 +52,7 @@ andrewtryder-website/
 
 ## Local Development
 
-The site is authored as semantic HTML, vanilla CSS, and minimal vanilla JavaScript. Netlify serves a generated `dist/` directory so repository files and development dependencies are never published.
+The site is authored as semantic HTML, vanilla CSS, and minimal vanilla JavaScript. Azure Static Web Apps serves a generated `dist/` directory so repository files and development dependencies are never published.
 
 ### 1. Install and run locally
 
@@ -88,7 +88,7 @@ The script runs against a temporary local server and checks the generated pages 
 npm run start
 ```
 
-This is useful for quick source-only iteration; it does not reproduce Netlify's build step.
+This is useful for quick source-only iteration; it does not reproduce the production build step.
 
 ---
 
@@ -102,14 +102,18 @@ This is useful for quick source-only iteration; it does not reproduce Netlify's 
 
 ---
 
-## Deployment & Hosting
+## Hosting & deployment
 
-- Hosted on **Netlify** configured via `netlify.toml` (`publish = "dist"`, `command = "npm run build"`).
-- The `redesign` branch is pushed to GitHub and remains separate from the production `main` branch. Netlify is configured to build `main`; merging is a deliberate production-release step.
+- **Hosting:** Azure Static Web Apps (Free) app `swa-andrewtryder` in resource group `rg-ryder-websites` (East US 2). Default hostname: `polite-pond-042e1bc0f.8.azurestaticapps.net`.
+- **Deployment:** [.github/workflows/azure-static-web-apps.yml](.github/workflows/azure-static-web-apps.yml) deploys automatically on every push to `main`, using the GitHub Actions secret `AZURE_STATIC_WEB_APPS_API_TOKEN`. The workflow runs `npm run build`, copies `staticwebapp.config.json` into `dist/`, generates the sitemap, and publishes `dist/`.
+- **DNS and redirects:** Cloudflare manages DNS, with proxied (orange-cloud) CNAME records pointing to the `azurestaticapps.net` hostname. Cloudflare Redirect Rules redirect `andrewtryder.com` to the canonical address **https://www.andrewtryder.com/** and redirect andrewryder.net, andrewryder.org, and mrcoffee.org to the same site.
+- **Analytics:** Cloudflare Web Analytics is enabled in automatic mode.
+- The `redesign` branch is pushed to GitHub and remains separate from the production `main` branch. Merging to `main` is a deliberate production-release step.
 - Do not deploy, merge, or push changes without explicit approval.
+- `netlify.toml` remains only as legacy configuration until Netlify is retired. Netlify still also builds pushes to `main`, but the custom domains point to Azure.
 
 ## Content maintenance
 
 Shared navigation, footer, project cards, Home Assistant integrations, and project detail pages are sourced from `data/projects.mjs` and `scripts/site-partials.mjs`. During `npm run build`, `scripts/build-static.mjs` injects these slots into `dist/`, generates per-project detail pages under `dist/projects/<id>/`, and renders blog pages from `blog/*.md`. To sync the generated slots back into the root HTML files for `npm run start`, run `node scripts/build-static.mjs --sync`.
 
-Home Assistant integrations live at `/projects/#home-assistant`. Legacy `/home-assistant/` URLs redirect with `301` via `netlify.toml`.
+Home Assistant integrations live at `/projects/#home-assistant`. Legacy `/home-assistant` URLs redirect with `301` via `staticwebapp.config.json` on Azure.
