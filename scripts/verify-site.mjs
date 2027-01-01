@@ -181,6 +181,17 @@ try {
           await page.locator('#viewer').evaluate((dialog) => dialog.open),
           `${engine} ${width}: lightbox opens`,
         );
+        check(
+          await page.locator('#viewer .stage img').evaluate((img) => {
+            const stage = img.parentElement.getBoundingClientRect();
+            const photo = img.getBoundingClientRect();
+            return (
+              Math.abs(photo.height - stage.height) < 1 &&
+              getComputedStyle(img).backgroundColor === 'rgba(0, 0, 0, 0)'
+            );
+          }),
+          `${engine} ${width}: full-height photo viewer with a transparent image background`,
+        );
         await page.keyboard.press('ArrowRight');
         check(
           (await page.locator('#position').innerText()) === '2 of ' + lightboxDimensions.length,
