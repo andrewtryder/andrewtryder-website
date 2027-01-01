@@ -170,19 +170,6 @@ p.muted {
   color: var(--text-muted);
 }
 
-.mono {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  letter-spacing: 0.02em;
-}
-
-.label-tech {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-}
-
 .section-eyebrow {
   font-family: var(--font-body);
   font-size: 0.9rem;
@@ -597,14 +584,29 @@ section:last-of-type {
   min-height: 44px;
 }
 
-.hero-help-link {
-  font-size: 0.92rem;
-  font-weight: 500;
-  padding: 0.45rem 0.15rem;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
+.hero-latest {
+  margin: 1.35rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 72ch;
+}
+
+.hero-latest a {
+  color: var(--accent-evergreen);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.hero-latest a:hover {
+  color: var(--accent-evergreen-hover);
+  text-decoration-thickness: 2px;
+}
+
+.hero-latest-date {
+  color: var(--text-subtle);
 }
 
 @media (max-width: 479px) {
@@ -724,14 +726,6 @@ section:last-of-type {
   margin: 0 0 0.25rem;
 }
 
-.project-card-meta {
-  font-family: var(--font-body);
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: var(--text-subtle);
-  margin: 0 0 0.65rem;
-}
-
 .project-card-headline {
   font-family: var(--font-body);
   font-size: 0.98rem;
@@ -798,207 +792,6 @@ section:last-of-type {
   margin: 1.65rem 0 0;
 }
 
-/* Additional Projects List (Compact text-first entries) */
-.compact-project-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.35rem;
-  margin-top: 1.5rem;
-}
-
-.additional-projects {
-  margin-top: 5rem;
-}
-
-.additional-projects-more {
-  margin: 1.75rem 0 0;
-}
-
-.additional-projects-title {
-  font-size: 1.45rem;
-  margin-bottom: 0.25rem;
-}
-
-.compact-project-item {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-.compact-project-item:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-.compact-project-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 0.35rem;
-}
-
-.compact-project-title {
-  font-size: 1.25rem;
-  margin: 0;
-}
-
-.compact-project-links {
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 500;
-  display: flex;
-  gap: 1rem;
-}
-
-.compact-project-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-}
-
-.compact-project-desc {
-  color: var(--text-muted);
-  font-size: 1rem;
-  line-height: 1.55;
-  margin: 0;
-  max-width: var(--reading-width);
-}
-
-/* Home Assistant Index (Clean text-first index table / rows) */
-.ha-index-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 1.5rem;
-}
-
-.ha-index-table thead tr {
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-}
-
-.ha-index-table th {
-  padding: 0.75rem 1rem 0.75rem 0;
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  letter-spacing: 0.02em;
-  color: var(--text-subtle);
-  font-weight: 600;
-}
-
-.ha-index-table th:last-child {
-  padding-right: 0;
-  text-align: right;
-}
-
-.ha-row {
-  border-bottom: 1px solid var(--border-subtle);
-  transition: background-color 0.15s ease;
-}
-
-.ha-row:hover {
-  background-color: var(--bg-subtle);
-}
-
-.ha-cell-name {
-  padding: 1.15rem 1rem 1.15rem 0;
-  vertical-align: top;
-  width: 24%;
-  min-width: 170px;
-}
-
-.ha-name {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 1.02rem;
-  color: var(--text-primary);
-  display: block;
-}
-
-.ha-cell-desc {
-  padding: 1.15rem 1rem;
-  vertical-align: top;
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  line-height: 1.55;
-}
-
-.ha-cell-link {
-  padding: 1.15rem 0 1.15rem 1rem;
-  vertical-align: top;
-  text-align: right;
-  white-space: nowrap;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 500;
-  width: 12%;
-}
-
-.ha-cell-link a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-}
-
-.ha-index-details {
-  margin-top: 0.25rem;
-}
-
-.ha-index-details>summary {
-  cursor: pointer;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--accent-evergreen);
-  min-height: 24px;
-  padding-block: 0.35rem;
-  width: fit-content;
-  max-width: 100%;
-}
-
-.ha-index-details>summary:hover {
-  color: var(--accent-evergreen-hover);
-}
-
-.ha-index-details[open]>summary {
-  margin-bottom: 0.35rem;
-}
-
-@media (max-width: 680px) {
-  .ha-index-table thead {
-    display: none;
-  }
-
-  .ha-index-table,
-  .ha-index-table tbody,
-  .ha-row,
-  .ha-cell-name,
-  .ha-cell-desc,
-  .ha-cell-link {
-    display: block;
-    width: 100%;
-    text-align: left;
-    padding: 0;
-  }
-
-  .ha-row {
-    padding: 1.25rem 0;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .ha-cell-name {
-    margin-bottom: 0.35rem;
-  }
-
-  .ha-cell-desc {
-    margin-bottom: 0.6rem;
-  }
-
-  .ha-cell-link {
-    text-align: left;
-  }
-}
-
 /* About Page Introduction & Portrait */
 .about-intro-grid {
   display: grid;
@@ -1047,52 +840,6 @@ section:last-of-type {
   }
 }
 
-/* Technical Experience & Practical Workshop Background */
-.experience-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem;
-  margin-top: 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .experience-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.experience-block {
-  border-top: 1px solid var(--border);
-  padding-top: 1.25rem;
-}
-
-.experience-block-title {
-  font-size: 1.25rem;
-  margin-bottom: 0.5rem;
-}
-
-.experience-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.experience-item {
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--border-subtle);
-  font-size: 0.95rem;
-  color: var(--text-muted);
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-}
-
-.experience-item strong {
-  color: var(--text-primary);
-  font-weight: 500;
-}
-
 /* Note block (Editorial callout) */
 .editorial-note {
   border-left: 2px solid var(--accent-evergreen);
@@ -1110,93 +857,6 @@ section:last-of-type {
 
 .editorial-note p+p {
   margin-top: 0.75rem;
-}
-
-/* Creative Section Layout */
-.creative-content {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem;
-  margin-top: 1.5rem;
-}
-
-@media (min-width: 768px) {
-  .creative-content {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.creative-discipline {
-  border-top: 1px solid var(--border);
-  padding-top: 1.5rem;
-}
-
-.creative-discipline-title {
-  font-size: 1.4rem;
-  margin-bottom: 0.75rem;
-}
-
-.creative-discipline-body {
-  font-size: 0.98rem;
-  line-height: 1.6;
-  color: var(--text-muted);
-}
-
-/* Contact Details */
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-  margin-top: 1.5rem;
-}
-
-.contact-lead {
-  font-size: 1.05rem;
-  line-height: 1.65;
-  max-width: 54ch;
-}
-
-/* Homepage lower-half rhythm */
-.home-split {
-  display: grid;
-  grid-template-columns: 1fr;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.home-split__section {
-  padding: 3rem 0;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.home-split__section:last-child {
-  border-bottom: none;
-}
-
-#contact.home-split__section {
-  padding: 3.25rem 0 3.5rem;
-  border-top: 1px solid var(--border-subtle);
-}
-
-@media (min-width: 768px) {
-  .home-split {
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-    border-top: 1px solid var(--border-subtle);
-  }
-
-  .home-split__section {
-    padding: 3rem 0;
-    border-bottom: none;
-  }
-
-  .home-split__section:first-child {
-    border-right: 1px solid var(--border-subtle);
-    padding-right: 2.5rem;
-  }
-
-  .home-split__section:nth-child(2) {
-    padding-left: 2.5rem;
-  }
 }
 
 .ha-editorial-note {
@@ -1246,10 +906,6 @@ section:last-of-type {
   .card-secondary-link {
     min-height: 36px;
   }
-
-  .additional-projects {
-    margin-top: 3.5rem;
-  }
 }
 
 /* Homepage Editorial Sections & Projects Directory */
@@ -1291,12 +947,20 @@ section:last-of-type {
   max-width: var(--reading-width);
 }
 
+.prose-section--spaced {
+  margin-top: 3rem;
+}
+
 .section-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.85rem 1.5rem;
   margin-top: 1.5rem;
+}
+
+.section-actions--spaced {
+  margin-top: 2rem;
 }
 
 .home-contact-email {
@@ -1398,10 +1062,6 @@ section:last-of-type {
   font-weight: 500;
 }
 
-.directory-item-links .card-detail-btn {
-  margin-left: 0;
-}
-
 .directory-item-headline {
   font-weight: 500;
   font-size: 1.02rem;
@@ -1493,32 +1153,7 @@ section:last-of-type {
   border-top: 1px solid var(--border-subtle);
 }
 
-/* About Cross-Links & Contact Copy Action */
-.about-areas {
-  margin-top: 3rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--border-subtle);
-  max-width: var(--reading-width);
-}
-
-.about-areas-list {
-  list-style: none;
-  padding: 0;
-  margin: 1rem 0 0;
-}
-
-.about-areas-list li {
-  padding: 0.65rem 0;
-  border-bottom: 1px solid var(--border-subtle);
-  font-size: 0.98rem;
-  color: var(--text-muted);
-}
-
-.about-areas-list li strong {
-  color: var(--text-primary);
-  font-weight: 600;
-}
-
+/* Contact Copy Action */
 .channel-email-wrap {
   display: flex;
   flex-wrap: wrap;
@@ -1544,16 +1179,14 @@ section:last-of-type {
   font-size: 0.96rem;
 }
 
-@media (min-width: 768px) {
-  .contact-grid {
-    grid-template-columns: 1.5fr 1fr;
-  }
-}
-
 .contact-channels {
   list-style: none;
   padding: 0;
   margin: 1.5rem 0 0;
+}
+
+.contact-channels--spaced {
+  margin-top: 2.25rem;
 }
 
 .contact-channel-item {
@@ -1730,74 +1363,6 @@ dialog:modal {
   overscroll-behavior: contain;
 }
 
-.modal-screenshot {
-  margin: 0 0 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  background-color: var(--bg-subtle);
-}
-
-.modal-screenshot img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.modal-screenshot figcaption {
-  padding: 0.55rem 0.85rem;
-  border-top: 1px solid var(--border);
-  background-color: var(--bg-card);
-  font-family: var(--font-body);
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-.modal-availability {
-  color: var(--text-muted);
-}
-
-.modal-inner {
-  display: flex;
-  flex-direction: column;
-  max-height: 85vh;
-}
-
-.modal-header {
-  padding: 1.75rem 2rem 1.25rem;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1.5rem;
-  background-color: var(--bg-card);
-}
-
-.modal-title-wrap {
-  flex: 1;
-}
-
-.modal-tag {
-  display: block;
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--text-subtle);
-  margin-bottom: 0.35rem;
-}
-
-.modal-title {
-  font-size: 1.75rem;
-  margin: 0 0 0.35rem;
-}
-
-.modal-subtitle {
-  font-size: 0.96rem;
-  color: var(--text-muted);
-  margin: 0;
-  line-height: 1.45;
-}
-
 .modal-close-btn {
   background: transparent;
   border: 1px solid var(--border);
@@ -1824,115 +1389,11 @@ dialog:modal {
   background-color: var(--bg-subtle);
 }
 
-.modal-body {
-  padding: 1.75rem 2rem;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-.modal-section {
-  margin-bottom: 1.75rem;
-}
-
-.modal-section:last-child {
-  margin-bottom: 0;
-}
-
-.modal-section-title {
-  font-family: var(--font-body);
-  font-size: 0.86rem;
-  font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: 0.02em;
-  color: var(--accent-evergreen);
-  margin: 0 0 0.6rem;
-  display: block;
-}
-
-.modal-body p {
-  font-size: 0.98rem;
-  line-height: 1.62;
-  margin-bottom: 0.85rem;
-}
-
-.modal-body p:last-child {
-  margin-bottom: 0;
-}
-
-.modal-features-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.modal-features-list li {
-  position: relative;
-  padding-left: 1.25rem;
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: var(--text-muted);
-  margin-bottom: 0.5rem;
-}
-
-.modal-features-list li::before {
-  content: "—";
-  position: absolute;
-  left: 0;
-  color: var(--accent-evergreen);
-}
-
-.modal-tech-box {
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border);
-  padding: 1rem 1.25rem;
-  border-radius: var(--radius);
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  line-height: 1.58;
-  color: var(--text-primary);
-}
-
-.modal-footer {
-  padding: 1.25rem 2rem;
-  border-top: 1px solid var(--border);
-  background-color: var(--bg-card);
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.modal-privacy-note {
-  font-family: var(--font-body);
-  font-size: 0.84rem;
-  color: var(--text-muted);
-  margin: 0;
-}
-
 @media (max-width: 680px) {
   dialog.project-modal {
     width: calc(100% - 1.5rem);
     max-height: 90vh;
     max-height: calc(100dvh - 2rem);
-  }
-
-  .modal-inner {
-    max-height: calc(100dvh - 2rem);
-  }
-
-  .modal-header {
-    padding: 1.25rem 1.25rem 1rem;
-  }
-
-  .modal-body {
-    padding: 1.25rem;
-  }
-
-  .modal-footer {
-    padding: 1rem 1.25rem;
-    flex-direction: column;
-    align-items: stretch;
   }
 }
 
@@ -2007,6 +1468,10 @@ dialog:modal {
 .photo-grid__frame img {
   object-fit: cover;
   object-position: center;
+}
+
+.photo-grid__frame--portrait img {
+  object-fit: contain;
 }
 
 .photo-grid__caption {
@@ -2361,30 +1826,6 @@ dialog.photo-lightbox::backdrop {
   font-style: italic;
 }
 
-.modal-footer-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 1.25rem;
-}
-
-.modal-footer-link {
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--accent-evergreen);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.modal-footer-link:hover {
-  color: var(--accent-evergreen-hover);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
-
-
 /* ==========================================================================
    Selected Tools List, Directory Treatments, Project Details & Architecture
    ========================================================================== */
@@ -2430,6 +1871,18 @@ dialog.photo-lightbox::backdrop {
 .tools-row-title {
   font-size: 1.2rem;
   margin: 0;
+}
+
+.tools-row-title a {
+  color: var(--text-primary);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-bottom-color 0.15s ease;
+}
+
+.tools-row-title a:hover {
+  color: var(--accent-evergreen);
+  border-bottom-color: var(--accent-evergreen);
 }
 
 .tools-row-meta {
@@ -2541,13 +1994,6 @@ dialog.photo-lightbox::backdrop {
   color: var(--text-primary);
   line-height: 1.4;
   margin: 0 0 0.85rem;
-}
-
-.project-detail-lead {
-  color: var(--text-muted);
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  margin: 0;
 }
 
 .project-detail-actions {

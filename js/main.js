@@ -7,10 +7,18 @@
 initSiteNav();
 
 document.addEventListener('DOMContentLoaded', () => {
+  initCurrentYear();
   initProjectModals();
   initPhotoLightbox();
   initCopyEmail();
 });
+
+function initCurrentYear() {
+  const year = String(new Date().getFullYear());
+  document.querySelectorAll('[data-current-year]').forEach((el) => {
+    el.textContent = year;
+  });
+}
 
 function initSiteNav() {
   const header = document.querySelector('.site-header');

@@ -43,7 +43,6 @@ jobs:
         run: |
           npm run build
           cp staticwebapp.config.json dist/staticwebapp.config.json
-          node -e 'const requirePlugin = require("./node_modules/@netlify/plugin-sitemap"); const path = require("path"); const dist = path.resolve("dist"); requirePlugin.onPostBuild({ constants: { PUBLISH_DIR: dist }, inputs: { buildDir: "dist", baseUrl: "https://www.andrewtryder.com", prettyURLs: true, trailingSlash: true }, utils: { build: { failBuild(message) { throw new Error(message); } } } }).catch(err => { console.error(err); process.exit(1); });'
           test -s dist/sitemap.xml
       - name: Update CSP hashes
         run: npm run csp:update

@@ -70,7 +70,30 @@ try {
           check(metrics.overflow <= 1, `${label}: ${metrics.overflow}px horizontal overflow`);
           check(metrics.broken.length === 0, `${label}: broken images ${metrics.broken.join(', ')}`);
           check(metrics.canonical === `https://www.andrewtryder.com${path}`, `${label}: canonical URL`);
-          check(metrics.ogImage === 'https://www.andrewtryder.com/assets/images/og-andrew-ryder.jpg' && metrics.twitterImage === metrics.ogImage && metrics.ogWidth === '1200' && metrics.ogHeight === '630' && !!metrics.ogAlt && metrics.twitterAlt === metrics.ogAlt, `${label}: sharing metadata`);
+          const ogUrl = metrics.ogImage?.startsWith('https://www.andrewtryder.com/')
+            ? origin + metrics.ogImage.slice('https://www.andrewtryder.com'.length)
+            : null;
+          const ogDimensions = ogUrl
+            ? await page.evaluate(async (url) => {
+                const img = new Image();
+                img.src = url;
+                try {
+                  await img.decode();
+                  return { width: String(img.naturalWidth), height: String(img.naturalHeight) };
+                } catch {
+                  return null;
+                }
+              }, ogUrl)
+            : null;
+          check(
+            !!ogDimensions &&
+              metrics.twitterImage === metrics.ogImage &&
+              metrics.ogWidth === ogDimensions.width &&
+              metrics.ogHeight === ogDimensions.height &&
+              !!metrics.ogAlt &&
+              metrics.twitterAlt === metrics.ogAlt,
+            `${label}: sharing metadata`,
+          );
           if (engine === 'chromium' && (width === 390 || width === 1440)) {
             await page.addScriptTag({ content: axe });
             const results = await page.evaluate(async () => (await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } })).violations.map(({ id, nodes }) => `${id}: ${nodes.map((n) => n.target.join(' ')).join(', ')}`));

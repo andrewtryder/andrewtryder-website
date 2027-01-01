@@ -130,6 +130,9 @@
           <a href="/projects/" class="btn btn-primary">Explore my work <span aria-hidden="true">&rarr;</span></a>
           <a href="/contact/" class="btn btn-outline">Work with me <span aria-hidden="true">&rarr;</span></a>
         </div>
+        <!-- site:hero-latest-post:start -->
+<p class="hero-latest">Latest post: <a href="/blog/cyberpower-ups/">Reverse-engineering a CyberPower UPS driver for Apple Silicon</a> <span class="hero-latest-date">&middot; December 25, 2026</span></p>
+<!-- site:hero-latest-post:end -->
       </div>
     </section>
 
@@ -184,11 +187,11 @@
                 <h3 class="project-card-title">NH Kids Events</h3>
                 <p class="project-card-headline">Find things to do with your kids.</p>
                 <p class="project-card-description">Discover children’s activities and family events from libraries, museums, recreation departments, and community organizations across New Hampshire.</p>
-                <p class="project-card-availability">Dedicated website planned.</p>
               </div>
               <div class="project-card-footer">
                 <div class="project-card-actions">
-                <a href="/projects/nh-kids-events/" class="card-action-link">View project details <span class="visually-hidden">for NH Kids Events</span> <span aria-hidden="true">&rarr;</span></a>
+                <a href="https://www.nhkidsevents.com/" class="card-action-link" target="_blank" rel="noopener">Visit website <span aria-hidden="true">&rarr;</span></a>
+                <a href="/projects/nh-kids-events/" class="card-secondary-link">View project details <span class="visually-hidden">for NH Kids Events</span> <span aria-hidden="true">&rarr;</span></a>
                 </div>
               </div>
             </article>
@@ -257,7 +260,6 @@
               <div class="project-card-footer">
                 <div class="project-card-actions">
                 <a href="https://www.poaindex.com/" class="card-action-link" target="_blank" rel="noopener">Visit application <span aria-hidden="true">&rarr;</span></a>
-                <a href="/blog/how-i-built-poaindex/" class="card-secondary-link">Read engineering notes <span aria-hidden="true">&rarr;</span></a>
                 <a href="/projects/poaindex/" class="card-secondary-link">View project details <span class="visually-hidden">for PoaIndex</span> <span aria-hidden="true">&rarr;</span></a>
                 </div>
               </div>
@@ -395,6 +397,7 @@
             </div>
             <div class="tools-row-actions">
                 <a href="https://github.com/andrewtryder/cyberpower-ups" class="tools-action-link tools-action-link--primary" target="_blank" rel="noopener">Source code <span class="visually-hidden">for CyberPower UPS</span> <span aria-hidden="true">&rarr;</span></a>
+                <a href="/blog/cyberpower-ups/" class="tools-action-link">Read engineering notes <span aria-hidden="true">&rarr;</span></a>
                 <a href="/projects/cyberpower-ups/" class="tools-action-link">Project details <span class="visually-hidden">for CyberPower UPS</span> <span aria-hidden="true">&rarr;</span></a>
             </div>
           </article>
@@ -429,6 +432,63 @@
           <a href="/projects/" class="text-link">Browse open-source projects <span aria-hidden="true">&rarr;</span></a>
           <a href="https://github.com/andrewtryder" target="_blank" rel="noopener" class="text-link">Explore my GitHub
             repositories <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Writing -->
+    <section id="recent-writing" class="section-divider">
+      <div class="container">
+        <div class="section-header section-header--compact">
+          <h2 class="section-title">Recent writing</h2>
+          <p class="section-intro">
+            Notes on the problems behind my projects, how I solve them, and what I learn along the way.
+          </p>
+        </div>
+
+        <!-- site:recent-writing:start -->
+<div class="tools-list">
+          <article class="tools-row">
+            <div class="tools-row-main">
+              <div class="tools-row-heading">
+                <h3 class="tools-row-title"><a href="/blog/cyberpower-ups/">Reverse-engineering a CyberPower UPS driver for Apple Silicon</a></h3>
+                <time class="tools-row-meta" datetime="2026-12-25">December 25, 2026</time>
+              </div>
+              <p class="tools-row-desc">Why I reverse-engineered CyberPower's x86_64-only PowerPanel driver to build a native C++17 library and CLI for Apple Silicon Macs and Linux, and how I verified it on real hardware using UTM.</p>
+            </div>
+            <div class="tools-row-actions">
+              <a href="/blog/cyberpower-ups/" class="tools-action-link tools-action-link--primary">Read post <span class="visually-hidden">: Reverse-engineering a CyberPower UPS driver for Apple Silicon</span> <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="tools-row">
+            <div class="tools-row-main">
+              <div class="tools-row-heading">
+                <h3 class="tools-row-title"><a href="/blog/plex-cast-bridge/">Playing my Plex music library on Google Home speakers without Home Assistant</a></h3>
+                <time class="tools-row-meta" datetime="2026-12-18">December 18, 2026</time>
+              </div>
+              <p class="tools-row-desc">Why I built Plex Cast Bridge, a self-hosted Docker web app that streams a Plex music library to Google Home, Nest, and Chromecast speakers on the local network, with optional Gemini radio mixes and Google Home voice controls.</p>
+            </div>
+            <div class="tools-row-actions">
+              <a href="/blog/plex-cast-bridge/" class="tools-action-link tools-action-link--primary">Read post <span class="visually-hidden">: Playing my Plex music library on Google Home speakers without Home Assistant</span> <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="tools-row">
+            <div class="tools-row-main">
+              <div class="tools-row-heading">
+                <h3 class="tools-row-title"><a href="/blog/domain-cleanup/">Cleaning up close to 20 domains, with an assistant that checks its own work</a></h3>
+                <time class="tools-row-meta" datetime="2026-12-10">December 10, 2026</time>
+              </div>
+              <p class="tools-row-desc">How I did a cleanup pass across close to 20 domains for personal and client projects, covering DNSSEC, email authentication, stale records, and redirects, and why having Grok Bot both verify and implement made it go well.</p>
+            </div>
+            <div class="tools-row-actions">
+              <a href="/blog/domain-cleanup/" class="tools-action-link tools-action-link--primary">Read post <span class="visually-hidden">: Cleaning up close to 20 domains, with an assistant that checks its own work</span> <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+        </div>
+<!-- site:recent-writing:end -->
+
+        <div class="section-actions">
+          <a href="/blog/" class="text-link">Browse all posts <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </section>
@@ -508,7 +568,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copyright">&copy; 2026 Andrew Ryder</p>
+        <p class="footer-copyright">&copy; <span data-current-year>2027</span> Andrew Ryder</p>
       </div>
     </div>
   </footer>
