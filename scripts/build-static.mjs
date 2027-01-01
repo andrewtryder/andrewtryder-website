@@ -84,12 +84,109 @@ function formatRssDate(value) {
   return new Date(ts).toUTCString();
 }
 
-function transformPageHtml(rawHtml, activePage, year) {
+function parseIsoDateOnly(value) {
+  const ts = parsePostDate(value);
+  if (!ts) return new Date().toISOString().slice(0, 10);
+  return new Date(ts).toISOString().slice(0, 10);
+}
+
+function getImageMimeType(src) {
+  const lower = String(src).toLowerCase().split(/[?#]/)[0];
+  if (lower.endsWith('.png')) return 'image/png';
+  if (lower.endsWith('.webp')) return 'image/webp';
+  if (lower.endsWith('.gif')) return 'image/gif';
+  return 'image/jpeg';
+}
+
+function getImageDimensions(buffer, mimeType) {
+  if (mimeType === 'image/png' && buffer.length >= 24 && buffer.readUInt32BE(0) === 0x89504e47) {
+    return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+  }
+  if (mimeType === 'image/jpeg' && buffer.length >= 4 && buffer[0] === 0xff && buffer[1] === 0xd8) {
+    let offset = 2;
+    while (offset + 9 < buffer.length) {
+      if (buffer[offset] !== 0xff) {
+        offset += 1;
+        continue;
+      }
+      const marker = buffer[offset + 1];
+      if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+        offset += 2;
+        continue;
+      }
+      if (marker === 0xd9 || marker === 0xda) break;
+      const length = buffer.readUInt16BE(offset + 2);
+      if (length < 2) break;
+      if (
+        (marker >= 0xc0 && marker <= 0xc3) ||
+        (marker >= 0xc5 && marker <= 0xc7) ||
+        (marker >= 0xc9 && marker <= 0xcb) ||
+        (marker >= 0xcd && marker <= 0xcf)
+      ) {
+        return {
+          height: buffer.readUInt16BE(offset + 5),
+          width: buffer.readUInt16BE(offset + 7),
+        };
+      }
+      offset += 2 + length;
+    }
+  }
+  return null;
+}
+
+async function resolveLocalImageMeta(localPath) {
+  const cleanPath = String(localPath).split(/[?#]/)[0];
+  if (!cleanPath.startsWith('/assets/')) return null;
+  const fullPath = resolve(root, `.${cleanPath}`);
+  try {
+    const buffer = await readFile(fullPath);
+    const type = getImageMimeType(cleanPath);
+    const dims = getImageDimensions(buffer, type);
+    return {
+      url: `${SITE_ORIGIN}${cleanPath}`,
+      type,
+      width: dims?.width ?? null,
+      height: dims?.height ?? null,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function renderRecentWritingList(posts) {
+  const recent = posts.slice(0, 3);
+  if (!recent.length) return '<p class="muted">No posts yet.</p>';
+  const rows = recent
+    .map((post) => {
+      const slug = escapeHtml(post.slug);
+      const title = escapeHtml(post.title);
+      const dateText = escapeHtml(formatDisplayDate(post.date));
+      const dateAttr = escapeHtml(parseIsoDateOnly(post.date));
+      const summary = escapeHtml(post.summary);
+      return `          <article class="tools-row">
+            <div class="tools-row-main">
+              <div class="tools-row-heading">
+                <h3 class="tools-row-title"><a href="/blog/${slug}/">${title}</a></h3>
+                <time class="tools-row-meta" datetime="${dateAttr}">${dateText}</time>
+              </div>
+              <p class="tools-row-desc">${summary}</p>
+            </div>
+            <div class="tools-row-actions">
+              <a href="/blog/${slug}/" class="tools-action-link tools-action-link--primary">Read post <span class="visually-hidden">: ${title}</span> <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>`;
+    })
+    .join('\n');
+  return `<div class="tools-list">\n${rows}\n        </div>`;
+}
+
+function transformPageHtml(rawHtml, activePage, year, posts = []) {
   let html = rawHtml;
   html = replaceSlot(html, 'header', renderSiteHeader(activePage));
   html = replaceSlot(html, 'footer', renderSiteFooter(year));
   html = replaceSlot(html, 'featured-apps', renderFeaturedApplicationsGrid());
   html = replaceSlot(html, 'selected-tools', renderSelectedToolsList());
+  html = replaceSlot(html, 'recent-writing', renderRecentWritingList(posts));
   html = replaceSlot(html, 'projects-directory', renderProjectsDirectory());
   const analytics = renderCloudflareAnalytics();
   if (analytics && !html.includes('static.cloudflareinsights.com')) {
@@ -116,12 +213,22 @@ function headMeta({
   ogType = 'website',
   ogImage = OG_IMAGE,
   ogImageAlt = OG_IMAGE_ALT,
+  ogImageType = 'image/jpeg',
+  ogImageWidth = 1200,
+  ogImageHeight = 630,
 }) {
   const safeTitle = escapeHtml(title);
   const safeDescription = escapeHtml(description);
   const safeCanonical = escapeHtml(canonical);
   const safeOgImage = escapeHtml(ogImage);
   const safeOgImageAlt = escapeHtml(ogImageAlt);
+  const ogImageMeta = [
+    ogImageType ? `  <meta property="og:image:type" content="${escapeHtml(ogImageType)}">` : '',
+    ogImageWidth ? `  <meta property="og:image:width" content="${escapeHtml(ogImageWidth)}">` : '',
+    ogImageHeight ? `  <meta property="og:image:height" content="${escapeHtml(ogImageHeight)}">` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
 
   return `
   <meta charset="utf-8">
@@ -145,9 +252,7 @@ function headMeta({
   <meta property="og:url" content="${safeCanonical}">
   <meta property="og:site_name" content="Andrew Ryder">
   <meta property="og:image" content="${safeOgImage}">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+${ogImageMeta}
   <meta property="og:image:alt" content="${safeOgImageAlt}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${safeTitle}">
@@ -163,10 +268,22 @@ function headMeta({
   <link rel="stylesheet" href="/css/style.css">`;
 }
 
-function pageShell({ title, description, canonical, ogType, ogImage, ogImageAlt, activePage, mainContent }) {
+function pageShell({
+  title,
+  description,
+  canonical,
+  ogType,
+  ogImage,
+  ogImageAlt,
+  ogImageType,
+  ogImageWidth,
+  ogImageHeight,
+  activePage,
+  mainContent,
+}) {
   return `<!doctype html>
 <html lang="en">
-<head>${headMeta({ title, description, canonical, ogType, ogImage, ogImageAlt })}
+<head>${headMeta({ title, description, canonical, ogType, ogImage, ogImageAlt, ogImageType, ogImageWidth, ogImageHeight })}
 ${renderCloudflareAnalytics()}
 </head>
 <body>
@@ -233,6 +350,47 @@ async function loadBlogPosts() {
       }
     }
 
+    let ogImage = OG_IMAGE;
+    let ogImageAlt = OG_IMAGE_ALT;
+    let ogImageType = 'image/jpeg';
+    let ogImageWidth = 1200;
+    let ogImageHeight = 630;
+
+    if (data.ogImage) {
+      const rawOg = String(data.ogImage).trim();
+      if (rawOg.startsWith('/assets/')) {
+        const meta = await resolveLocalImageMeta(rawOg);
+        if (meta) {
+          ogImage = meta.url;
+          ogImageType = meta.type;
+          ogImageWidth = meta.width;
+          ogImageHeight = meta.height;
+          ogImageAlt = data.ogImageAlt ? String(data.ogImageAlt) : title;
+        }
+      } else {
+        const safeOg = assertSafeUrl(rawOg);
+        if (safeOg) {
+          ogImage = safeOg;
+          ogImageType = getImageMimeType(safeOg);
+          ogImageWidth = null;
+          ogImageHeight = null;
+          ogImageAlt = data.ogImageAlt ? String(data.ogImageAlt) : title;
+        }
+      }
+    } else {
+      const mdImageMatch = /!\[([^\]]*)\]\((\/assets\/[^)\s]+)(?:\s+"[^"]*")?\)/.exec(content);
+      if (mdImageMatch) {
+        const meta = await resolveLocalImageMeta(mdImageMatch[2]);
+        if (meta) {
+          ogImage = meta.url;
+          ogImageType = meta.type;
+          ogImageWidth = meta.width;
+          ogImageHeight = meta.height;
+          ogImageAlt = data.ogImageAlt ? String(data.ogImageAlt) : (mdImageMatch[1] || title);
+        }
+      }
+    }
+
     posts.push({
       slug,
       title,
@@ -240,6 +398,11 @@ async function loadBlogPosts() {
       date,
       updated,
       project,
+      ogImage,
+      ogImageAlt,
+      ogImageType,
+      ogImageWidth,
+      ogImageHeight,
       htmlBody: renderMarkdown(content).replaceAll('<pre><code', '<pre tabindex="0"><code'),
       sortKey: parsePostDate(date),
     });
@@ -300,7 +463,7 @@ function renderBlogIndex(posts, pageNumber = 1) {
       <div class="container">
         <div class="section-header">
           <h1 class="section-title">Notes on building software</h1>
-          <p class="section-intro">Writing about the problems behind my projects, how I solve them, and what I learn along the way.</p>
+          <p class="section-intro">I write about the motivations and experiences behind my projects and work, how I work through challenges, and what I learn along the way.</p>
         </div>
         <div class="blog-list">
 ${entries || '          <p class="muted">No posts yet.</p>'}
@@ -313,7 +476,7 @@ ${entries || '          <p class="muted">No posts yet.</p>'}
   return pageShell({
     title: `Notes on Building Software${pageSuffix} — Andrew Ryder`,
     description:
-      'Writing about the problems behind my projects, how I solve them, and what I learn along the way.',
+      'I write about the motivations and experiences behind my projects and work, how I work through challenges, and what I learn along the way.',
     canonical: `${SITE_ORIGIN}${blogIndexPagePath(pageNumber)}`,
     activePage: 'blog',
     mainContent,
@@ -371,6 +534,11 @@ function renderBlogPost(post, posts, index) {
     description: post.summary || post.title,
     canonical,
     ogType: 'article',
+    ogImage: post.ogImage,
+    ogImageAlt: post.ogImageAlt,
+    ogImageType: post.ogImageType,
+    ogImageWidth: post.ogImageWidth,
+    ogImageHeight: post.ogImageHeight,
     activePage: 'blog',
     mainContent,
   });
@@ -406,12 +574,12 @@ function renderBlogFeed(posts) {
 `;
 }
 
-async function buildPages() {
+async function buildPages(posts) {
   for (const page of htmlPages) {
     const srcPath = resolve(root, page.path);
     const destPath = resolve(output, page.path);
     const rawHtml = await readFile(srcPath, 'utf8');
-    const rendered = transformPageHtml(rawHtml, page.activePage, currentYear);
+    const rendered = transformPageHtml(rawHtml, page.activePage, currentYear, posts);
 
     await mkdir(resolve(destPath, '..'), { recursive: true });
     await writeFile(destPath, rendered, 'utf8');
@@ -431,11 +599,23 @@ async function buildProjectPages() {
     const projectDir = resolve(output, 'projects', project.id);
     await mkdir(projectDir, { recursive: true });
 
+    const shot = project.caseStudy.screenshot;
+    const ogProps = shot?.src
+      ? {
+          ogImage: `${SITE_ORIGIN}${shot.src}`,
+          ogImageAlt: shot.alt || `${project.name} — ${project.headline}`,
+          ogImageType: getImageMimeType(shot.src),
+          ogImageWidth: shot.width ?? null,
+          ogImageHeight: shot.height ?? null,
+        }
+      : {};
+
     const html = pageShell({
       title: `${project.name} — Project Details — Andrew Ryder`,
       description: project.summary,
       canonical: `${SITE_ORIGIN}/projects/${project.id}/`,
       ogType: 'article',
+      ...ogProps,
       activePage: 'projects',
       mainContent: renderProjectDetailMain(project),
     });
@@ -446,8 +626,7 @@ async function buildProjectPages() {
   console.log(`Generated ${count} project detail page(s) in ${resolve(output, 'projects')}`);
 }
 
-async function buildBlog() {
-  const posts = await loadBlogPosts();
+async function buildBlog(posts) {
   const blogOutput = resolve(output, 'blog');
   await mkdir(blogOutput, { recursive: true });
 
@@ -474,14 +653,58 @@ async function buildBlog() {
   console.log(`Generated ${posts.length} blog post(s) in ${blogOutput}`);
 }
 
+async function collectHtmlRoutes(directory, prefix = '') {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const routes = [];
+  for (const entry of entries) {
+    if (entry.isDirectory()) {
+      routes.push(...(await collectHtmlRoutes(resolve(directory, entry.name), `${prefix}/${entry.name}`)));
+    } else if (entry.isFile() && entry.name === 'index.html') {
+      routes.push(prefix ? `${prefix}/` : '/');
+    }
+  }
+  return routes;
+}
+
+async function buildSitemap(posts) {
+  const routes = (await collectHtmlRoutes(output)).sort();
+  const today = new Date().toISOString().slice(0, 10);
+  const postLastMod = new Map(
+    posts.map((post) => [`/blog/${post.slug}/`, parseIsoDateOnly(post.updated || post.date)]),
+  );
+  const latestPostDate = posts.length ? parseIsoDateOnly(posts[0].updated || posts[0].date) : today;
+
+  const entries = routes
+    .map((route) => {
+      const loc = `${SITE_ORIGIN}${route}`;
+      const lastmod =
+        postLastMod.get(route) ?? (route === '/blog/' ? latestPostDate : today);
+      return `  <url>
+    <loc>${escapeHtml(loc)}</loc>
+    <lastmod>${escapeHtml(lastmod)}</lastmod>
+  </url>`;
+    })
+    .join('\n');
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries}
+</urlset>
+`;
+  await writeFile(resolve(output, 'sitemap.xml'), xml, 'utf8');
+  console.log(`Generated sitemap.xml with ${routes.length} URL(s)`);
+}
+
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 await Promise.all(
   staticAssetPaths.map((path) => cp(resolve(root, path), resolve(output, path), { recursive: true })),
 );
 
-await buildPages();
+const posts = await loadBlogPosts();
+await buildPages(posts);
 await buildProjectPages();
-await buildBlog();
+await buildBlog(posts);
+await buildSitemap(posts);
 
 console.log(`Built static site in ${output}${syncMode ? ' (synced root HTML slots)' : ''}`);

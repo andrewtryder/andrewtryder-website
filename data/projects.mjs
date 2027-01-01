@@ -56,7 +56,7 @@ export const PROJECTS_BY_ID = {
     sourceAvailability: 'private',
     license: null,
     publicAvailability: 'public-web',
-    publicUrl: 'https://granite-state-catholic.pages.dev/',
+    publicUrl: 'https://granitestatecatholic.org/',
     publicUrlLabel: 'Visit application',
     repoUrl: null,
     downloadUrl: null,
@@ -117,8 +117,8 @@ export const PROJECTS_BY_ID = {
     projectType: 'independent-application',
     sourceAvailability: 'private',
     license: null,
-    publicAvailability: 'pending-domain',
-    publicUrl: null,
+    publicAvailability: 'public-web',
+    publicUrl: 'https://www.nhkidsevents.com/',
     publicUrlLabel: 'Visit website',
     repoUrl: null,
     downloadUrl: null,
@@ -128,14 +128,13 @@ export const PROJECTS_BY_ID = {
     detailPagePath: '/projects/nh-kids-events/',
     featured: true,
     featuredGroup: 'independent-applications',
-    status: 'Dedicated website planned',
+    status: 'Active',
     cardVisual: {
       src: '/assets/images/projects/nh-kids-events.jpg',
       width: 1024,
       height: 640,
       alt: 'NH Kids Events web interface for finding local library and community activities by New Hampshire location or ZIP code',
     },
-    cardNote: 'Dedicated website planned.',
     headline: 'Find things to do with your kids.',
     summary:
       'Discover children’s activities and family events from libraries, museums, recreation departments, and community organizations across New Hampshire.',
@@ -168,7 +167,7 @@ export const PROJECTS_BY_ID = {
       engineeringDecisions:
         'A core engineering priority is skipping unchanged source material so the pipeline avoids unnecessary repeated AI processing. Volatile HTML boilerplate (`<script>`, `<style>`, `<nav>`, `<footer>`, and comments) is stripped before computing a SHA-256 hash so unchanged pages short-circuit before parsing. At the event layer, normalized deduplication keys (`dedup_key`) paired with `content_hash` skip events already stored unchanged in D1, and a per-run recurring-series cache avoids re-classifying identical recurring event instances.',
       availability:
-        'Dedicated website planned. NH Kids Events aggregates publicly published event listings and is not exhaustive; schedules change for weather, holidays, and full registration, so readers should always confirm details with the original organizer before attending.',
+        'Publicly accessible website at www.nhkidsevents.com, free to use with no account required. Source code is private. NH Kids Events aggregates publicly published event listings and is not exhaustive; schedules change for weather, holidays, and full registration, so readers should always confirm details with the original organizer before attending.',
     },
   },
 
@@ -708,31 +707,6 @@ export const PROJECTS_BY_ID = {
     },
   },
 
-  'unifi-protect-assistant': {
-    id: 'unifi-protect-assistant',
-    name: 'UniFi Protect Assistant',
-    tag: 'Cloudflare Workers · MIT',
-    category: 'systems-infrastructure',
-    projectType: 'tool',
-    sourceAvailability: 'public',
-    license: 'MIT',
-    publicAvailability: 'source-only',
-    publicUrl: null,
-    publicUrlLabel: null,
-    repoUrl: 'https://github.com/andrewtryder/unifi-protect-assistant',
-    downloadUrl: null,
-    downloadLabel: null,
-    articleUrl: null,
-    articleLabel: null,
-    detailPagePath: null,
-    featured: false,
-    featuredGroup: null,
-    status: 'Open source',
-    headline: 'Organize UniFi Protect events into a private dashboard with reporting and diagnostics.',
-    summary:
-      'Receives UniFi Protect alerts and presents event and presence history in a protected dashboard.',
-  },
-
   'cyberpower-ups': {
     id: 'cyberpower-ups',
     name: 'CyberPower UPS',
@@ -749,8 +723,8 @@ export const PROJECTS_BY_ID = {
     repoUrl: 'https://github.com/andrewtryder/cyberpower-ups',
     downloadUrl: null,
     downloadLabel: null,
-    articleUrl: null,
-    articleLabel: null,
+    articleUrl: '/blog/cyberpower-ups/',
+    articleLabel: 'Read engineering notes',
     detailPagePath: '/projects/cyberpower-ups/',
     featured: true,
     featuredGroup: 'tools',
@@ -794,8 +768,8 @@ export const PROJECTS_BY_ID = {
     repoUrl: 'https://github.com/andrewtryder/plex-cast-bridge',
     downloadUrl: null,
     downloadLabel: null,
-    articleUrl: null,
-    articleLabel: null,
+    articleUrl: '/blog/plex-cast-bridge/',
+    articleLabel: 'Read engineering notes',
     detailPagePath: null,
     featured: false,
     featuredGroup: null,
@@ -914,8 +888,8 @@ export const PROJECTS_BY_ID = {
     sourceAvailability: 'public',
     license: 'Apache-2.0',
     publicAvailability: 'source-only',
-    publicUrl: null,
-    publicUrlLabel: null,
+    publicUrl: 'https://www.npmjs.com/package/catholic-mass-readings',
+    publicUrlLabel: 'View on npm',
     repoUrl: 'https://github.com/andrewtryder/catholic-mass-readings',
     downloadUrl: null,
     downloadLabel: null,
@@ -928,6 +902,31 @@ export const PROJECTS_BY_ID = {
     headline: 'Access daily Catholic Mass readings in structured JSON and TypeScript.',
     summary:
       'Library and CLI (`catholic-mass-readings` on npm) for fetching daily and Sunday readings, responsorial psalms, alleluia verses, and Scripture citations from published USCCB pages.',
+  },
+
+  'ha-smoketest': {
+    id: 'ha-smoketest',
+    name: 'ha-smoketest',
+    tag: 'Python · Docker · MIT',
+    category: 'developer-libraries',
+    projectType: 'tool',
+    sourceAvailability: 'public',
+    license: 'MIT',
+    publicAvailability: 'source-only',
+    publicUrl: null,
+    publicUrlLabel: null,
+    repoUrl: 'https://github.com/andrewtryder/ha-smoketest',
+    downloadUrl: null,
+    downloadLabel: null,
+    articleUrl: null,
+    articleLabel: null,
+    detailPagePath: null,
+    featured: false,
+    featuredGroup: null,
+    status: 'Open source',
+    headline: 'Test Home Assistant custom integrations in a fresh container.',
+    summary:
+      'Automated smoke-testing CLI and GitHub Actions workflow that installs a HACS custom integration in a disposable Home Assistant container, checks dependencies, module imports, and optional setup and entity checks, then removes the container without touching a live instance.',
   },
 };
 
@@ -970,7 +969,7 @@ export const PROJECT_CATEGORIES = [
     title: 'Systems and infrastructure',
     intro:
       'Self-hosted monitoring tools, network utilities, and direct hardware integrations.',
-    projectIds: ['netwatcher-unifi', 'unifi-protect-assistant', 'cyberpower-ups', 'plex-cast-bridge'],
+    projectIds: ['netwatcher-unifi', 'cyberpower-ups', 'plex-cast-bridge'],
   },
   {
     id: 'automation-productivity',
@@ -983,10 +982,10 @@ export const PROJECT_CATEGORIES = [
   {
     id: 'developer-libraries',
     navLabel: 'Libraries',
-    title: 'Developer libraries',
+    title: 'Developer libraries and tooling',
     intro:
-      'Reusable SDKs, parsers, and command-line packages published for developers and scripts.',
-    projectIds: ['py-herohealth', 'catholic-mass-readings'],
+      'Reusable SDKs, parsers, command-line packages, and testing tools published for developers.',
+    projectIds: ['py-herohealth', 'catholic-mass-readings', 'ha-smoketest'],
   },
 ];
 

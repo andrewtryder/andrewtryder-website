@@ -50,7 +50,7 @@ export function renderBrandLockup({ asLink = false, variant = 'header' } = {}) {
           </div>`;
 }
 
-export function getProjectActions(project, { includeDetail = true, compact = false } = {}) {
+export function getProjectActions(project, { includeDetail = true, includeArticle = true, compact = false } = {}) {
   const actions = [];
 
   if (project.publicUrl) {
@@ -85,7 +85,7 @@ export function getProjectActions(project, { includeDetail = true, compact = fal
     });
   }
 
-  if (project.articleUrl) {
+  if (includeArticle && project.articleUrl) {
     actions.push({
       kind: 'article',
       label: project.articleLabel || 'Read engineering notes',
@@ -194,7 +194,7 @@ export function renderSiteFooter(year = new Date().getFullYear()) {
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copyright">&copy; ${escapeHtml(year)} Andrew Ryder</p>
+        <p class="footer-copyright">&copy; <span data-current-year>${escapeHtml(year)}</span> Andrew Ryder</p>
       </div>
     </div>
   </footer>`;
@@ -203,7 +203,7 @@ export function renderSiteFooter(year = new Date().getFullYear()) {
 export function renderFeaturedApplicationsGrid() {
   const appCards = FEATURED_INDEPENDENT_APP_IDS.map((id) => {
     const project = PROJECTS_BY_ID[id];
-    const actions = getProjectActions(project, { includeDetail: true });
+    const actions = getProjectActions(project, { includeDetail: true, includeArticle: false });
     const actionsHtml = actions
       .map((action) => {
         const cls = action.primary ? 'card-action-link' : 'card-secondary-link';
