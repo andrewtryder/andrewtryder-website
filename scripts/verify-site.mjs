@@ -310,6 +310,20 @@ try {
     }, paths);
     check(!linkAudit.errors.length, `Internal links: ${linkAudit.errors.join('; ')}`);
     console.log(`Checked ${linkAudit.checked} internal links and anchors`);
+    await page.emulateMedia({ media: 'print' });
+    for (const path of paths.filter((url) => url.startsWith('/blog/'))) {
+      await page.goto(origin + path);
+      if (!(await page.locator('.reader').count())) continue;
+      const controls = page.locator(
+        '.skip, header, footer, .contact, .crumbs, .reading aside, .copy-code, .after',
+      );
+      check(
+        (await page.locator('.print-source').isVisible()) &&
+          (await controls.evaluateAll((items) => items.every((item) => !item.getClientRects().length))),
+        `Print layout ${path}: article source visible and screen controls hidden`,
+      );
+    }
+    await page.emulateMedia({ media: 'screen' });
     for (const path of paths) {
       await page.goto(origin + path, { waitUntil: 'domcontentloaded' });
       await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });

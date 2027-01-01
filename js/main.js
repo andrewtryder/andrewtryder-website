@@ -155,7 +155,7 @@
         dialog.querySelector('h2').textContent = article.querySelector('h3').textContent;
         if (trigger.matches('.preview')) {
           dialog.querySelector('p').textContent = article.dataset.copy;
-          dialog.querySelector('.primary').href = trigger.href;
+          dialog.querySelector('.primary').href = trigger.getAttribute('href');
           const visit = dialog.querySelector('.inline');
           visit.hidden = !article.dataset.url;
           if (article.dataset.url) visit.href = article.dataset.url;
