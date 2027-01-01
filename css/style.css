@@ -584,31 +584,6 @@ section:last-of-type {
   min-height: 44px;
 }
 
-.hero-latest {
-  margin: 1.35rem 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  line-height: 1.5;
-  color: var(--text-muted);
-  max-width: 72ch;
-}
-
-.hero-latest a {
-  color: var(--accent-evergreen);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-
-.hero-latest a:hover {
-  color: var(--accent-evergreen-hover);
-  text-decoration-thickness: 2px;
-}
-
-.hero-latest-date {
-  color: var(--text-subtle);
-}
-
 @media (max-width: 479px) {
   .hero-links .btn {
     padding: 0.58rem 1rem;
@@ -1468,10 +1443,6 @@ dialog:modal {
 .photo-grid__frame img {
   object-fit: cover;
   object-position: center;
-}
-
-.photo-grid__frame--portrait img {
-  object-fit: contain;
 }
 
 .photo-grid__caption {

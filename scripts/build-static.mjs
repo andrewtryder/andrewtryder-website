@@ -153,12 +153,6 @@ async function resolveLocalImageMeta(localPath) {
   }
 }
 
-function renderHeroLatestPost(posts) {
-  const latest = posts[0];
-  if (!latest) return '';
-  return `<p class="hero-latest">Latest post: <a href="/blog/${escapeHtml(latest.slug)}/">${escapeHtml(latest.title)}</a> <span class="hero-latest-date">&middot; ${escapeHtml(formatDisplayDate(latest.date))}</span></p>`;
-}
-
 function renderRecentWritingList(posts) {
   const recent = posts.slice(0, 3);
   if (!recent.length) return '<p class="muted">No posts yet.</p>';
@@ -190,7 +184,6 @@ function transformPageHtml(rawHtml, activePage, year, posts = []) {
   let html = rawHtml;
   html = replaceSlot(html, 'header', renderSiteHeader(activePage));
   html = replaceSlot(html, 'footer', renderSiteFooter(year));
-  html = replaceSlot(html, 'hero-latest-post', renderHeroLatestPost(posts));
   html = replaceSlot(html, 'featured-apps', renderFeaturedApplicationsGrid());
   html = replaceSlot(html, 'selected-tools', renderSelectedToolsList());
   html = replaceSlot(html, 'recent-writing', renderRecentWritingList(posts));
@@ -470,7 +463,7 @@ function renderBlogIndex(posts, pageNumber = 1) {
       <div class="container">
         <div class="section-header">
           <h1 class="section-title">Notes on building software</h1>
-          <p class="section-intro">Writing about the problems behind my projects, how I solve them, and what I learn along the way.</p>
+          <p class="section-intro">I write about the motivations and experiences behind my projects and work, how I work through challenges, and what I learn along the way.</p>
         </div>
         <div class="blog-list">
 ${entries || '          <p class="muted">No posts yet.</p>'}
@@ -483,7 +476,7 @@ ${entries || '          <p class="muted">No posts yet.</p>'}
   return pageShell({
     title: `Notes on Building Software${pageSuffix} — Andrew Ryder`,
     description:
-      'Writing about the problems behind my projects, how I solve them, and what I learn along the way.',
+      'I write about the motivations and experiences behind my projects and work, how I work through challenges, and what I learn along the way.',
     canonical: `${SITE_ORIGIN}${blogIndexPagePath(pageNumber)}`,
     activePage: 'blog',
     mainContent,
