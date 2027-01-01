@@ -1484,6 +1484,23 @@ dialog:modal {
   color: var(--text-muted);
 }
 
+.photo-archive {
+  margin-top: 3.5rem;
+  max-width: var(--reading-width);
+}
+
+.photo-archive__title {
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  margin-bottom: 0.75rem;
+}
+
+.photo-archive__desc {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 1.75rem;
+}
+
 dialog.photo-lightbox {
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);

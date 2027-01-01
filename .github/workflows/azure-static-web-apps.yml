@@ -42,6 +42,7 @@ jobs:
       - name: Build site and generate Azure files
         run: |
           npm run build
+          npm run check:links
           cp staticwebapp.config.json dist/staticwebapp.config.json
           test -s dist/sitemap.xml
       - name: Update CSP hashes
