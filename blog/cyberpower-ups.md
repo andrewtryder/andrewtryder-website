@@ -38,7 +38,7 @@ It is easy to claim a C++ project is cross-platform just because it compiles on 
 
 On macOS, `cyberpower-ups` uses native IOKit HID and POSIX serial. On Linux, it uses `hidraw` and POSIX serial. (Windows currently compiles against a clean offline transport stub while keeping the platform layer isolated.)
 
-To test the Linux side against my actual desk UPS instead of guessing, I spun up an ARM64 Ubuntu virtual machine in [UTM](https://www.google.com/search?q=https%3A%2F%2Fmac.getutm.app%2F), passed the CP1500PFCLCDa through over USB, and ran the Linux `hidraw` transport directly against the physical unit. Seeing the same telemetry reads and Feature report controls work natively on Apple Silicon macOS and inside ARM64 Ubuntu gave me real confidence that the abstraction layer was doing its job.
+To test the Linux side against my actual desk UPS instead of guessing, I spun up an ARM64 Ubuntu virtual machine in [UTM](https://getutm.app/), passed the CP1500PFCLCDa through over USB, and ran the Linux `hidraw` transport directly against the physical unit. Seeing the same telemetry reads and Feature report controls work natively on Apple Silicon macOS and inside ARM64 Ubuntu gave me real confidence that the abstraction layer was doing its job.
 
 ## 3. Being honest about real hardware versus offline tests
 

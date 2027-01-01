@@ -33,7 +33,7 @@
       if (!(img instanceof HTMLImageElement)) return;
       // A failed WebP download doesn't trigger the browser's format fallback.
       const source = img.closest('picture')?.querySelector('source');
-      if (source && img.currentSrc.endsWith('.webp')) {
+      if (source && img.currentSrc && new URL(img.currentSrc).pathname.endsWith('.webp')) {
         source.remove();
         return;
       }

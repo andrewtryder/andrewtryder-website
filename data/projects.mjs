@@ -46,7 +46,7 @@ export const PROJECTS_BY_ID = {
     sourceAvailability: 'private',
     license: null,
     publicAvailability: 'public-web',
-    publicUrl: 'https://granite-state-catholic.pages.dev/',
+    publicUrl: 'https://granitestatecatholic.org/',
     publicUrlLabel: 'Visit application',
     repoUrl: null,
     downloadUrl: null,
@@ -442,7 +442,7 @@ export const PROJECTS_BY_ID = {
     sourceAvailability: 'public',
     license: null,
     publicAvailability: 'public-web',
-    publicUrl: 'https://bjsgas.andrewtryder.com',
+    publicUrl: 'https://bjsgas.andrewtryder.com/',
     publicUrlLabel: 'Visit application',
     repoUrl: 'https://github.com/andrewtryder/bjs-gas',
     downloadUrl: null,
@@ -703,31 +703,6 @@ export const PROJECTS_BY_ID = {
       availability:
         'MIT-licensed open-source repository. Self-hosted via Docker Compose or Proxmox VE LXC. Requires access to a UniFi Network controller (tested through UniFi Network 11.x using the legacy API and supporting official API keys where available).',
     },
-  },
-
-  'unifi-protect-assistant': {
-    id: 'unifi-protect-assistant',
-    blurb: "Review camera events, reports, and diagnostics in a private dashboard.",
-    keywords: "network camera security",
-    name: 'UniFi Protect Assistant',
-    tag: 'Cloudflare Workers · MIT',
-    category: 'systems-infrastructure',
-    projectType: 'tool',
-    sourceAvailability: 'public',
-    license: 'MIT',
-    publicAvailability: 'source-only',
-    publicUrl: null,
-    publicUrlLabel: null,
-    repoUrl: 'https://github.com/andrewtryder/unifi-protect-assistant',
-    downloadUrl: null,
-    downloadLabel: null,
-    articleUrl: null,
-    articleLabel: null,
-    detailPagePath: null,
-    status: 'Open source',
-    headline: 'Organize UniFi Protect events into a private dashboard with reporting and diagnostics.',
-    summary:
-      'Receives UniFi Protect alerts and presents event and presence history in a protected dashboard.',
   },
 
   'cyberpower-ups': {
@@ -994,7 +969,6 @@ export const PROJECT_CATEGORIES = [
     "projectIds": [
       "netwatcher-unifi",
       "cyberpower-ups",
-      "unifi-protect-assistant",
       "py-herohealth",
       "catholic-mass-readings"
     ]

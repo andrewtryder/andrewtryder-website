@@ -8,7 +8,6 @@ import {
   PROJECTS_BY_ID,
 } from '../data/projects.mjs';
 export const SITE_ORIGIN = 'https://www.andrewtryder.com';
-export const OG_IMAGE = `${SITE_ORIGIN}/assets/images/og-andrew-ryder.jpg`;
 export const OG_IMAGE_ALT =
   'Andrew Ryder — Building useful software. Supporting meaningful work. Independent developer in New Hampshire.';
 

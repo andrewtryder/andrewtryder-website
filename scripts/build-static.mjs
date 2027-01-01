@@ -7,7 +7,6 @@ import { marked, Renderer } from 'marked';
 import { PROJECT_DETAIL_IDS, PROJECTS_BY_ID } from '../data/projects.mjs';
 import {
   escapeHtml,
-  OG_IMAGE,
   OG_IMAGE_ALT,
   renderProjectDetailMain,
   renderSiteFooter,
@@ -24,7 +23,7 @@ import {
 
 const root = resolve(import.meta.dirname, '..');
 const output = resolve(root, 'dist');
-// Keep returning visitors from mixing fresh markup with cached CSS or JS.
+// Refresh cached scripts, styles and brand assets when their contents change.
 const assetUrls = new Map();
 function assetUrl(path) {
   if (!assetUrls.has(path)) {
@@ -152,7 +151,7 @@ function headMeta({
   description,
   canonical,
   ogType = 'website',
-  ogImage = OG_IMAGE,
+  ogImage = SITE_ORIGIN + assetUrl('assets/images/og-andrew-ryder.jpg'),
   ogImageAlt = OG_IMAGE_ALT,
 }) {
   const safeTitle = escapeHtml(title);
@@ -170,11 +169,11 @@ function headMeta({
   <link rel="alternate" type="application/rss+xml" title="Andrew Ryder — Technical Notes &amp; Articles" href="/blog/feed.xml">
 
   <!-- Favicon -->
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/assets/brand/atr-favicon.svg" type="image/svg+xml">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="${assetUrl('favicon.ico')}" sizes="any">
+  <link rel="icon" href="${assetUrl('assets/brand/atr-favicon.svg')}" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="${assetUrl('assets/images/favicon-32x32.png')}">
+  <link rel="icon" type="image/png" sizes="16x16" href="${assetUrl('assets/images/favicon-16x16.png')}">
+  <link rel="apple-touch-icon" sizes="180x180" href="${assetUrl('apple-touch-icon.png')}">
 
   <!-- Open Graph -->
   <meta property="og:title" content="${safeTitle}">
@@ -479,6 +478,19 @@ function renderBlogFeed(posts) {
 `;
 }
 
+function portrait() {
+  // Match the 125% image inside the responsive portrait disc in style.css.
+  const sizes =
+    '(max-width: 354px) 70px, (max-width: 460px) 84px, (max-width: 735px) 95px, (max-width: 1050px) 32vw, min(31vw, 384px)';
+  const sources = [256, 384, 768]
+    .map((width) => `${assetUrl(`assets/images/portrait-${width}.webp`)} ${width}w`)
+    .join(', ');
+  return `<picture>
+    <source type="image/webp" srcset="${sources}" sizes="${sizes}">
+    <img src="${assetUrl('assets/images/portrait.png')}" alt="Illustrated portrait of Andrew Ryder" width="1024" height="764">
+  </picture>`;
+}
+
 async function buildPages(posts) {
   for (const [activePage, route, label, description] of htmlPages) {
     const path = route.slice(1) + 'index.html';
@@ -489,6 +501,7 @@ async function buildPages(posts) {
     if (activePage === 'creative') slots.gallery = gallery();
     if (activePage === 'contact') slots.letter = artwork(activePage);
     const mainContent = source.replace(/<!-- ([-\w]+) -->/g, (_, key) => {
+      if (key === 'portrait') return portrait();
       if (key === 'mast') return mast(activePage, label, description);
       if (!(key in slots)) throw Error('Missing ' + key + ' in ' + path);
       return slots[key];

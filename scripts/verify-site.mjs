@@ -1,12 +1,18 @@
 // Reusable local release checks. Run `npm run build` first and install the
 // Playwright browsers with `npx playwright install chromium firefox webkit`.
 import { chromium, firefox, webkit } from 'playwright';
+import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../dist');
+const cardPath = '/assets/images/og-andrew-ryder.jpg';
+const cardVersion = createHash('sha256')
+  .update(await readFile(join(root, cardPath)))
+  .digest('hex')
+  .slice(0, 12);
 const axe = await readFile(new URL('../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
 const mime = {
   '.html': 'text/html',
@@ -17,6 +23,8 @@ const mime = {
   '.jpg': 'image/jpeg',
   '.png': 'image/png',
   '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
+  '.ico': 'image/x-icon',
 };
 const server = createServer(async (req, res) => {
   try {
@@ -86,7 +94,13 @@ try {
             const images = [...document.images].filter((img) => img.getAttribute('src'));
             for (const img of images) img.loading = 'eager';
             await Promise.all(images.map((img) => img.decode().catch(() => {})));
+            await document.fonts.ready;
             return {
+              failedFonts: [...document.fonts].filter((f) => f.status === 'error').map((f) => f.family),
+              portrait: document.querySelector('.disc img')?.currentSrc,
+              icons: [...document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]')].map(
+                (icon) => icon.href,
+              ),
               overflow: document.documentElement.scrollWidth - innerWidth,
               broken: images.filter((img) => !img.naturalWidth).map((img) => img.currentSrc || img.src),
               canonical: document.querySelector('link[rel="canonical"]')?.href,
@@ -100,6 +114,17 @@ try {
           });
           check(metrics.overflow <= 1, `${label}: ${metrics.overflow}px horizontal overflow`);
           check(metrics.broken.length === 0, `${label}: broken images ${metrics.broken.join(', ')}`);
+          check(!metrics.failedFonts.length, `${label}: failed fonts ${metrics.failedFonts.join(', ')}`);
+          check(
+            metrics.icons.length === 5 && metrics.icons.every((url) => /\?v=[a-f0-9]{12}$/.test(url)),
+            `${label}: versioned site icons`,
+          );
+          if (path === '/' || path === '/about/') {
+            check(
+              /\/portrait-\d+\.webp\?v=[a-f0-9]{12}$/.test(metrics.portrait),
+              `${label}: responsive portrait`,
+            );
+          }
           check(metrics.canonical === `https://www.andrewtryder.com${path}`, `${label}: canonical URL`);
           if (path === '/projects/muni-monitor/') {
             const flow = await page.locator('.architecture-flow').evaluate((diagram) => {
@@ -127,7 +152,7 @@ try {
             check(!smallLinks.length, `${label}: undersized tap targets: ${smallLinks.join(', ')}`);
           }
           check(
-            metrics.ogImage === 'https://www.andrewtryder.com/assets/images/og-andrew-ryder.jpg' &&
+            metrics.ogImage === `https://www.andrewtryder.com${cardPath}?v=${cardVersion}` &&
               metrics.twitterImage === metrics.ogImage &&
               metrics.ogWidth === '1200' &&
               metrics.ogHeight === '630' &&

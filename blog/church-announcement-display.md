@@ -10,7 +10,7 @@ Every church has the same small problem: the announcements change every week, an
 
 At a local church, the "somebody" is my wife, and she is not (and should not have to be) a developer. She builds the weekly announcements as a slideshow in [Canva](https://www.canva.com/). What I wanted was for that to be the *only* thing she ever has to touch: she edits the slides, hits save, and the TV on the wall catches up on its own. No USB sticks, no re-exporting, no calling me.
 
-This post is how I got there, using an old 32-inch TV that a church member donated, a $20 [Amazon Fire Stick](https://www.amazon.com/fire-tv-stick), [Make.com](https://www.make.com/), and a little bit of Google Cloud.
+This post is how I got there, using an old 32-inch TV that a church member donated, a $20 [Amazon Fire Stick](https://www.amazon.com/firetv), [Make.com](https://www.make.com/), and a little bit of Google Cloud.
 
 ![Viewed from behind and below, an old 32-inch TV hangs on a black articulating wall arm above a window, with a bundle of power and video cables tucked around the mount.](/assets/images/blog/church-announcement-display/church-display-tv.jpg)
 

@@ -1,19 +1,19 @@
 @font-face {
   font-family: News;
-  src: url(/assets/fonts/news.woff);
+  src: url(/assets/fonts/news.woff2) format('woff2');
   font-weight: 200 800;
   font-display: swap;
 }
 @font-face {
   font-family: News;
-  src: url(/assets/fonts/ital.woff);
+  src: url(/assets/fonts/ital.woff2) format('woff2');
   font-weight: 200 800;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: Plex;
-  src: url(/assets/fonts/plex.ttf);
+  src: url(/assets/fonts/plex.woff2) format('woff2');
   font-weight: 100 700;
   font-display: swap;
 }
@@ -335,6 +335,9 @@ h1 em {
   background: var(--disc);
   overflow: hidden;
   position: relative;
+}
+.disc picture {
+  display: contents;
 }
 .disc img {
   max-width: none;
