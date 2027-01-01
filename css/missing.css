@@ -1,0 +1,70 @@
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+main {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  border-bottom: 1px solid var(--stroke);
+}
+.lost {
+  display: grid;
+  grid-template-columns: 54% 40%;
+  gap: 6%;
+  align-items: center;
+  padding-block: clamp(54px, 10vw, 140px);
+}
+.lost .overline {
+  color: var(--rust);
+}
+.lost h1 {
+  margin-block: 18px;
+  font-size: clamp(3rem, 6.4vw, 5.8rem);
+}
+.lost h1 em {
+  display: inline;
+}
+.lost p {
+  max-width: 44ch;
+  font-size: 1.15rem;
+}
+.lost .pair {
+  margin-top: 28px;
+}
+.lost .inline {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.compass {
+  position: relative;
+  isolation: isolate;
+}
+.compass .relief {
+  opacity: 0.55;
+}
+.compass .page-art {
+  width: 100%;
+}
+@media (max-width: 735px) {
+  .lost {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    padding-block: 44px;
+  }
+  .lost .pair {
+    gap: 8px 18px;
+  }
+  .compass {
+    width: min(72%, 260px);
+  }
+}
+@media (max-width: 365px) {
+  .lost .button {
+    flex-basis: 100%;
+  }
+}

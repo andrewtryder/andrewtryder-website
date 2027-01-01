@@ -13,6 +13,51 @@
       localStorage.setItem('atr-' + key, value);
     } catch {}
   }
+  // Capture non-bubbling failures, including images requested before DOMContentLoaded.
+  function clearImageState(img) {
+    img.hidden = false;
+    img.removeAttribute('aria-busy');
+    if (img.nextElementSibling?.classList.contains('image-note')) img.nextElementSibling.remove();
+  }
+  document.addEventListener(
+    'load',
+    (event) => {
+      if (event.target instanceof HTMLImageElement) clearImageState(event.target);
+    },
+    true,
+  );
+  document.addEventListener(
+    'error',
+    (event) => {
+      const img = event.target;
+      if (!(img instanceof HTMLImageElement)) return;
+      // A failed WebP download doesn't trigger the browser's format fallback.
+      const source = img.closest('picture')?.querySelector('source');
+      if (source && img.currentSrc.endsWith('.webp')) {
+        source.remove();
+        return;
+      }
+      if (img.dataset.fallback && img.src !== img.dataset.fallback) {
+        const fallback = img.dataset.fallback;
+        delete img.dataset.fallback;
+        img.src = fallback;
+        return;
+      }
+      clearImageState(img);
+      const note = document.createElement('span');
+      note.className = 'image-note';
+      note.textContent = img.closest('.disc') ? 'ATR' : 'Image unavailable';
+      if (img.alt) {
+        note.setAttribute('role', 'img');
+        note.setAttribute('aria-label', 'Image unavailable. ' + img.alt);
+      }
+      if (img.closest('.prose, .study') && img.alt) note.textContent += ' — ' + img.alt;
+      img.hidden = true;
+      img.after(note);
+    },
+    true,
+  );
+
   const requestedTheme = param.get('theme');
   let theme =
     requestedTheme === 'light' || requestedTheme === 'dark'
@@ -64,65 +109,79 @@
         paint();
       }
     });
-    const n = document.querySelector('.navbtn'),
-      links = document.querySelector('.links');
-    if (n) {
-      const menu = (open) => {
-        n.innerHTML = icon(open ? 'M5 5L19 19M19 5L5 19' : 'M3 5H21M3 12H21M3 19H21');
-        n.setAttribute('aria-expanded', String(open));
-        n.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-        links.classList.toggle('open', open);
-      };
+    const toggle = document.querySelector('.navbtn');
+    const links = document.querySelector('#site-menu');
+    const narrow = matchMedia('(max-width: 890px)');
+    function menu(open) {
+      toggle.innerHTML = icon(open ? 'M5 5L19 19M19 5L5 19' : 'M3 5H21M3 12H21M3 19H21');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      links.inert = narrow.matches && !open;
+      links.classList.toggle('open', open);
+      if (open) links.querySelector('a').focus({ preventScroll: true });
+    }
+    menu(false);
+    const isOpen = () => links.classList.contains('open');
+    toggle.addEventListener('click', () => menu(!isOpen()));
+    narrow.addEventListener('change', () => {
+      const moveFocus = narrow.matches && links.contains(document.activeElement);
       menu(false);
-      n.onclick = () => {
-        menu(!links.classList.contains('open'));
-        if (links.classList.contains('open')) links.querySelector('a').focus();
-      };
-      document.addEventListener('click', (e) => {
-        if (!e.composedPath().includes(n)) menu(false);
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && links.classList.contains('open')) {
-          menu(false);
-          n.focus();
+      if (moveFocus) toggle.focus({ preventScroll: true });
+    });
+    window.addEventListener('pagehide', () => menu(false));
+    document.addEventListener('click', (event) => {
+      if (isOpen() && !event.composedPath().includes(toggle)) menu(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && isOpen()) {
+        menu(false);
+        toggle.focus({ preventScroll: true });
+      }
+    });
+    document.addEventListener('focusin', (event) => {
+      if (isOpen() && !links.contains(event.target) && event.target !== toggle) menu(false);
+    });
+
+    // Native dialogs handle the focus trap, Escape and focus restoration.
+    const dialog = document.querySelector('#project-preview, #zoom');
+    if (!dialog?.showModal) return;
+    const image = dialog.querySelector('img');
+    document.querySelectorAll('.case .preview, .shot').forEach((trigger) => {
+      trigger.addEventListener('click', (event) => {
+        if (trigger.href && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
+        event.preventDefault();
+        const article = trigger.closest('article');
+        const thumbnail = article.querySelector('img');
+        dialog.querySelector('h2').textContent = article.querySelector('h3').textContent;
+        if (trigger.matches('.preview')) {
+          dialog.querySelector('p').textContent = article.dataset.copy;
+          dialog.querySelector('.primary').href = trigger.href;
+          const visit = dialog.querySelector('.inline');
+          visit.hidden = !article.dataset.url;
+          if (article.dataset.url) visit.href = article.dataset.url;
+          else visit.removeAttribute('href');
         }
+        clearImageState(image);
+        image.setAttribute('aria-busy', 'true');
+        image.alt = thumbnail.alt;
+        image.src = trigger.dataset.image || thumbnail.src;
+        trigger.focus({ preventScroll: true });
+        dialog.showModal();
+        dialog.scrollTop = 0;
       });
-      document.addEventListener('focusin', (e) => {
-        if (!e.target.closest('header')) menu(false);
-      });
-    }
-    const d = document.querySelector('dialog[aria-labelledby=project-name]');
-    if (d) {
-      document.querySelectorAll('.case .preview').forEach(
-        (btn) =>
-          (btn.onclick = (event) => {
-            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            const a = btn.closest('.case'),
-              name = a.querySelector('h3').textContent;
-            d.querySelector('h2').textContent = name;
-            d.querySelector('p').textContent = a.dataset.copy;
-            const img = d.querySelector('img');
-            img.src = a.querySelector('img').src;
-            img.alt = name + ' application preview';
-            const to = d.querySelector('.primary');
-            to.href = btn.getAttribute('href');
-            const visit = d.querySelector('.inline');
-            visit.hidden = !a.dataset.url;
-            if (a.dataset.url) visit.href = a.dataset.url;
-            else visit.removeAttribute('href');
-            d.showModal();
-          }),
-      );
-      d.querySelector('.close').onclick = () => d.close();
-      d.onclick = (e) => {
-        if (e.target === d) {
-          let r = d.getBoundingClientRect();
-          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
-            d.close();
-        }
-      };
-    }
+    });
+    dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      if (
+        event.clientX < box.left ||
+        event.clientX > box.right ||
+        event.clientY < box.top ||
+        event.clientY > box.bottom
+      )
+        dialog.close();
+    });
   });
 
   document.addEventListener('DOMContentLoaded', () => {

@@ -42,7 +42,7 @@ export function renderSiteHeader(active) {
  <nav class="links" id="site-menu" aria-label="Main">
  ${nav.map(([slug, label]) => `<a href="/${slug}/"${current(slug)}>${label}</a>`).join('\n')}${work('mobile')}</nav>
  <div class="actions"><button class="mode" aria-label="Toggle theme"></button>${work('button')}
- <button class="navbtn" aria-label="Open menu" aria-controls="site-menu"></button></div></div></header>`;
+ <button class="navbtn" aria-label="Open menu" aria-controls="site-menu" aria-expanded="false"></button></div></div></header>`;
 }
 export function renderSiteFooter() {
   return `<footer class="wrap"><div class="bar">${brand}
@@ -50,7 +50,7 @@ export function renderSiteFooter() {
  <a href="mailto:atr@andrewtryder.com">atr@andrewtryder.com</a></div></footer>`;
 }
 export function invitation(page) {
-  if (page === 'contact') return '';
+  if (page === 'contact' || page === 'missing') return '';
   return `<section class="contact" id="contact"><div class="wrap flex">
  <div><h2>Let’s talk.</h2><p>${page === 'about' ? 'I’m open to consulting, individual projects, and full-time roles. Tell me a little about your team and what you’re working on.' : 'Tell me what you’re working on, even if you’re still figuring out what you need. I’m open to consulting, individual projects, and full-time roles.'}</p></div>
  <div class="pair"><a class="button primary" href="mailto:atr@andrewtryder.com">Email me</a>
@@ -72,9 +72,9 @@ export function homeSlots(posts) {
     const p = PROJECTS_BY_ID[id],
       image = p.cardVisual;
     return `<article class="case" id="${id}" data-copy="${esc(p.previewText || p.summary)}" data-url="${esc(p.publicUrl || '')}">
-  <div class="art"><img class="screen" src="${image.src}" width="${image.width}" height="${image.height}" alt="${esc(image.alt)}"></div>
+  <div class="art"><img class="screen" decoding="async" src="${image.src}" width="${image.width}" height="${image.height}" alt="${esc(image.alt)}"></div>
   <h3>${esc(p.name)}</h3><p>${esc(p.homeSummary || p.summary)}</p>
-  <a class="inline preview" href="${p.detailPagePath}" aria-label="Preview project · ${esc(p.name)}" aria-haspopup="dialog">Preview project</a></article>`;
+  <a class="inline preview" href="${p.detailPagePath}" aria-label="Preview project · ${esc(p.name)}" aria-haspopup="dialog" aria-controls="project-preview">Preview project</a></article>`;
   }).join('\n');
   const selected = FEATURED_TOOL_IDS.map((id) => {
     const p = PROJECTS_BY_ID[id];
@@ -151,7 +151,7 @@ export function projectSlots(posts) {
         seen.add(key);
         const image = projectImage(p);
         const zoom = image
-          ? `<button type="button" class="shot" data-image="${esc(p.previewImage || p.cardVisual?.src || p.caseStudy.screenshot.src)}" aria-label="Enlarge ${esc(p.name)} preview">${image}<svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M12 12l6 6M8 5v6M5 8h6"/></svg></button>`
+          ? `<button type="button" class="shot" aria-haspopup="dialog" aria-controls="zoom" data-image="${esc(p.previewImage || p.cardVisual?.src || p.caseStudy.screenshot.src)}" aria-label="Enlarge ${esc(p.name)} preview">${image}<svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M12 12l6 6M8 5v6M5 8h6"/></svg></button>`
           : '';
         return `<article class="project${image ? ' pictured' : ''}" id="${key}" data-tags="${esc(p.keywords || '')}" data-group="${id}">
    ${zoom}<div class="copy"><h3><a href="${esc(p.detailPagePath || p.publicUrl || p.repoUrl)}">${esc(p.name)}</a></h3>
@@ -204,7 +204,7 @@ export function gallery() {
     return `<figure id="${p.id}" class="print-frame">
    <a class="view-photo" href="${base}-1600w.jpg" data-photo-lightbox aria-label="View ${esc(p.title)}, ${esc(p.place)}" aria-haspopup="dialog" aria-controls="viewer">
    <picture><source type="image/webp" srcset="${candidates('webp')}" sizes="${sizes}">
-   <img src="${base}-1600w.jpg" srcset="${candidates('jpg')}" sizes="${sizes}" width="${p.width}" height="${p.height}" ${p === lead ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${esc(p.alt)}"></picture></a>
+   <img decoding="async" src="${base}-1600w.jpg" srcset="${candidates('jpg')}" sizes="${sizes}" width="${p.width}" height="${p.height}" ${p === lead ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${esc(p.alt)}"></picture></a>
    <figcaption><div><span class="name">${esc(p.title)}</span><span class="place">${esc(p.place)}</span></div>
    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6"><path d="M9 4H4V9M15 4H20V9M4 15V20H9M15 20H20V15"/></svg></figcaption></figure>`;
   }

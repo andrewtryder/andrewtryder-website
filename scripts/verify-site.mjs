@@ -10,6 +10,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../dist');
 const axe = await readFile(new URL('../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
 const mime = {
   '.html': 'text/html',
+  '.htm': 'text/html',
   '.js': 'text/javascript',
   '.css': 'text/css',
   '.svg': 'image/svg+xml',
@@ -245,7 +246,18 @@ try {
         if (width <= 768) {
           await page.locator('.navbtn').click();
           check(await page.locator('#site-menu').isVisible(), `${engine} ${width}: mobile menu opens`);
+          check(
+            await page
+              .locator('#site-menu a')
+              .first()
+              .evaluate((el) => el === document.activeElement),
+            'Menu receives focus',
+          );
           await page.keyboard.press('Escape');
+          check(
+            await page.locator('.navbtn').evaluate((el) => el === document.activeElement),
+            'Menu returns focus',
+          );
           check(!(await page.locator('#site-menu').isVisible()), `${engine} ${width}: mobile menu closes`);
         }
         check(!errors.length, `${engine} ${width}: JavaScript errors: ${errors.join('; ')}`);
@@ -343,6 +355,18 @@ try {
         (await page.locator('#ha-smart-oil-gauge').isVisible()),
       'Directory search across categories',
     );
+    await page.locator('#query').fill('zz-no-matching-project');
+    check(await page.locator('#empty').isVisible(), 'Directory offers search recovery');
+    await page.locator('.suggestions button').first().click();
+    check((await page.locator('.project:visible').count()) > 0, 'Suggested search returns results');
+    await page.locator('#query').fill('zz-no-matching-project');
+    await page.locator('#reset').click();
+    check(
+      (await page.locator('.project:visible').count()) === (await page.locator('.project').count()),
+      'Directory reset shows all projects',
+    );
+    await page.goto(origin + '/404.htm');
+    check(await page.locator('.lost a[href="/"]').isVisible(), '404 has a route home');
     await page.goto(origin + '/blog/archive/');
     const firstTitle = await page.locator('.listing h3').first().innerText();
     await page.locator('[name=q]').fill(firstTitle);
@@ -373,6 +397,13 @@ try {
       'Preview leads to project page',
     );
     await page.keyboard.press('Escape');
+    check(
+      await page
+        .locator('.case .preview')
+        .first()
+        .evaluate((link) => link === document.activeElement),
+      'Project preview returns focus',
+    );
     await page.locator('.mode').click();
     await page.goto(origin + '/about/');
     check(

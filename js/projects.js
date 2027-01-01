@@ -71,7 +71,11 @@
     results.classList.toggle('compact', compact);
     const count = total + ' project' + (total === 1 ? '' : 's');
     heading.hidden = !compact;
-    heading.textContent = filtering ? (total ? count + ' found' : 'No projects found') : 'All projects';
+    heading.textContent = filtering
+      ? total
+        ? count + ' found'
+        : 'No projects found for “' + query + '”'
+      : 'All projects';
     one('#announce').textContent = filtering ? heading.textContent : chooser.selectedOptions[0].textContent;
     one('#empty').hidden = Boolean(total);
     next.hidden = compact;
@@ -153,21 +157,13 @@
   });
   window.addEventListener('popstate', readUrl);
   window.addEventListener('hashchange', readUrl);
-  const zoom = one('#zoom');
-  zoom.querySelector('.close').onclick = () => zoom.close();
-  zoom.addEventListener('click', (e) => {
-    if (e.target !== zoom) return;
-    const box = zoom.getBoundingClientRect();
-    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)
-      zoom.close();
+  many('.suggestions button').forEach((button) => {
+    button.addEventListener('click', () => {
+      search.value = button.textContent;
+      changeQuery();
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    });
   });
-  many('.shot').forEach((b) =>
-    b.addEventListener('click', () => {
-      zoom.querySelector('img').src = b.dataset.image;
-      zoom.querySelector('img').alt = b.querySelector('img').alt;
-      one('#caption').textContent = b.closest('article').querySelector('h3').textContent;
-      zoom.showModal();
-    }),
-  );
   readUrl();
 })();

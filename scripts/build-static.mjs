@@ -227,6 +227,22 @@ function pageShell({ title, description, canonical, ogType, activePage, mainCont
 // `target="_blank" rel="noopener"` convention. Relative, mailto:, and
 // same-site links are left unchanged.
 class BlogRenderer extends Renderer {
+  code(token) {
+    const language = token.lang?.trim().split(/\s+/)[0] || 'Code';
+    return `<div class="code-block"><div class="code-bar"><span>${escapeHtml(language)}</span>
+      <button type="button" class="copy-code" hidden>Copy code</button><span class="code-feedback" role="status"></span></div>
+      ${super.code(token).replace('<pre>', '<pre tabindex="0">')}</div>\n`;
+  }
+
+  table(token) {
+    return `<div class="table-wrap" role="region" aria-label="Data table" tabindex="0">${super.table(token)}</div>\n`;
+  }
+
+  image(token) {
+    return super.image(token).replace('<img ', '<img loading="lazy" decoding="async" ');
+  }
+
+
   link(token) {
     const html = super.link(token);
     const href = token.href ?? '';
@@ -278,11 +294,10 @@ async function loadBlogPosts() {
     if (['archive', 'page', 'feed.xml'].includes(slug)) throw Error('Reserved blog slug: ' + slug);
     const toc = [];
     const htmlBody = renderMarkdown(content)
-      .replaceAll('<pre><code', '<pre tabindex="0"><code')
       .replace(/<h2>(.*?)<\/h2>/g, (_, heading) => {
         const id = 'section-' + (toc.length + 1);
         toc.push(`<a href="#${id}">${heading.replace(/<[^>]+>/g, '').replace(/^\d+\.\s+/, '')}</a>`);
-        return `<h2 id="${id}">${heading}</h2>`;
+        return `<h2 tabindex="-1" id="${id}">${heading}</h2>`;
       })
       .replace(
         /<p>(<img [^>]*>)<\/p>\s*<p><em>(.*?)<\/em><\/p>/g,
@@ -422,10 +437,11 @@ function renderBlogPost(post, posts, index) {
     description: post.summary || post.title,
     canonical: SITE_ORIGIN + '/blog/' + post.slug + '/',
     ogType: 'article',
-    script: guide ? 'reader' : null,
+    script: 'reader',
     mainContent: `<article class="wrap reader">
  <div class="opening"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog/">Blog</a></nav>
  <h1>${escapeHtml(post.title)}</h1><div class="byline"><a href="/about/">Andrew Ryder</a><span aria-hidden="true">·</span>${post.meta}${updated}</div></div>
+ <p class="print-source">${SITE_ORIGIN}/blog/${escapeHtml(post.slug)}/</p>
  <div class="reading">${guide}<div class="prose">${post.htmlBody}${!guide ? related : ''}</div></div>
  <nav class="after" aria-label="More from the blog">
  ${next !== post ? `<div><div class="label">Keep reading</div><a class="nextpost" href="/blog/${next.slug}/">${escapeHtml(next.title)}</a></div>` : ''}
@@ -566,14 +582,18 @@ await writeFile(
   resolve(output, '404.htm'),
   pageShell({
     activePage: 'missing',
-    style: 'project',
+    style: 'missing',
     title: 'Page not found | Andrew Ryder',
     description: 'This page could not be found.',
     canonical: SITE_ORIGIN + '/404.htm',
-    mainContent: `<section class="wrap study"><div class="overline">404</div>
-    <h1>I couldn’t find that page.</h1><p class="summary">The link may have changed. You can browse my projects or search the blog archive.</p>
+    mainContent: `<section class="wrap lost">
+    <div><div class="overline">404 · Page not found</div>
+    <h1>Off the <em>map.</em></h1>
+    <p>I couldn’t find that page. The link may have changed, or the address might be missing a piece.</p>
     <div class="pair"><a class="button primary" href="/">Back home</a>
-    <a class="inline" href="/projects/">Projects</a><a class="inline" href="/blog/archive/">Blog archive</a></div></section>`,
+    <a class="inline" href="/projects/">Projects</a><a class="inline" href="/blog/archive/">Blog archive</a></div></div>
+    <div class="compass" aria-hidden="true"><svg class="relief" viewBox="0 0 600 450" preserveAspectRatio="none" fill="none" stroke="currentColor"></svg>${artwork('compass')}</div>
+    </section>`,
   }),
 );
 

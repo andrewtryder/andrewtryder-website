@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="page-art" viewBox="0 0 380 300" fill="none" stroke="var(--green)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+  <g transform="rotate(14 190 163)">
+    <circle cx="190" cy="29" r="18" fill="var(--paper)"/>
+    <circle cx="190" cy="29" r="13"/>
+    <rect x="176" y="42" width="28" height="15" rx="4" fill="var(--tint)"/>
+    <path d="M181 44v9m6-9v9m6-9v9m6-9v9"/>
+    <circle cx="190" cy="166" r="111" fill="var(--tint)"/>
+    <circle cx="190" cy="162" r="111" fill="var(--paper)"/>
+    <circle cx="190" cy="162" r="105"/>
+    <circle cx="190" cy="162" r="97" stroke-dasharray="1 7.47" stroke-width="7" stroke-linecap="butt"/>
+    <circle cx="190" cy="162" r="91" stroke-width="1"/>
+    <circle cx="190" cy="162" r="52" stroke-width="1" stroke="var(--strong)"/>
+    <path d="M190 102v120m-60-60h120M146 118l88 88m0-88-88 88" stroke-width="1"/>
+    <path d="M190 99l9 54 52 9-52 9-9 54-9-54-52-9 52-9Z" fill="var(--tint)"/>
+    <path d="M190 99v63l9-9Zm0 63 61 0-52 9Zm0 0v63l-9-54Zm0 0h-61l52-9Z" fill="var(--green)"/>
+    <g stroke-width="2.4">
+      <path d="M184 92V77l12 15V77" stroke="var(--rust)"/>
+      <path d="M196 233h-8a4 4 0 0 0 0 8h4a4 4 0 0 1 0 8h-9M274 155h-10v15h10m-10-8h8M103 155l4 15 5-12 5 12 4-15"/>
+    </g>
+    <g transform="rotate(36 190 162)" stroke="var(--rust)">
+      <path d="M190 82l13 80h-26Z" fill="var(--rust)"/>
+      <path d="M190 242l13-80h-26Z" fill="var(--paper)"/>
+      <path d="M190 162v75"/>
+      <circle cx="190" cy="162" r="10" fill="var(--paper)"/>
+      <circle cx="190" cy="162" r="4" fill="var(--rust)"/>
+    </g>
+  </g>
+</svg>

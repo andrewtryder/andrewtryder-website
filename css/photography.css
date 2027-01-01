@@ -62,9 +62,11 @@
     transform 0.2s,
     color 0.2s;
 }
-.print-frame:is(:hover, :focus-within) figcaption svg {
-  transform: scale(1.16);
-  color: var(--rust);
+@media (prefers-reduced-motion: no-preference) {
+  .print-frame:is(:hover, :focus-within) figcaption svg {
+    transform: scale(1.16);
+    color: var(--rust);
+  }
 }
 .print-frame:is(:hover, :focus-within) .name {
   color: var(--green);

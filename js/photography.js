@@ -13,6 +13,8 @@
     active = (index + frames.length) % frames.length;
     const item = frames[active];
     const src = item.querySelector('img');
+    image.setAttribute('aria-busy', 'true');
+    image.dataset.fallback = src.currentSrc || src.src;
     image.src = item.querySelector('a').href;
     image.alt = src.alt;
     viewer.querySelector('#position').textContent = active + 1 + ' of ' + frames.length;

@@ -61,7 +61,7 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 78px;
+  scroll-padding-top: 94px;
 }
 body {
   margin: 0;
@@ -210,8 +210,8 @@ header {
 .navbtn,
 .close {
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  min-width: 44px;
+  min-height: 44px;
 }
 .mode,
 .close {
@@ -408,8 +408,10 @@ main {
 [data-theme='dark'] .art img {
   filter: brightness(0.84) saturate(0.83);
 }
-.case:hover img {
-  transform: scale(1.024);
+@media (prefers-reduced-motion: no-preference) {
+  .case:hover img {
+    transform: scale(1.024);
+  }
 }
 .case h3 {
   margin: 23px 22px 8px;
@@ -556,15 +558,22 @@ body:has(dialog[open]) {
   .actions {
     gap: 8px;
   }
-  .links,
   .actions:before {
     display: none;
   }
-  .links.open {
-    display: flex;
+  .links {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-6px);
+    transition:
+      opacity 160ms ease,
+      transform 160ms ease,
+      visibility 0s linear 160ms;
     position: absolute;
     inset: 100% 0 auto;
-    max-height: calc(100dvh - 68px);
+    max-height: calc(100dvh - 100%);
+    overscroll-behavior: contain;
     overflow-y: auto;
     background: var(--paper);
     box-shadow: 0 10px 15px var(--shadow);
@@ -573,6 +582,13 @@ body:has(dialog[open]) {
     flex-direction: column;
     align-items: stretch;
     border-block: 1px solid var(--stroke);
+  }
+  .links.open {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
   }
   .links a {
     padding: 12px 0;
@@ -614,7 +630,7 @@ body:has(dialog[open]) {
   .bar {
     gap: 7px;
   }
-  .links.open .mobile {
+  .links .mobile {
     display: block;
   }
   .intro {
@@ -731,6 +747,19 @@ body:has(dialog[open]) {
   .actions {
     gap: 0;
   }
+  footer .bar {
+    column-gap: 18px;
+    row-gap: 4px;
+    padding-block: 24px;
+  }
+  footer .bar > a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  footer .brand {
+    flex-basis: 100%;
+  }
   .work .row h2 {
     font-size: 1.73rem;
   }
@@ -749,7 +778,7 @@ body:has(dialog[open]) {
   }
 }
 @media (max-width: 354px) {
-  .bar {
+  header .bar {
     gap: 0;
   }
   .portrait {
@@ -771,8 +800,11 @@ body:has(dialog[open]) {
     scroll-behavior: auto;
   }
   *,
-  *:after {
+  *::before,
+  *::after {
+    animation: none !important;
     transition: none !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -950,4 +982,86 @@ a {
     --tint: #eee;
     color-scheme: light;
   }
+}
+
+/* Keyboard focus stays visible inside clipped cards, navigation and dialogs. */
+:focus-visible {
+  scroll-margin-block: 12px;
+}
+.links a:focus-visible,
+dialog button:focus-visible {
+  outline-offset: -2px;
+}
+dialog .close:focus-visible {
+  background: var(--tint);
+}
+dialog .close {
+  flex-shrink: 0;
+}
+dialog .row {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  z-index: 1;
+}
+@media (max-height: 480px) {
+  dialog .row {
+    position: static;
+  }
+}
+dialog {
+  overscroll-behavior: contain;
+  scroll-padding-block: 5rem 1rem;
+}
+@media (max-width: 890px) {
+  .links a:focus-visible {
+    background: var(--tint);
+    outline-offset: 0;
+    border-radius: 5px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open]:not(#viewer) {
+    animation: reveal 150ms ease-out;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+img[aria-busy='true'] {
+  opacity: 0;
+}
+.image-note {
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  min-height: 8rem;
+  text-align: center;
+  background: var(--tint);
+  color: var(--muted);
+  font: 400 0.975rem/1.5 var(--sans);
+}
+:is(.art, .capture, .shot, .disc) .image-note {
+  min-height: 0;
+  height: 100%;
+}
+.disc .image-note {
+  padding: 0;
+  font: 500 1.3rem var(--serif);
+  color: var(--green);
+  width: 100%;
+}
+.shot:has(.image-note) svg {
+  display: none;
+}
+#viewer .image-note {
+  color: #faf9ee;
+  background: transparent;
+}
+#viewer .stage:has(img[aria-busy='true'])::after {
+  content: 'Loading photograph…';
+  color: #ccd5d0;
 }
