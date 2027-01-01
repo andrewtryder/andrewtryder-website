@@ -56,7 +56,7 @@ export const PROJECTS_BY_ID = {
     sourceAvailability: 'private',
     license: null,
     publicAvailability: 'public-web',
-    publicUrl: 'https://granite-state-catholic.pages.dev/',
+    publicUrl: 'https://granitestatecatholic.org/',
     publicUrlLabel: 'Visit application',
     repoUrl: null,
     downloadUrl: null,
@@ -707,31 +707,6 @@ export const PROJECTS_BY_ID = {
     },
   },
 
-  'unifi-protect-assistant': {
-    id: 'unifi-protect-assistant',
-    name: 'UniFi Protect Assistant',
-    tag: 'Cloudflare Workers · MIT',
-    category: 'systems-infrastructure',
-    projectType: 'tool',
-    sourceAvailability: 'public',
-    license: 'MIT',
-    publicAvailability: 'source-only',
-    publicUrl: null,
-    publicUrlLabel: null,
-    repoUrl: 'https://github.com/andrewtryder/unifi-protect-assistant',
-    downloadUrl: null,
-    downloadLabel: null,
-    articleUrl: null,
-    articleLabel: null,
-    detailPagePath: null,
-    featured: false,
-    featuredGroup: null,
-    status: 'Open source',
-    headline: 'Organize UniFi Protect events into a private dashboard with reporting and diagnostics.',
-    summary:
-      'Receives UniFi Protect alerts and presents event and presence history in a protected dashboard.',
-  },
-
   'cyberpower-ups': {
     id: 'cyberpower-ups',
     name: 'CyberPower UPS',
@@ -913,8 +888,8 @@ export const PROJECTS_BY_ID = {
     sourceAvailability: 'public',
     license: 'Apache-2.0',
     publicAvailability: 'source-only',
-    publicUrl: null,
-    publicUrlLabel: null,
+    publicUrl: 'https://www.npmjs.com/package/catholic-mass-readings',
+    publicUrlLabel: 'View on npm',
     repoUrl: 'https://github.com/andrewtryder/catholic-mass-readings',
     downloadUrl: null,
     downloadLabel: null,
@@ -927,6 +902,31 @@ export const PROJECTS_BY_ID = {
     headline: 'Access daily Catholic Mass readings in structured JSON and TypeScript.',
     summary:
       'Library and CLI (`catholic-mass-readings` on npm) for fetching daily and Sunday readings, responsorial psalms, alleluia verses, and Scripture citations from published USCCB pages.',
+  },
+
+  'ha-smoketest': {
+    id: 'ha-smoketest',
+    name: 'ha-smoketest',
+    tag: 'Python · Docker · MIT',
+    category: 'developer-libraries',
+    projectType: 'tool',
+    sourceAvailability: 'public',
+    license: 'MIT',
+    publicAvailability: 'source-only',
+    publicUrl: null,
+    publicUrlLabel: null,
+    repoUrl: 'https://github.com/andrewtryder/ha-smoketest',
+    downloadUrl: null,
+    downloadLabel: null,
+    articleUrl: null,
+    articleLabel: null,
+    detailPagePath: null,
+    featured: false,
+    featuredGroup: null,
+    status: 'Open source',
+    headline: 'Test Home Assistant custom integrations in a fresh container.',
+    summary:
+      'Automated smoke-testing CLI and GitHub Actions workflow that installs a HACS custom integration in a disposable Home Assistant container, checks dependencies, module imports, and optional setup and entity checks, then removes the container without touching a live instance.',
   },
 };
 
@@ -969,7 +969,7 @@ export const PROJECT_CATEGORIES = [
     title: 'Systems and infrastructure',
     intro:
       'Self-hosted monitoring tools, network utilities, and direct hardware integrations.',
-    projectIds: ['netwatcher-unifi', 'unifi-protect-assistant', 'cyberpower-ups', 'plex-cast-bridge'],
+    projectIds: ['netwatcher-unifi', 'cyberpower-ups', 'plex-cast-bridge'],
   },
   {
     id: 'automation-productivity',
@@ -982,10 +982,10 @@ export const PROJECT_CATEGORIES = [
   {
     id: 'developer-libraries',
     navLabel: 'Libraries',
-    title: 'Developer libraries',
+    title: 'Developer libraries and tooling',
     intro:
-      'Reusable SDKs, parsers, and command-line packages published for developers and scripts.',
-    projectIds: ['py-herohealth', 'catholic-mass-readings'],
+      'Reusable SDKs, parsers, command-line packages, and testing tools published for developers.',
+    projectIds: ['py-herohealth', 'catholic-mass-readings', 'ha-smoketest'],
   },
 ];
 
