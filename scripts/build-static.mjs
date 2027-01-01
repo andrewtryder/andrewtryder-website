@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { basename, resolve } from 'node:path';
 import matter from 'gray-matter';
@@ -22,6 +24,17 @@ import {
 
 const root = resolve(import.meta.dirname, '..');
 const output = resolve(root, 'dist');
+// Keep returning visitors from mixing fresh markup with cached CSS or JS.
+const assetUrls = new Map();
+function assetUrl(path) {
+  if (!assetUrls.has(path)) {
+    const bytes = readFileSync(resolve(root, path));
+    const version = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+    assetUrls.set(path, `/${path}?v=${version}`);
+  }
+  return assetUrls.get(path);
+}
+
 const staticAssetPaths = ['css', 'js', 'assets', 'favicon.ico', 'apple-touch-icon.png', 'robots.txt'];
 
 const htmlPages = [
@@ -181,8 +194,8 @@ function headMeta({
   <meta name="twitter:image:alt" content="${safeOgImageAlt}">
 
   <meta name="theme-color" content="#f8f6ef">
-  <script src="/js/main.js"></script>
-  <link rel="stylesheet" href="/css/style.css">`;
+  <script src="${assetUrl('js/main.js')}"></script>
+  <link rel="stylesheet" href="${assetUrl('css/style.css')}">`;
 }
 
 function pageShell({ title, description, canonical, ogType, activePage, mainContent, script, style }) {
@@ -191,7 +204,7 @@ function pageShell({ title, description, canonical, ogType, activePage, mainCont
   return `<!doctype html>
 <html lang="en" data-page="${name}">
 <head>${headMeta({ title, description, canonical, ogType })}
-  <link rel="stylesheet" href="/css/${css}.css">
+  <link rel="stylesheet" href="${assetUrl('css/' + css + '.css')}">
   ${activePage === 'home' ? '<script type="application/ld+json">' + JSON.stringify(structuredData) + '</script>' : ''}
   ${activePage === 'missing' ? '<meta name="robots" content="noindex">' : ''}
   ${renderCloudflareAnalytics()}
@@ -204,7 +217,7 @@ function pageShell({ title, description, canonical, ogType, activePage, mainCont
     ${invitation(activePage)}
   </main>
   ${renderSiteFooter()}
-  ${script ? '<script src="/js/' + script + '.js"></script>' : ''}
+  ${script ? `<script src="${assetUrl('js/' + script + '.js')}"></script>` : ''}
 </body></html>
 `;
 }
