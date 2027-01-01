@@ -1,6 +1,9 @@
 ---
 title: "Playing my Plex music library on Google Home speakers without Home Assistant"
 date: 2026-12-18
+topic: Home automation
+blurb: "I wanted anyone in the house to be able to pick an album and a speaker without having to cast from a phone."
+projectId: plex-cast-bridge
 summary: "Why I built Plex Cast Bridge, a self-hosted Docker web app that streams a Plex music library to Google Home, Nest, and Chromecast speakers on the local network, with optional Gemini radio mixes and Google Home voice controls."
 project:
   name: "Plex Cast Bridge"

@@ -7,37 +7,75 @@ import {
   escapeHtml,
   OG_IMAGE,
   OG_IMAGE_ALT,
-  renderFeaturedApplicationsGrid,
   renderProjectDetailMain,
-  renderProjectsDirectory,
-  renderSelectedToolsList,
   renderSiteFooter,
   renderSiteHeader,
-  replaceSlot,
+  homeSlots,
+  gallery,
+  mast,
+  invitation,
+  projectSlots,
+  projectPath,
   SITE_ORIGIN,
 } from './site-partials.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const output = resolve(root, 'dist');
-const syncMode = process.argv.includes('--sync');
-const currentYear = new Date().getFullYear();
-
-const staticAssetPaths = [
-  'css',
-  'js',
-  'assets',
-  'favicon.ico',
-  'apple-touch-icon.png',
-  'robots.txt',
-];
+const staticAssetPaths = ['css', 'js', 'assets', 'favicon.ico', 'apple-touch-icon.png', 'robots.txt'];
 
 const htmlPages = [
-  { path: 'index.html', activePage: 'home' },
-  { path: 'projects/index.html', activePage: 'projects' },
-  { path: 'about/index.html', activePage: 'about' },
-  { path: 'contact/index.html', activePage: 'contact' },
-  { path: 'creative/index.html', activePage: 'creative' },
+  [
+    'home',
+    '/',
+    'Independent developer in New Hampshire',
+    'Andrew Ryder builds software for small organizations, connects existing tools, and automates repetitive work.',
+  ],
+  [
+    'projects',
+    '/projects/',
+    'Projects',
+    'I build software for my corner of New Hampshire, for small organizations, and for the occasional stubborn piece of hardware.',
+  ],
+  [
+    'about',
+    '/about/',
+    'About',
+    'I’m Andrew Ryder, an independent developer and photographer in New Hampshire. Here’s how I work and where my projects come from.',
+  ],
+  [
+    'creative',
+    '/creative/',
+    'Photography',
+    'I’ve spent more than a decade photographing New England. Here are a few favorite places, from the Maine coast to the library in Exeter.',
+  ],
+  [
+    'contact',
+    '/contact/',
+    'Contact',
+    'Email Andrew Ryder about a project, consulting, a full-time role, or a question about his work.',
+  ],
 ];
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: 'Andrew Ryder',
+      url: 'https://www.andrewtryder.com/',
+    },
+    {
+      '@type': 'Person',
+      name: 'Andrew Ryder',
+      url: 'https://www.andrewtryder.com/',
+      jobTitle: 'Independent Developer',
+      homeLocation: {
+        '@type': 'Place',
+        name: 'New Hampshire',
+      },
+      sameAs: ['https://github.com/andrewtryder', 'https://www.flickr.com/photos/andrewtryder/'],
+    },
+  ],
+};
 
 function assertSafeUrl(url) {
   let parsed;
@@ -82,20 +120,6 @@ function formatRssDate(value) {
   const ts = parsePostDate(value);
   if (!ts) return new Date().toUTCString();
   return new Date(ts).toUTCString();
-}
-
-function transformPageHtml(rawHtml, activePage, year) {
-  let html = rawHtml;
-  html = replaceSlot(html, 'header', renderSiteHeader(activePage));
-  html = replaceSlot(html, 'footer', renderSiteFooter(year));
-  html = replaceSlot(html, 'featured-apps', renderFeaturedApplicationsGrid());
-  html = replaceSlot(html, 'selected-tools', renderSelectedToolsList());
-  html = replaceSlot(html, 'projects-directory', renderProjectsDirectory());
-  const analytics = renderCloudflareAnalytics();
-  if (analytics && !html.includes('static.cloudflareinsights.com')) {
-    html = html.replace('</head>', `${analytics}\n</head>`);
-  }
-  return html;
 }
 
 // Cloudflare Web Analytics site token for www.andrewtryder.com.
@@ -155,34 +179,32 @@ function headMeta({
   <meta name="twitter:image" content="${safeOgImage}">
   <meta name="twitter:image:alt" content="${safeOgImageAlt}">
 
-  <!-- Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-
+  <meta name="theme-color" content="#f8f6ef">
+  <script src="/js/main.js"></script>
   <link rel="stylesheet" href="/css/style.css">`;
 }
 
-function pageShell({ title, description, canonical, ogType, ogImage, ogImageAlt, activePage, mainContent }) {
+function pageShell({ title, description, canonical, ogType, activePage, mainContent, script, style }) {
+  const name = activePage === 'creative' ? 'photography' : activePage;
+  const css = style || { home: 'writing', creative: 'photography' }[activePage] || activePage;
   return `<!doctype html>
-<html lang="en">
-<head>${headMeta({ title, description, canonical, ogType, ogImage, ogImageAlt })}
-${renderCloudflareAnalytics()}
+<html lang="en" data-page="${name}">
+<head>${headMeta({ title, description, canonical, ogType })}
+  <link rel="stylesheet" href="/css/${css}.css">
+  ${activePage === 'home' ? '<script type="application/ld+json">' + JSON.stringify(structuredData) + '</script>' : ''}
+  ${activePage === 'missing' ? '<meta name="robots" content="noindex">' : ''}
+  ${renderCloudflareAnalytics()}
 </head>
-<body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-
+<body id="top">
+  <a class="skip" href="#main-content">Skip to main content</a>
   ${renderSiteHeader(activePage)}
-
   <main id="main-content">
-${mainContent}
+    ${mainContent}
+    ${invitation(activePage)}
   </main>
-
-  ${renderSiteFooter(currentYear)}
-
-  <script src="/js/main.js"></script>
-</body>
-</html>
+  ${renderSiteFooter()}
+  ${script ? '<script src="/js/' + script + '.js"></script>' : ''}
+</body></html>
 `;
 }
 
@@ -218,6 +240,12 @@ async function loadBlogPosts() {
     const raw = await readFile(resolve(blogDir, file), 'utf8');
     const { data, content } = matter(raw);
     if (data.draft === true) continue;
+    // A future embargo only lifts when the static site is rebuilt.
+    if (data.publishOn) {
+      const release = parsePostDate(data.publishOn);
+      if (!release) throw new Error('Invalid publishOn date in ' + file);
+      if (release > Date.now()) continue;
+    }
 
     const slug = basename(file, '.md');
     const title = data.title ? String(data.title) : slug;
@@ -233,15 +261,41 @@ async function loadBlogPosts() {
       }
     }
 
+    if (['archive', 'page', 'feed.xml'].includes(slug)) throw Error('Reserved blog slug: ' + slug);
+    const toc = [];
+    const htmlBody = renderMarkdown(content)
+      .replaceAll('<pre><code', '<pre tabindex="0"><code')
+      .replace(/<h2>(.*?)<\/h2>/g, (_, heading) => {
+        const id = 'section-' + (toc.length + 1);
+        toc.push(`<a href="#${id}">${heading.replace(/<[^>]+>/g, '').replace(/^\d+\.\s+/, '')}</a>`);
+        return `<h2 id="${id}">${heading}</h2>`;
+      })
+      .replace(
+        /<p>(<img [^>]*>)<\/p>\s*<p><em>(.*?)<\/em><\/p>/g,
+        '<figure>$1<figcaption>$2</figcaption></figure>',
+      );
+    const sortKey = parsePostDate(date);
+    const iso = new Date(sortKey).toISOString().slice(0, 10);
+    const time = `<time datetime="${iso}">${formatDisplayDate(date)}</time>`;
+    const minutes = Math.max(1, Math.ceil(content.trim().split(/\s+/).length / 225));
     posts.push({
+      year: iso.slice(0, 4),
+      topic: data.topic || 'Other',
+      blurb: data.blurb || summary,
+      featured: data.featured === true,
+      projectId: data.projectId,
+      toc: toc.join('\n'),
+      htmlBody,
+      sortKey,
+      time,
+      meta: `<div class="meta">${time}<span aria-hidden="true">·</span><span>${minutes} min read</span></div>`,
+
       slug,
       title,
       summary,
       date,
       updated,
       project,
-      htmlBody: renderMarkdown(content).replaceAll('<pre><code', '<pre tabindex="0"><code'),
-      sortKey: parsePostDate(date),
     });
   }
 
@@ -259,12 +313,14 @@ function blogIndexPagePath(pageNumber) {
 function renderBlogPagination(pageNumber, totalPages) {
   if (totalPages <= 1) return '';
 
-  const newer = pageNumber > 1
-    ? `<a class="blog-pagination-link blog-pagination-link--newer" href="${blogIndexPagePath(pageNumber - 1)}" rel="prev">&larr; Newer posts</a>`
-    : '<span class="blog-post-nav-spacer" aria-hidden="true"></span>';
-  const older = pageNumber < totalPages
-    ? `<a class="blog-pagination-link blog-pagination-link--older" href="${blogIndexPagePath(pageNumber + 1)}" rel="next">Older posts &rarr;</a>`
-    : '<span class="blog-post-nav-spacer" aria-hidden="true"></span>';
+  const newer =
+    pageNumber > 1
+      ? `<a class="blog-pagination-link blog-pagination-link--newer" href="${blogIndexPagePath(pageNumber - 1)}" rel="prev">Newer posts</a>`
+      : '<span class="blog-post-nav-spacer" aria-hidden="true"></span>';
+  const older =
+    pageNumber < totalPages
+      ? `<a class="blog-pagination-link blog-pagination-link--older" href="${blogIndexPagePath(pageNumber + 1)}" rel="next">Older posts</a>`
+      : '<span class="blog-post-nav-spacer" aria-hidden="true"></span>';
 
   return `
         <nav class="blog-pagination" aria-label="Blog pages">
@@ -274,105 +330,92 @@ function renderBlogPagination(pageNumber, totalPages) {
         </nav>`;
 }
 
+const intro =
+  'I write about the software I build, the things I fix around the house, and what I learn along the way.';
+function listing(p) {
+  return `<article class="listing" data-year="${p.year}" data-topic="${escapeHtml(p.topic)}">
+ ${p.meta}<div><h3><a href="/blog/${p.slug}/">${escapeHtml(p.title)}</a></h3>
+ <p>${escapeHtml(p.blurb)}</p></div></article>`;
+}
+function spotlight(p) {
+  const image = PROJECTS_BY_ID[p.projectId]?.cardVisual;
+  return `<section class="wrap spotlight ${image ? '' : 'text-only'}" aria-labelledby="featured">
+ ${image ? `<div class="capture"><img src="${image.src}" alt="${escapeHtml(image.alt)}" width="${image.width}" height="${image.height}"></div>` : ''}
+ <div class="feature-copy"><div class="label">Featured post</div>
+ <h2 id="featured"><a href="/blog/${p.slug}/">${escapeHtml(p.title)}</a></h2>
+ <p>${escapeHtml(p.blurb)}</p>${p.meta}<span class="inline" aria-hidden="true">Read the post</span></div></section>`;
+}
 function renderBlogIndex(posts, pageNumber = 1) {
-  const totalPages = Math.max(1, Math.ceil(posts.length / BLOG_POSTS_PER_PAGE));
-  const pagePosts = posts.slice((pageNumber - 1) * BLOG_POSTS_PER_PAGE, pageNumber * BLOG_POSTS_PER_PAGE);
-
-  const entries = pagePosts
-    .map((post) => {
-      const projectLabel = post.project
-        ? `<span class="blog-entry-project">${escapeHtml(post.project.name)}</span>`
-        : '';
-      return `
-        <article class="blog-entry">
-          <time class="blog-entry-date" datetime="${escapeHtml(String(post.date))}">${escapeHtml(formatDisplayDate(post.date))}</time>
-          <h2 class="blog-entry-title">
-            <a href="/blog/${escapeHtml(post.slug)}/">${escapeHtml(post.title)}</a>
-          </h2>
-          ${projectLabel}
-          <p class="blog-entry-summary">${escapeHtml(post.summary)}</p>
-        </article>`;
-    })
-    .join('\n');
-
-  const mainContent = `
-    <section class="blog-index">
-      <div class="container">
-        <div class="section-header">
-          <h1 class="section-title">Notes on building software</h1>
-          <p class="section-intro">Writing about the problems behind my projects, how I solve them, and what I learn along the way.</p>
-        </div>
-        <div class="blog-list">
-${entries || '          <p class="muted">No posts yet.</p>'}
-        </div>${renderBlogPagination(pageNumber, totalPages)}
-      </div>
-    </section>`;
-
-  const pageSuffix = pageNumber > 1 ? ` (Page ${pageNumber})` : '';
-
+  const total = Math.ceil(posts.length / BLOG_POSTS_PER_PAGE);
+  const lead = posts.find((p) => p.featured) || posts[0];
+  const featured = pageNumber === 1 && lead;
+  const ordered = lead ? [lead, ...posts.filter((p) => p !== lead)] : [];
+  const entries = ordered
+    .slice((pageNumber - 1) * BLOG_POSTS_PER_PAGE, pageNumber * BLOG_POSTS_PER_PAGE)
+    .filter((p) => p !== featured);
   return pageShell({
-    title: `Notes on Building Software${pageSuffix} — Andrew Ryder`,
-    description:
-      'Writing about the problems behind my projects, how I solve them, and what I learn along the way.',
-    canonical: `${SITE_ORIGIN}${blogIndexPagePath(pageNumber)}`,
     activePage: 'blog',
-    mainContent,
+    title: 'Blog' + (pageNumber > 1 ? ' · Page ' + pageNumber : '') + ' | Andrew Ryder',
+    description: intro,
+    canonical: SITE_ORIGIN + blogIndexPagePath(pageNumber),
+    mainContent: `${mast('blog', 'Blog', intro)}${featured ? spotlight(featured) : ''}
+ <div class="archive"><section class="wrap"><div class="row"><h2>${featured && entries.length ? 'More posts' : 'Posts'}</h2>
+ <div class="pair"><a class="inline" href="/blog/archive/">Search the archive</a><a class="inline" href="/blog/feed.xml">RSS feed</a></div></div>
+ ${entries.map(listing).join('')}
+ ${renderBlogPagination(pageNumber, total)}
+ </section></div>`,
   });
 }
-
-function renderBlogPost(post, posts, index) {
-  const canonical = `${SITE_ORIGIN}/blog/${post.slug}/`;
-  const prevPost = posts[index + 1] ?? null;
-  const nextPost = posts[index - 1] ?? null;
-
-  const updatedMeta =
-    post.updated && String(post.updated) !== String(post.date)
-      ? `<span class="blog-post-updated">Updated ${escapeHtml(formatDisplayDate(post.updated))}</span>`
-      : '';
-
-  const projectLink = post.project
-    ? `<a class="blog-post-project-link" href="${escapeHtml(post.project.url)}" target="_blank" rel="noopener">Visit ${escapeHtml(post.project.name)} &rarr;</a>`
-    : '';
-
-  const prevLink = prevPost
-    ? `<a class="blog-post-nav-link blog-post-nav-link--prev" href="/blog/${escapeHtml(prevPost.slug)}/">&larr; ${escapeHtml(prevPost.title)}</a>`
-    : '<span class="blog-post-nav-spacer" aria-hidden="true"></span>';
-
-  const nextLink = nextPost
-    ? `<a class="blog-post-nav-link blog-post-nav-link--next" href="/blog/${escapeHtml(nextPost.slug)}/">${escapeHtml(nextPost.title)} &rarr;</a>`
-    : '<span class="blog-post-nav-spacer" aria-hidden="true"></span>';
-
-  const mainContent = `
-    <article class="blog-post">
-      <div class="container">
-        <header class="blog-post-header">
-          <p class="blog-post-back">
-            <a href="/blog/">&larr; Back to blog</a>
-          </p>
-          <time class="blog-post-date" datetime="${escapeHtml(String(post.date))}">${escapeHtml(formatDisplayDate(post.date))}</time>
-          ${updatedMeta}
-          <h1 class="blog-post-title">${escapeHtml(post.title)}</h1>
-          ${projectLink}
-        </header>
-        <div class="prose">
-          ${post.htmlBody}
-        </div>
-        <footer class="blog-post-footer">
-          <nav class="blog-post-nav" aria-label="Adjacent posts">
-            ${prevLink}
-            ${nextLink}
-          </nav>
-        </footer>
-      </div>
-    </article>`;
-
+function renderArchive(posts) {
+  const options = (field) =>
+    [...new Set(posts.map((p) => p[field]))].map((t) => '<option>' + escapeHtml(t) + '</option>').join('');
   return pageShell({
-    title: `${post.title} — Andrew Ryder`,
-    description: post.summary || post.title,
-    canonical,
-    ogType: 'article',
     activePage: 'blog',
-    mainContent,
+    title: 'Blog archive | Andrew Ryder',
+    canonical: SITE_ORIGIN + '/blog/archive/',
+    description: 'Browse all posts by topic and year.',
+    script: 'archive',
+    mainContent: `<section class="wrap archive"><a href="/blog/" class="inline">Back to the blog</a><h1>Blog archive</h1>
+ <form role="search" id="archive-search" hidden>
+ <label>Search posts<input type="search" name="q" maxlength="140" placeholder="Title or summary"></label>
+ <label>Topic<select name="topic"><option value="">All topics</option>${options('topic')}</select></label>
+ <label>Year<select name="year"><option value="">All years</option>${options('year')}</select></label>
+ <button type="reset" class="inline">Clear filters</button></form>
+ <h2 id="archive-count" aria-live="polite">All posts</h2>${posts.map(listing).join('')}</section>`,
+  });
+}
+function renderBlogPost(post, posts, index) {
+  const next = posts[index + 1] || posts[0];
+  const id = post.projectId;
+  const link = id ? projectPath(id) : post.project?.url;
+  const label = PROJECTS_BY_ID[id]?.name || post.project?.name || 'Related project';
+  const related = link
+    ? `<div class="see"><a class="inline" href="${escapeHtml(link)}">${escapeHtml(label)}</a></div>`
+    : '';
+  const guide = post.toc
+    ? `<aside>
+ <nav class="toc" aria-label="In this post"><div class="label">In this post</div>${post.toc}</nav>
+ <details><summary>In this post</summary><nav class="compact" aria-label="In this post">${post.toc}</nav></details>
+ ${related}</aside>`
+    : '';
+  const updated =
+    post.updated && parsePostDate(post.updated) !== post.sortKey
+      ? 'Updated ' + formatDisplayDate(post.updated)
+      : '';
+  return pageShell({
+    activePage: 'blog',
+    title: post.title + ' | Andrew Ryder',
+    description: post.summary || post.title,
+    canonical: SITE_ORIGIN + '/blog/' + post.slug + '/',
+    ogType: 'article',
+    script: guide ? 'reader' : null,
+    mainContent: `<article class="wrap reader">
+ <div class="opening"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog/">Blog</a></nav>
+ <h1>${escapeHtml(post.title)}</h1><div class="byline"><a href="/about/">Andrew Ryder</a><span aria-hidden="true">·</span>${post.meta}${updated}</div></div>
+ <div class="reading">${guide}<div class="prose">${post.htmlBody}${!guide ? related : ''}</div></div>
+ <nav class="after" aria-label="More from the blog">
+ ${next !== post ? `<div><div class="label">Keep reading</div><a class="nextpost" href="/blog/${next.slug}/">${escapeHtml(next.title)}</a></div>` : ''}
+ <a class="inline" href="/blog/">All posts</a></nav></article>`,
   });
 }
 
@@ -406,23 +449,35 @@ function renderBlogFeed(posts) {
 `;
 }
 
-async function buildPages() {
-  for (const page of htmlPages) {
-    const srcPath = resolve(root, page.path);
-    const destPath = resolve(output, page.path);
-    const rawHtml = await readFile(srcPath, 'utf8');
-    const rendered = transformPageHtml(rawHtml, page.activePage, currentYear);
-
-    await mkdir(resolve(destPath, '..'), { recursive: true });
-    await writeFile(destPath, rendered, 'utf8');
-
-    if (syncMode && rendered !== rawHtml) {
-      await writeFile(srcPath, rendered, 'utf8');
-    }
+async function buildPages(posts) {
+  for (const [activePage, route, label, description] of htmlPages) {
+    const path = route.slice(1) + 'index.html';
+    const source = await readFile(resolve(root, path), 'utf8');
+    let slots = {};
+    if (activePage === 'home') slots = homeSlots(posts);
+    if (activePage === 'projects') slots = projectSlots(posts);
+    if (activePage === 'creative') slots.gallery = gallery();
+    const mainContent = source.replace(/<!-- ([-\w]+) -->/g, (_, key) => {
+      if (key === 'mast') return mast(activePage, label, description);
+      if (!(key in slots)) throw Error('Missing ' + key + ' in ' + path);
+      return slots[key];
+    });
+    const script = { creative: 'photography', contact: 'contact', projects: 'projects' }[activePage];
+    const title = activePage === 'home' ? 'Andrew Ryder | ' + label : label + ' | Andrew Ryder';
+    const outputPage = pageShell({
+      activePage,
+      canonical: SITE_ORIGIN + route,
+      mainContent,
+      title,
+      description,
+      script,
+    });
+    await mkdir(resolve(output, path, '..'), { recursive: true });
+    await writeFile(resolve(output, path), outputPage);
   }
 }
 
-async function buildProjectPages() {
+async function buildProjectPages(posts) {
   let count = 0;
   for (const id of PROJECT_DETAIL_IDS) {
     const project = PROJECTS_BY_ID[id];
@@ -437,7 +492,8 @@ async function buildProjectPages() {
       canonical: `${SITE_ORIGIN}/projects/${project.id}/`,
       ogType: 'article',
       activePage: 'projects',
-      mainContent: renderProjectDetailMain(project),
+      style: 'project',
+      mainContent: renderProjectDetailMain(project, posts),
     });
 
     await writeFile(resolve(projectDir, 'index.html'), html, 'utf8');
@@ -446,8 +502,11 @@ async function buildProjectPages() {
   console.log(`Generated ${count} project detail page(s) in ${resolve(output, 'projects')}`);
 }
 
-async function buildBlog() {
-  const posts = await loadBlogPosts();
+async function buildBlog(posts) {
+  const archive = resolve(output, 'blog', 'archive');
+  await mkdir(archive, { recursive: true });
+  await writeFile(resolve(archive, 'index.html'), renderArchive(posts));
+
   const blogOutput = resolve(output, 'blog');
   await mkdir(blogOutput, { recursive: true });
 
@@ -461,7 +520,9 @@ async function buildBlog() {
     await writeFile(resolve(pageDir, 'index.html'), renderBlogIndex(posts, pageNumber), 'utf8');
   }
   if (totalPages > 1) {
-    console.log(`Generated ${totalPages - 1} additional blog index page(s) in ${resolve(blogOutput, 'page')}`);
+    console.log(
+      `Generated ${totalPages - 1} additional blog index page(s) in ${resolve(blogOutput, 'page')}`,
+    );
   }
 
   for (let index = 0; index < posts.length; index += 1) {
@@ -480,8 +541,25 @@ await Promise.all(
   staticAssetPaths.map((path) => cp(resolve(root, path), resolve(output, path), { recursive: true })),
 );
 
-await buildPages();
-await buildProjectPages();
-await buildBlog();
+const posts = await loadBlogPosts();
+await buildPages(posts);
+await buildProjectPages(posts);
+await buildBlog(posts);
 
-console.log(`Built static site in ${output}${syncMode ? ' (synced root HTML slots)' : ''}`);
+// The sitemap plugin includes every .html file. Keep the error response out of it.
+await writeFile(
+  resolve(output, '404.htm'),
+  pageShell({
+    activePage: 'missing',
+    style: 'project',
+    title: 'Page not found | Andrew Ryder',
+    description: 'This page could not be found.',
+    canonical: SITE_ORIGIN + '/404.htm',
+    mainContent: `<section class="wrap study"><div class="overline">404</div>
+    <h1>I couldn’t find that page.</h1><p class="summary">The link may have changed. You can browse my projects or search the blog archive.</p>
+    <div class="pair"><a class="button primary" href="/">Back home</a>
+    <a class="inline" href="/projects/">Projects</a><a class="inline" href="/blog/archive/">Blog archive</a></div></section>`,
+  }),
+);
+
+console.log(`Built static site in ${output}`);

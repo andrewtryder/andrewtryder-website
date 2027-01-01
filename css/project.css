@@ -1,0 +1,88 @@
+.study {
+  max-width: 768px;
+  padding: clamp(36px, 5vw, 72px) 0;
+  overflow-wrap: anywhere;
+}
+.path {
+  display: flex;
+  align-items: baseline;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  color: var(--green);
+  font-size: 0.96rem;
+}
+.path span {
+  color: var(--strong);
+}
+.path .inline {
+  font-size: inherit;
+}
+.study h1 {
+  font-size: clamp(2.55rem, 5vw, 3.7rem);
+  margin: 32px 0 12px;
+}
+.summary {
+  font-size: clamp(1.12rem, 2vw, 1.32rem);
+  line-height: 1.45;
+}
+.study .pair {
+  margin-top: 22px;
+}
+.study figure {
+  margin: 38px 0 0;
+}
+.study img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--stroke);
+}
+[data-theme='dark'] .study img {
+  filter: brightness(0.88);
+}
+.study section,
+.back {
+  margin-top: 34px;
+  border-top: 1px solid var(--stroke);
+  padding-top: 26px;
+}
+.study h2 {
+  font-size: clamp(1.6rem, 2.5vw, 2rem);
+  margin-bottom: 12px;
+}
+.study section p,
+.study ul {
+  line-height: 1.7;
+  font-size: 1.06rem;
+  color: var(--muted);
+}
+.study ul {
+  padding-left: 1.3em;
+}
+.study li + li {
+  margin-top: 9px;
+}
+.study code {
+  background: var(--tint);
+  font-size: 0.9em;
+  padding: 0.06em 0.22em;
+}
+
+.architecture-svg-wrap {
+  overflow-x: auto;
+  background: #f8f6ef;
+  border-radius: 5px;
+}
+.architecture-svg {
+  min-width: 800px;
+  width: 100%;
+}
+.architecture-stages-list {
+  padding-left: 1.5rem;
+}
+.study figure.architecture-figure {
+  margin-top: 1rem;
+}
+.study figcaption {
+  font-size: 0.96rem;
+}

@@ -1,6 +1,8 @@
 ---
 title: "A church announcement board my wife can update from Canva"
 date: 2026-11-18
+topic: Community
+blurb: "My wife edits the weekly slides in Canva. A donated TV and a $20 Fire Stick take care of getting them in front of the congregation."
 summary: "How I paired Canva, Make.com, Google Cloud Storage, and AbleSign to turn an old 32-inch TV and a Fire Stick into an announcement board for a local church, one that picks up my wife's slide changes on its own within a few hours."
 ---
 

@@ -1,6 +1,8 @@
 ---
 title: "Cleaning up close to 20 domains, with an assistant that checks its own work"
 date: 2026-12-10
+topic: Infrastructure
+blurb: "I went looking for forgotten subdomains, broken redirects, and gaps in email protection. Here’s the checklist I’d use again."
 summary: "How I did a cleanup pass across close to 20 domains for personal and client projects, covering DNSSEC, email authentication, stale records, and redirects, and why having Grok Bot both verify and implement made it go well."
 ---
 

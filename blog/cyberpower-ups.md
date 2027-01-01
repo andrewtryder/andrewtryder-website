@@ -1,6 +1,9 @@
 ---
 title: "Reverse-engineering a CyberPower UPS driver for Apple Silicon"
 date: 2026-12-25
+topic: Hardware
+blurb: "My Mac could tell me how much battery I had left. I wanted to check the voltage, run a self-test, and silence the buzzer, too."
+projectId: cyberpower-ups
 summary: "Why I reverse-engineered CyberPower's x86_64-only PowerPanel driver to build a native C++17 library and CLI for Apple Silicon Macs and Linux, and how I verified it on real hardware using UTM."
 project:
   name: "CyberPower UPS"
