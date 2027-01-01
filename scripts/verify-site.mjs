@@ -185,7 +185,8 @@ try {
     await page.goto(origin + '/projects/', { waitUntil: 'domcontentloaded' });
     check(await page.locator('.directory-item').first().evaluate((item) => !!(item.querySelector('.directory-item-desc').compareDocumentPosition(item.querySelector('.directory-item-links')) & Node.DOCUMENT_POSITION_FOLLOWING)), 'Project actions follow descriptions');
     await page.goto(origin + '/creative/', { waitUntil: 'domcontentloaded' });
-    check(await page.evaluate(() => !!(document.querySelector('.photo-gallery').compareDocumentPosition(document.querySelector('.prose-section')) & Node.DOCUMENT_POSITION_FOLLOWING)), 'Photography gallery precedes narrative');
+    check(await page.evaluate(() => !!(document.querySelector('.prose-section').compareDocumentPosition(document.querySelector('.photo-gallery')) & Node.DOCUMENT_POSITION_FOLLOWING)), 'Photography narrative precedes gallery');
+    check(await page.evaluate(() => !!(document.querySelector('.photo-gallery').compareDocumentPosition(document.querySelector('.photo-archive')) & Node.DOCUMENT_POSITION_FOLLOWING)), 'Photography gallery precedes archive');
     console.log(`Checked 200% root text size on ${paths.length} pages, clipboard, and mobile content order`);
     await context.close();
   } finally { await browser.close(); }
