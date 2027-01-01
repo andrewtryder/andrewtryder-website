@@ -900,6 +900,28 @@ a {
 .inline {
   line-height: 1.55;
 }
+@media (max-width: 890px), (any-pointer: coarse) {
+  .story .inline,
+  .work .row .inline,
+  .study .back .inline,
+  .study .path a,
+  .results .end .inline {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    max-width: 100%;
+  }
+  .story .inline,
+  .work .row .inline,
+  .study .back .inline {
+    margin-block: -9px;
+  }
+  .study .path,
+  .results .end {
+    row-gap: 2px;
+  }
+}
 @media (max-width: 460px) {
   .brand {
     white-space: normal;

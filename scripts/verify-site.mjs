@@ -100,6 +100,31 @@ try {
           check(metrics.overflow <= 1, `${label}: ${metrics.overflow}px horizontal overflow`);
           check(metrics.broken.length === 0, `${label}: broken images ${metrics.broken.join(', ')}`);
           check(metrics.canonical === `https://www.andrewtryder.com${path}`, `${label}: canonical URL`);
+          if (path === '/projects/muni-monitor/') {
+            const flow = await page.locator('.architecture-flow').evaluate((diagram) => {
+              const steps = [...diagram.children].map((step) => step.getBoundingClientRect());
+              return {
+                count: steps.length,
+                stacked: steps.every((s, i) => !i || s.top > steps[i - 1].bottom),
+                horizontal: steps.every((s, i) => !i || s.left > steps[i - 1].right),
+                fits: diagram.scrollWidth <= diagram.clientWidth,
+              };
+            });
+            check(
+              flow.count === 5 && flow.fits && (width <= 768 ? flow.stacked : flow.horizontal),
+              `${label}: all five diagram stages fit in reading order`,
+            );
+          }
+          if (width <= 768) {
+            const smallLinks = await page
+              .locator('.story .inline, .work .row .inline, .study .back a, .study .path a, .results .end a')
+              .evaluateAll((links) =>
+                links
+                  .filter((link) => link.offsetWidth && (link.offsetWidth < 44 || link.offsetHeight < 44))
+                  .map((link) => link.textContent.trim()),
+              );
+            check(!smallLinks.length, `${label}: undersized tap targets: ${smallLinks.join(', ')}`);
+          }
           check(
             metrics.ogImage === 'https://www.andrewtryder.com/assets/images/og-andrew-ryder.jpg' &&
               metrics.twitterImage === metrics.ogImage &&

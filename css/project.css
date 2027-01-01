@@ -68,21 +68,112 @@
   padding: 0.06em 0.22em;
 }
 
-.architecture-svg-wrap {
-  overflow-x: auto;
-  background: #f8f6ef;
-  border-radius: 5px;
-}
-.architecture-svg {
-  min-width: 800px;
-  width: 100%;
-}
-.architecture-stages-list {
-  padding-left: 1.5rem;
-}
 .study figure.architecture-figure {
+  container-type: inline-size;
   margin-top: 1rem;
 }
 .study figcaption {
   font-size: 0.96rem;
+}
+.architecture-flow {
+  --gap: 30px;
+  display: grid;
+  gap: var(--gap);
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+.architecture-flow > li {
+  position: relative;
+  min-width: 0;
+  padding: 0.9rem 1.1rem;
+  background: var(--card);
+  border: 1px solid var(--strong);
+  border-radius: 6px;
+  line-height: 1.4;
+}
+.architecture-flow > li + li {
+  margin-top: 0;
+}
+.architecture-flow > li:nth-child(3) {
+  background: var(--tint);
+  border-color: var(--green);
+}
+.flow-label {
+  display: block;
+  color: var(--rust);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.architecture-flow strong {
+  display: block;
+  margin-block: 0.3rem;
+  font-size: 1.08rem;
+  line-height: 1.25;
+}
+.flow-details {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin-top: 0.55rem;
+}
+.flow-details span {
+  display: inline-block;
+  max-width: 100%;
+}
+.flow-details span:not(:last-child)::after {
+  content: ' ·';
+}
+.flow-arrow {
+  position: absolute;
+  width: 24px;
+  height: 12px;
+  color: var(--green);
+  left: 50%;
+  top: calc(100% + 1px + var(--gap) / 2);
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.architecture-key {
+  display: none;
+  padding-left: 1.5rem;
+  color: var(--ink);
+  font-size: 1rem;
+}
+/* Keep the explanations beside each step when there is no room for a row. */
+@container (min-width: 46rem) {
+  .architecture-flow {
+    --gap: 20px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .architecture-flow > li {
+    padding: 0.85rem 0.5rem;
+  }
+  .flow-label {
+    font-size: 0.6875rem;
+    letter-spacing: 0.065em;
+  }
+  .architecture-flow strong {
+    margin-block: 0.6rem;
+    font-size: 0.9375rem;
+    text-wrap: balance;
+  }
+  .flow-summary,
+  .flow-details span::after {
+    display: none;
+  }
+  .flow-details {
+    font-size: 0.75rem;
+  }
+  .flow-details span,
+  .architecture-key {
+    display: block;
+  }
+  .flow-arrow {
+    left: calc(100% + 1px + var(--gap) / 2);
+    top: 50%;
+    width: 18px;
+    transform: translate(-50%, -50%);
+  }
 }

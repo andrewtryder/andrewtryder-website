@@ -214,87 +214,52 @@ export function gallery() {
 }
 
 export function renderMuniMonitorArchitectureDiagram() {
-  return `        <figure class="architecture-figure">
-          <div class="architecture-svg-wrap" tabindex="0" role="region" aria-label="Muni Monitor architecture diagram">
-            <svg
-              class="architecture-svg"
-              viewBox="0 0 920 220"
-              role="img"
-              aria-labelledby="muni-arch-title muni-arch-desc"
-            >
-              <title id="muni-arch-title">Muni Monitor conceptual architecture pipeline</title>
-              <desc id="muni-arch-desc">
-                Five-stage processing flow: municipal document and recording sources connect to automated discovery and collection, followed by AI-assisted document and audio processing, structured meeting records, and town-specific publication workflows.
-              </desc>
-              <defs>
-                <marker id="muni-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 1 1 L 9 5 L 1 9 z" fill="#365B50"></path>
-                </marker>
-              </defs>
-
-              <!-- Stage 1 -->
-              <rect x="12" y="28" width="154" height="156" rx="3" fill="#FAF8F3" stroke="#A8B1A4" stroke-width="1.25"></rect>
-              <text x="24" y="54" font-family="IBM Plex Mono, monospace" font-size="11" fill="#53605C">01 / SOURCES</text>
-              <text x="24" y="80" font-family="Plex, sans-serif" font-size="14" font-weight="600" fill="#202A28">Municipal</text>
-              <text x="24" y="98" font-family="Plex, sans-serif" font-size="14" font-weight="600" fill="#202A28">Sources</text>
-              <text x="24" y="124" font-family="Plex, sans-serif" font-size="11.5" fill="#53605C">Agendas &amp; minutes</text>
-              <text x="24" y="141" font-family="Plex, sans-serif" font-size="11.5" fill="#53605C">CivicPlus &amp; archives</text>
-              <text x="24" y="158" font-family="Plex, sans-serif" font-size="11.5" fill="#53605C">Broadcast media</text>
-
-              <line x1="166" y1="106" x2="192" y2="106" stroke="#365B50" stroke-width="1.75" marker-end="url(#muni-arrow)"></line>
-
-              <!-- Stage 2 -->
-              <rect x="196" y="28" width="154" height="156" rx="3" fill="#FAF8F3" stroke="#A8B1A4" stroke-width="1.25"></rect>
-              <text x="208" y="54" font-family="IBM Plex Mono, monospace" font-size="11" fill="#53605C">02 / INGEST</text>
-              <text x="208" y="80" font-family="Plex, sans-serif" font-size="14" font-weight="600" fill="#202A28">Discovery &amp;</text>
-              <text x="208" y="98" font-family="Plex, sans-serif" font-size="14" font-weight="600" fill="#202A28">Collection</text>
-              <text x="208" y="124" font-family="Plex, sans-serif" font-size="11.5" fill="#53605C">Scheduled polls</text>
-              <text x="208" y="141" font-family="Plex, sans-serif" font-size="11.5" fill="#53605C">SHA-256 verification</text>
-              <text x="208" y="158" font-family="Plex, sans-serif" font-size="11.5" fill="#53605C">Recording matching</text>
-
-              <line x1="350" y1="106" x2="376" y2="106" stroke="#365B50" stroke-width="1.75" marker-end="url(#muni-arrow)"></line>
-
-              <!-- Stage 3 -->
-              <rect x="380" y="28" width="160" height="156" rx="3" fill="#EFECE4" stroke="#365B50" stroke-width="1.5"></rect>
-              <text x="392" y="54" font-family="IBM Plex Mono, monospace" font-size="11" fill="#365B50">03 / PROCESS</text>
-              <text x="392" y="80" font-family="Plex, sans-serif" font-size="14" font-weight="600" fill="#202A28">AI &amp; Audio</text>
-              <text x="392" y="98" font-family="Plex, sans-serif" font-size="14" font-weight="600" fill="#202A28">Processing</text>
-              <text x="392" y="124" font-family="Plex, sans-serif" font-size="11.5" fill="#53605C">Durable Workflows</text>
-              <text x="392" y="141" font-family="Plex, sans-serif" font-size="11.5" fill="#53605C">FFmpeg Containers</text>
-              <text x="392" y="158" font-family="Plex, sans-serif" font-size="11.5" fill="#53605C">Gemini structured AI</text>
-
-              <line x1="540" y1="106" x2="566" y2="106" stroke="#365B50" stroke-width="1.75" marker-end="url(#muni-arrow)"></line>
-
-              <!-- Stage 4 -->
-              <rect x="570" y="28" width="154" height="156" rx="3" fill="#FAF8F3" stroke="#A8B1A4" stroke-width="1.25"></rect>
-              <text x="582" y="54" font-family="IBM Plex Mono, monospace" font-size="11" fill="#53605C">04 / STATE</text>
-              <text x="582" y="80" font-family="Plex, sans-serif" font-size="14" font-weight="600" fill="#202A28">Structured</text>
-              <text x="582" y="98" font-family="Plex, sans-serif" font-size="14" font-weight="600" fill="#202A28">Records</text>
-              <text x="582" y="124" font-family="Plex, sans-serif" font-size="11.5" fill="#53605C">Cloudflare D1 state</text>
-              <text x="582" y="141" font-family="Plex, sans-serif" font-size="11.5" fill="#53605C">Revision history</text>
-              <text x="582" y="158" font-family="Plex, sans-serif" font-size="11.5" fill="#53605C">Town isolation</text>
-
-              <line x1="724" y1="106" x2="750" y2="106" stroke="#365B50" stroke-width="1.75" marker-end="url(#muni-arrow)"></line>
-
-              <!-- Stage 5 -->
-              <rect x="754" y="28" width="154" height="156" rx="3" fill="#FAF8F3" stroke="#A8B1A4" stroke-width="1.25"></rect>
-              <text x="766" y="54" font-family="IBM Plex Mono, monospace" font-size="11" fill="#53605C">05 / PUBLISH</text>
-              <text x="766" y="80" font-family="Plex, sans-serif" font-size="14" font-weight="600" fill="#202A28">Publication</text>
-              <text x="766" y="98" font-family="Plex, sans-serif" font-size="14" font-weight="600" fill="#202A28">Workflows</text>
-              <text x="766" y="124" font-family="Plex, sans-serif" font-size="11.5" fill="#53605C">Town-scoped feeds</text>
-              <text x="766" y="141" font-family="Plex, sans-serif" font-size="11.5" fill="#53605C">Agenda, audio &amp; minutes</text>
-              <text x="766" y="158" font-family="Plex, sans-serif" font-size="11.5" fill="#53605C">Rate-limited delivery</text>
-            </svg>
-          </div>
-          <figcaption class="architecture-figcaption">
-            Conceptual data flow from municipal document and media sources through isolated town-scoped processing and publication workflows.
-          </figcaption>
-          <ol class="architecture-stages-list">
-            <li><strong>Sources:</strong> Public agendas, minutes, and meeting recordings.</li>
-            <li><strong>Collection:</strong> Reusable integrations find new and updated material.</li>
-            <li><strong>Processing:</strong> AI-assisted tools help summarize documents and audio.</li>
-            <li><strong>Records:</strong> Meeting information is organized separately for each town.</li>
-            <li><strong>Publication:</strong> Updates reach town-specific community channels.</li>
-          </ol>
-        </figure>`;
+  const stages = [
+    {
+      label: 'Sources',
+      title: 'Municipal Sources',
+      summary: 'Public agendas, minutes, and meeting recordings.',
+      details: ['Agendas & minutes', 'CivicPlus & archives', 'Broadcast media'],
+    },
+    {
+      label: 'Ingest',
+      title: 'Discovery & Collection',
+      summary: 'Reusable integrations find new and updated material.',
+      details: ['Scheduled polls', 'SHA-256 verification', 'Recording matching'],
+    },
+    {
+      label: 'Process',
+      title: 'AI & Audio Processing',
+      summary: 'AI-assisted tools help summarize documents and audio.',
+      details: ['Durable Workflows', 'FFmpeg Containers', 'Gemini structured AI'],
+    },
+    {
+      label: 'State',
+      title: 'Structured Records',
+      summary: 'Meeting information is organized separately for each town.',
+      details: ['Cloudflare D1 state', 'Revision history', 'Town isolation'],
+    },
+    {
+      label: 'Publish',
+      title: 'Publication Workflows',
+      summary: 'Updates reach town-specific community channels.',
+      details: ['Town-scoped feeds', 'Agenda, audio & minutes', 'Rate-limited delivery'],
+    },
+  ];
+  const arrow = `<svg class="flow-arrow" aria-hidden="true" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20m-5-5 5 5-5 5"/></svg>`;
+  const cards = stages.map(
+    ({ label, title, summary, details }, i) => `<li>
+      <span class="flow-label">0${i + 1} / ${esc(label)}</span>
+      <strong>${esc(title)}</strong>
+      <span class="flow-summary">${esc(summary)}</span>
+      <span class="flow-details">${details.map((detail) => `<span>${esc(detail)}</span>`).join(' ')}</span>
+      ${i < stages.length - 1 ? arrow : ''}
+    </li>`,
+  );
+  return `<figure class="architecture-figure">
+    <ol class="architecture-flow" role="list" aria-label="Muni Monitor processing stages">${cards.join('')}</ol>
+    <figcaption>Conceptual data flow from municipal document and media sources through isolated town-scoped processing and publication workflows.
+      <ol class="architecture-key">${stages.map(({ title, summary }) => `<li><strong>${esc(title)}:</strong> ${esc(summary)}</li>`).join('')}</ol>
+    </figcaption>
+  </figure>`;
 }
