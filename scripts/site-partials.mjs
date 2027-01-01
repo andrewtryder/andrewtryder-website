@@ -57,12 +57,15 @@ export function invitation(page) {
  <a class="inline" href="/contact/">Contact details</a></div></div></section>`;
 }
 const art = new Map();
-export function mast(page, title, intro) {
+export function artwork(page) {
   const name = page === 'creative' ? 'photography' : page;
   if (!art.has(name))
     art.set(name, readFileSync(new URL(`../assets/artwork/${name}.svg`, import.meta.url), 'utf8'));
+  return art.get(name);
+}
+export function mast(page, title, intro) {
   return `<div class="mast"><div class="wrap"><h1>${esc(title)}</h1><p>${esc(intro)}</p>
- <div class="landmark" aria-hidden="true"><svg class="terrain" viewBox="0 0 600 450" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.4"></svg>${art.get(name)}</div></div></div>`;
+ <div class="landmark" aria-hidden="true"><svg class="terrain" viewBox="0 0 600 450" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.4"></svg>${artwork(page)}</div></div></div>`;
 }
 export function homeSlots(posts) {
   const featured = FEATURED_INDEPENDENT_APP_IDS.map((id) => {

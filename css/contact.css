@@ -79,46 +79,14 @@
   width: 158%;
   height: 176%;
   inset: -38% -29%;
-  opacity: 0.66;
+  opacity: 0.48;
 }
-.postcard {
-  position: relative;
-  display: block;
-  width: 89%;
-  padding: 3%;
-  background: #fffdf6;
-  border: 1px solid #dedbcf;
-  border-radius: 3px;
-  transform: rotate(4deg);
-  box-shadow:
-    0 2px 5px var(--shadow),
-    0 12px 24px var(--shadow);
-  transition: transform 0.25s;
-}
-.postcard:hover,
-.postcard:focus-visible {
-  transform: rotate(1.5deg);
-}
-.postcard img {
-  width: 100%;
+.mail .page-art {
+  width: min(94%, 420px);
   height: auto;
 }
-.inscription {
-  display: block;
-  padding: 5.8% 0 2% 1%;
-  font: italic 450 clamp(1rem, 1.52vw, 1.28rem)/1.1 var(--serif);
-  color: #305c4e;
-}
 .postmark {
-  position: absolute;
-  bottom: -4%;
-  right: -5%;
-  width: 37%;
-  color: #924328;
-  transform: rotate(-12deg);
-  opacity: 0.94;
-  pointer-events: none;
-  filter: drop-shadow(0 0 1px #fff8);
+  color: var(--rust);
 }
 .postmark text {
   font: 600 14px var(--sans);
@@ -168,12 +136,6 @@
     grid-template-columns: 52% 43%;
     gap: 5%;
   }
-  .postcard {
-    width: 96%;
-  }
-  .inscription {
-    font-size: 1rem;
-  }
 }
 @media (max-width: 735px) {
   .hello {
@@ -194,16 +156,12 @@
     font-size: clamp(1.62rem, 7.4vw, 2.14rem);
   }
   .mail {
-    width: min(91%, 395px);
-    margin: 62px auto 0;
+    width: min(76%, 275px);
+    margin: 44px auto 0;
   }
   .mail .relief {
     height: 143%;
     top: -21.5%;
-  }
-  .postcard {
-    width: 93%;
-    transform: rotate(3deg);
   }
   .other {
     grid-template-columns: 1fr;
@@ -224,9 +182,6 @@
   }
 }
 @media (max-width: 360px) {
-  .inscription {
-    font-size: 0.92rem;
-  }
   #email .pair {
     column-gap: 13px;
   }

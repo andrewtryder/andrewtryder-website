@@ -12,6 +12,7 @@ import {
   renderSiteHeader,
   homeSlots,
   gallery,
+  artwork,
   mast,
   invitation,
   projectSlots,
@@ -457,6 +458,7 @@ async function buildPages(posts) {
     if (activePage === 'home') slots = homeSlots(posts);
     if (activePage === 'projects') slots = projectSlots(posts);
     if (activePage === 'creative') slots.gallery = gallery();
+    if (activePage === 'contact') slots.letter = artwork(activePage);
     const mainContent = source.replace(/<!-- ([-\w]+) -->/g, (_, key) => {
       if (key === 'mast') return mast(activePage, label, description);
       if (!(key in slots)) throw Error('Missing ' + key + ' in ' + path);
