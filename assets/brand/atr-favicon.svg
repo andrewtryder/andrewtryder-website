@@ -1,10 +1,1 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Andrew Ryder Favicon">
-  <title>Andrew Ryder Favicon</title>
-  <rect x="0" y="0" width="64" height="64" fill="#202A28"/>
-  <g transform="translate(4.8, 13.3) scale(0.425)">
-    <path d="M 29.446 4 H 40 L 26.331 44.5 H 62.7 V 54.3 H 23.024 L 13 84 H 2.446 Z" fill="#A2ACA7"/>
-    <path d="M 96 4 A 26 25.15 0 0 1 96 54.3 H 94 L 110.5 84 H 99.06 L 82.56 54.3 H 73.3 V 44.5 H 96 A 15.4 15.35 0 0 0 96 13.8 Z" fill="#A2ACA7"/>
-    <path d="M 40 4 H 96 V 13.8 H 73.3 V 84 H 62.7 V 13.8 H 40 Z" fill="#F5F3ED"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 132"><rect width="132" height="132" fill="#f8f6ef" rx="22"/><g transform="translate(7 26)" fill="#20382f"><path fill="#45695e" d="M32 0H41.7L25.9 39.5H60V48.5H22.3L9.7 80H0Z M93 0A24.25 24.25 0 0 1 99.3 47.65L112.24 80H102.54L89.94 48.5H69V39.5H93A15.25 15.25 0 0 0 93 9Z"/><path fill="#20382f" d="M41.7 0H93V9H69V80H60V9H38.1Z"/></g></svg>

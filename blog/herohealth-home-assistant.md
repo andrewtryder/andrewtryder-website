@@ -1,6 +1,9 @@
 ---
 title: "Teaching Home Assistant to tell us when the pills are running low"
 date: 2026-11-25
+topic: Home automation
+blurb: "Our pill dispenser tracks what’s left. I wanted our speakers to tell us when it was time to order a refill."
+projectId: ha-herohealth
 summary: "Why I built a Home Assistant integration and a Python library for the Hero Health pill dispenser, how the low-medication announcements work, and what it took to ship them to HACS and PyPI."
 ---
 

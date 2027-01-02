@@ -1,6 +1,8 @@
 ---
 title: "A church announcement board my wife can update from Canva"
 date: 2026-11-18
+topic: Community
+blurb: "My wife edits the weekly slides in Canva. A donated TV and a $20 Fire Stick take care of getting them in front of the congregation."
 summary: "How I paired Canva, Make.com, Google Cloud Storage, and AbleSign to turn an old 32-inch TV and a Fire Stick into an announcement board for a local church, one that picks up my wife's slide changes on its own within a few hours."
 ---
 
@@ -8,7 +10,7 @@ Every church has the same small problem: the announcements change every week, an
 
 At a local church, the "somebody" is my wife, and she is not (and should not have to be) a developer. She builds the weekly announcements as a slideshow in [Canva](https://www.canva.com/). What I wanted was for that to be the *only* thing she ever has to touch: she edits the slides, hits save, and the TV on the wall catches up on its own. No USB sticks, no re-exporting, no calling me.
 
-This post is how I got there, using an old 32-inch TV that a church member donated, a $20 [Amazon Fire Stick](https://www.amazon.com/fire-tv-stick), [Make.com](https://www.make.com/), and a little bit of Google Cloud.
+This post is how I got there, using an old 32-inch TV that a church member donated, a $20 [Amazon Fire Stick](https://www.amazon.com/firetv), [Make.com](https://www.make.com/), and a little bit of Google Cloud.
 
 ![Viewed from behind and below, an old 32-inch TV hangs on a black articulating wall arm above a window, with a bundle of power and video cables tucked around the mount.](/assets/images/blog/church-announcement-display/church-display-tv.jpg)
 

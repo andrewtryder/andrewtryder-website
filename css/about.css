@@ -1,0 +1,102 @@
+.links [aria-current='page'] {
+  color: var(--green);
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 9px;
+}
+.intro h1 {
+  font-size: clamp(3rem, 5.3vw, 4.5rem);
+}
+.intro em {
+  display: inline;
+}
+.intro p {
+  max-width: min(94%, 55ch);
+}
+.intro p + p {
+  margin-top: 14px;
+}
+.story {
+  padding-block: clamp(44px, 4.7vw, 66px);
+  border-block: 1px solid var(--stroke);
+}
+.story img {
+  height: auto;
+  aspect-ratio: 1.56;
+  object-position: 50% 62%;
+}
+.story p,
+.chapter p {
+  font-size: clamp(1.04rem, 1.45vw, 1.12rem);
+  line-height: 1.63;
+  margin: 0 0 15px;
+}
+.story h2 {
+  margin-bottom: 18px;
+}
+.story .inline,
+.chapter .inline {
+  display: inline-block;
+  margin-top: 4px;
+}
+main p a {
+  font-weight: 500;
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-color: var(--strong);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+main p a:hover {
+  color: var(--rust);
+  text-decoration-color: currentColor;
+}
+.chapter {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  column-gap: 5%;
+  padding-block: clamp(40px, 4.4vw, 62px);
+}
+.chapter p {
+  max-width: 65ch;
+}
+.chapter p:last-child {
+  margin-bottom: 0;
+}
+.chapter + .chapter {
+  border-top: 1px solid var(--stroke);
+}
+@media (max-width: 890px) {
+  .story img {
+    aspect-ratio: 1.12;
+  }
+  .chapter {
+    grid-template-columns: 31% 1fr;
+  }
+}
+@media (max-width: 735px) {
+  .intro h1 {
+    font-size: clamp(2.3rem, 10vw, 3.35rem);
+  }
+  .intro p {
+    max-width: none;
+  }
+  .story {
+    padding-block: 36px;
+    gap: 26px;
+  }
+  .story figure {
+    order: 0;
+  }
+  .story img {
+    aspect-ratio: 1.6;
+  }
+  .chapter {
+    display: block;
+    padding-block: 36px;
+  }
+  .chapter h2 {
+    margin-bottom: 16px;
+  }
+}

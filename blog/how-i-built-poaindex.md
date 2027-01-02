@@ -1,6 +1,10 @@
 ---
 title: "How I built PoaIndex"
 date: 2026-12-02
+topic: Web applications
+blurb: "Which grass grows best in your part of the country? I turned decades of field trials into a searchable guide so you can compare varieties before you buy seed."
+projectId: poaindex
+featured: true
 summary: "How I turned decades of published turfgrass research into a searchable database, with regional recommendations based on evidence rather than retail availability."
 project:
   name: "PoaIndex"
@@ -39,7 +43,7 @@ Parsing real-world NTEP archives meant dealing with grouped-month table layouts,
 Raw trial scores are only half the problem. Two other pieces had to be modeled cleanly in shared workspace packages:
 
 - **Geography (`packages/location-data`, `packages/turf-zones`)**: Resolving USPS ZIP codes and ZCTAs into turf zones so recommendations can weight nearby NTEP trial sites instead of flattening the country into a single national average.
-- **Cultivar identity (`packages/aosca-data`)**: Enriching NTEP entries with [AOSCA](https://www.aosca.org/) identity records and a reviewed commercial-to-designation equivalence overlay, so an experimental code tested in one trial is properly linked to its commercial name without merging distinct cultivars.
+- **Cultivar identity (`packages/aosca-data`)**: Enriching NTEP entries with [AOSCA](https://aosca.org/) identity records and a reviewed commercial-to-designation equivalence overlay, so an experimental code tested in one trial is properly linked to its commercial name without merging distinct cultivars.
 
 ## 2. How the recommendation engine evolved
 

@@ -6,22 +6,8 @@
  * reflects verified repository documentation and live applications.
  */
 
-export const FEATURED_INDEPENDENT_APP_IDS = [
-  'granite-state-catholic',
-  'nh-kids-events',
-  'muni-monitor',
-  'nh-fuel-watch',
-  'poaindex',
-  'esoteric-vernacular',
-];
-
-export const FEATURED_TOOL_IDS = [
-  'bond-scanner',
-  'sunsethue-macos',
-  'netwatcher-unifi',
-  'cyberpower-ups',
-  'docknet',
-];
+export const FEATURED_INDEPENDENT_APP_IDS = ['nh-kids-events', 'granite-state-catholic', 'nh-fuel-watch'];
+export const FEATURED_TOOL_IDS = ['bond-scanner', 'poaindex', 'sunsethue-macos'];
 
 export const FEATURED_PROJECT_IDS = [
   ...FEATURED_INDEPENDENT_APP_IDS,
@@ -47,6 +33,10 @@ export const CASE_STUDY_IDS = PROJECT_DETAIL_IDS;
 export const PROJECTS_BY_ID = {
   'granite-state-catholic': {
     id: 'granite-state-catholic',
+    blurb: "Search events and Mass times from parish bulletins across New Hampshire in one calendar.",
+    keywords: "church religion faith NH",
+    homeSummary: "I built a calendar that pulls events from parish bulletins across New Hampshire.",
+    previewText: "Granite State Catholic brings events from parish bulletins into one searchable calendar and directory for New Hampshire.",
     name: 'Granite State Catholic',
     tag: 'Community & civic · Private source',
     cardType: 'Web application',
@@ -56,7 +46,7 @@ export const PROJECTS_BY_ID = {
     sourceAvailability: 'private',
     license: null,
     publicAvailability: 'public-web',
-    publicUrl: 'https://granite-state-catholic.pages.dev/',
+    publicUrl: 'https://granitestatecatholic.org/',
     publicUrlLabel: 'Visit application',
     repoUrl: null,
     downloadUrl: null,
@@ -64,8 +54,6 @@ export const PROJECTS_BY_ID = {
     articleUrl: null,
     articleLabel: null,
     detailPagePath: '/projects/granite-state-catholic/',
-    featured: true,
-    featuredGroup: 'independent-applications',
     status: 'Active',
     cardVisual: {
       src: '/assets/images/projects/granite-state-catholic.jpg',
@@ -109,6 +97,10 @@ export const PROJECTS_BY_ID = {
 
   'nh-kids-events': {
     id: 'nh-kids-events',
+    blurb: "Find a library story time, museum program, or weekend activity near you by entering a town or ZIP code.",
+    keywords: "children family events activities NH",
+    homeSummary: "Families can find library story times, museum programs, and town activities in one search.",
+    previewText: "Families can search by town or ZIP code for nearby activities. A dedicated website is in the works.",
     name: 'NH Kids Events',
     tag: 'Community & civic · Private source',
     cardType: 'Community web application',
@@ -126,8 +118,6 @@ export const PROJECTS_BY_ID = {
     articleUrl: null,
     articleLabel: null,
     detailPagePath: '/projects/nh-kids-events/',
-    featured: true,
-    featuredGroup: 'independent-applications',
     status: 'Dedicated website planned',
     cardVisual: {
       src: '/assets/images/projects/nh-kids-events.jpg',
@@ -174,6 +164,8 @@ export const PROJECTS_BY_ID = {
 
   'muni-monitor': {
     id: 'muni-monitor',
+    blurb: "Follow town meetings with agendas, recordings, and AI-assisted summaries. I run this privately for select New Hampshire towns.",
+    keywords: "local government civic minutes NH",
     name: 'Muni Monitor',
     tag: 'Community & civic · Private application',
     cardType: 'Private civic automation',
@@ -191,8 +183,6 @@ export const PROJECTS_BY_ID = {
     articleUrl: null,
     articleLabel: null,
     detailPagePath: '/projects/muni-monitor/',
-    featured: true,
-    featuredGroup: 'independent-applications',
     status: 'Active for select NH municipalities',
     cardVisual: {
       src: '/assets/images/projects/muni-monitor-architecture.svg',
@@ -224,6 +214,10 @@ export const PROJECTS_BY_ID = {
 
   'nh-fuel-watch': {
     id: 'nh-fuel-watch',
+    blurb: "Compare heating oil and propane prices from suppliers that deliver to your town, then see how those prices have changed.",
+    keywords: "heating fuel oil gas NH",
+    homeSummary: "Compare heating oil and propane prices from suppliers that deliver to your town.",
+    previewText: "Find suppliers serving your town, compare posted heating oil and propane prices, and see how prices have changed over time.",
     name: 'NH Fuel Watch',
     tag: 'Community & civic · Private source',
     cardType: 'Web application',
@@ -241,8 +235,6 @@ export const PROJECTS_BY_ID = {
     articleUrl: null,
     articleLabel: null,
     detailPagePath: '/projects/nh-fuel-watch/',
-    featured: true,
-    featuredGroup: 'independent-applications',
     status: 'Active',
     cardVisual: {
       src: '/assets/images/projects/nh-fuel-watch.jpg',
@@ -286,6 +278,10 @@ export const PROJECTS_BY_ID = {
 
   poaindex: {
     id: 'poaindex',
+    blurb: "Enter your ZIP code to see which grass varieties performed well in field trials under conditions like yours.",
+    keywords: "lawn grass seeds research agriculture",
+    homeSummary: "Which grass seed grows well where you live? Enter a ZIP code to compare varieties using decades of field trials.",
+    storySlug: "how-i-built-poaindex",
     name: 'PoaIndex',
     tag: 'Research & information · Private source',
     cardType: 'Research web application',
@@ -303,8 +299,6 @@ export const PROJECTS_BY_ID = {
     articleUrl: '/blog/how-i-built-poaindex/',
     articleLabel: 'Read engineering notes',
     detailPagePath: '/projects/poaindex/',
-    featured: true,
-    featuredGroup: 'independent-applications',
     status: 'Active',
     cardVisual: {
       src: '/assets/images/projects/poaindex.jpg',
@@ -348,6 +342,8 @@ export const PROJECTS_BY_ID = {
 
   'esoteric-vernacular': {
     id: 'esoteric-vernacular',
+    blurb: "Read a daily Scripture passage alongside a nature photograph and an AI-generated reflection. The site publishes automatically each day.",
+    keywords: "faith church Christian devotionals bible",
     name: 'Esoteric Vernacular',
     tag: 'Publishing & creative · Private source',
     cardType: 'Automated publishing · Web',
@@ -365,8 +361,6 @@ export const PROJECTS_BY_ID = {
     articleUrl: null,
     articleLabel: null,
     detailPagePath: '/projects/esoteric-vernacular/',
-    featured: true,
-    featuredGroup: 'independent-applications',
     status: 'Active · Automated daily publishing',
     cardVisual: {
       src: '/assets/images/projects/esoteric-vernacular.jpg',
@@ -414,6 +408,8 @@ export const PROJECTS_BY_ID = {
 
   'snhu-tools': {
     id: 'snhu-tools',
+    blurb: "See which courses depend on each other and explore transfer options with this unofficial degree planner for Southern New Hampshire University.",
+    keywords: "college university education classes",
     name: 'SNHU Tools',
     tag: 'Research & information · MIT',
     category: 'research-information',
@@ -429,8 +425,6 @@ export const PROJECTS_BY_ID = {
     articleUrl: null,
     articleLabel: null,
     detailPagePath: null,
-    featured: false,
-    featuredGroup: null,
     status: 'Active',
     headline: 'Plan your degree with clearer visibility into prerequisites and transfer options.',
     summary:
@@ -439,6 +433,8 @@ export const PROJECTS_BY_ID = {
 
   'bjs-gas': {
     id: 'bjs-gas',
+    blurb: "Compare posted gas prices at BJ’s locations before making a trip to the pump.",
+    keywords: "gasoline fuel price",
     name: "BJ's Gas Prices",
     tag: 'Research & information · Public repository',
     category: 'research-information',
@@ -446,7 +442,7 @@ export const PROJECTS_BY_ID = {
     sourceAvailability: 'public',
     license: null,
     publicAvailability: 'public-web',
-    publicUrl: 'https://bjsgas.andrewtryder.com',
+    publicUrl: 'https://bjsgas.andrewtryder.com/',
     publicUrlLabel: 'Visit application',
     repoUrl: 'https://github.com/andrewtryder/bjs-gas',
     downloadUrl: null,
@@ -454,8 +450,6 @@ export const PROJECTS_BY_ID = {
     articleUrl: null,
     articleLabel: null,
     detailPagePath: null,
-    featured: false,
-    featuredGroup: null,
     status: 'Active',
     headline: "Compare publicly available gas prices across BJ's Wholesale Club locations.",
     summary:
@@ -464,6 +458,8 @@ export const PROJECTS_BY_ID = {
 
   'gdrive-portfolio': {
     id: 'gdrive-portfolio',
+    blurb: "Turn a folder of photographs in Google Drive into a searchable portfolio with smaller copies for the web.",
+    keywords: "images gallery",
     name: 'Google Drive Photo Portfolio',
     tag: 'Cloudflare Workers · MIT',
     category: 'publishing-creative',
@@ -479,8 +475,6 @@ export const PROJECTS_BY_ID = {
     articleUrl: null,
     articleLabel: null,
     detailPagePath: null,
-    featured: false,
-    featuredGroup: null,
     status: 'Open source',
     headline: 'Turn a Google Drive folder into a searchable, web-ready photo catalog.',
     summary:
@@ -489,6 +483,8 @@ export const PROJECTS_BY_ID = {
 
   'sunsethue-helper': {
     id: 'sunsethue-helper',
+    blurb: "Get sunrise and sunset forecasts automatically, without having to check them every day.",
+    keywords: "weather alerts light",
     name: 'SunsetHue Helper',
     tag: 'Cloudflare Workers · MIT',
     category: 'publishing-creative',
@@ -504,8 +500,6 @@ export const PROJECTS_BY_ID = {
     articleUrl: null,
     articleLabel: null,
     detailPagePath: null,
-    featured: false,
-    featuredGroup: null,
     status: 'Open source',
     headline: 'Receive sunrise and sunset quality forecasts without checking manually every day.',
     summary:
@@ -514,6 +508,9 @@ export const PROJECTS_BY_ID = {
 
   'bond-scanner': {
     id: 'bond-scanner',
+    blurb: "Scan paper savings bonds with a camera. The Mac reads the serial numbers and issue dates and keeps the records on your computer.",
+    keywords: "macos documents OCR private Apple",
+    homeSummary: "Point a camera at a paper savings bond. The Mac reads its serial number and issue date, and the records stay on your computer.",
     name: 'Bond Scanner',
     tag: 'macOS application · MIT',
     cardType: 'macOS',
@@ -531,8 +528,6 @@ export const PROJECTS_BY_ID = {
     articleUrl: null,
     articleLabel: null,
     detailPagePath: '/projects/bond-scanner/',
-    featured: true,
-    featuredGroup: 'tools',
     status: 'Open source',
     headline: 'Digitize paper savings bonds privately on your Mac.',
     summary:
@@ -569,6 +564,10 @@ export const PROJECTS_BY_ID = {
 
   'sunsethue-macos': {
     id: 'sunsethue-macos',
+    blurb: "Check sunrise and sunset forecasts for favorite photo spots from the Mac menu bar. Get a heads-up when the light looks promising.",
+    keywords: "Mac Apple forecast photography camera",
+    previewImage: "/assets/images/projects/sunset.png",
+    homeSummary: "Before I pack my camera, I can check the sunrise and sunset forecasts for my favorite spots right from my Mac’s menu bar.",
     name: 'SunsetHue for macOS',
     tag: 'macOS application · MIT',
     cardType: 'Menu bar app',
@@ -586,8 +585,6 @@ export const PROJECTS_BY_ID = {
     articleUrl: null,
     articleLabel: null,
     detailPagePath: '/projects/sunsethue-macos/',
-    featured: true,
-    featuredGroup: 'tools',
     status: 'Open source',
     headline: 'Know when the light is worth heading out for.',
     summary:
@@ -616,6 +613,8 @@ export const PROJECTS_BY_ID = {
 
   docknet: {
     id: 'docknet',
+    blurb: "See whether your Mac is using Ethernet or Wi-Fi at a glance, right in the menu bar.",
+    keywords: "macos network internet",
     name: 'DockNet',
     tag: 'macOS utility · MIT',
     cardType: 'Menu bar utility',
@@ -633,8 +632,6 @@ export const PROJECTS_BY_ID = {
     articleUrl: null,
     articleLabel: null,
     detailPagePath: '/projects/docknet/',
-    featured: true,
-    featuredGroup: 'tools',
     status: 'Open source',
     headline: 'Know whether your Mac is using Ethernet or Wi-Fi.',
     summary:
@@ -663,6 +660,8 @@ export const PROJECTS_BY_ID = {
 
   'netwatcher-unifi': {
     id: 'netwatcher-unifi',
+    blurb: "Get notified when an unfamiliar device joins your UniFi network and look up when it was connected.",
+    keywords: "wifi self hosted infrastructure",
     name: 'NetWatcher for UniFi',
     tag: 'Self-hosted · Docker · MIT',
     cardType: 'Self-hosted',
@@ -680,8 +679,6 @@ export const PROJECTS_BY_ID = {
     articleUrl: null,
     articleLabel: null,
     detailPagePath: '/projects/netwatcher-unifi/',
-    featured: true,
-    featuredGroup: 'tools',
     status: 'Open source',
     headline: 'Know when unfamiliar devices appear on your network.',
     summary:
@@ -708,33 +705,11 @@ export const PROJECTS_BY_ID = {
     },
   },
 
-  'unifi-protect-assistant': {
-    id: 'unifi-protect-assistant',
-    name: 'UniFi Protect Assistant',
-    tag: 'Cloudflare Workers · MIT',
-    category: 'systems-infrastructure',
-    projectType: 'tool',
-    sourceAvailability: 'public',
-    license: 'MIT',
-    publicAvailability: 'source-only',
-    publicUrl: null,
-    publicUrlLabel: null,
-    repoUrl: 'https://github.com/andrewtryder/unifi-protect-assistant',
-    downloadUrl: null,
-    downloadLabel: null,
-    articleUrl: null,
-    articleLabel: null,
-    detailPagePath: null,
-    featured: false,
-    featuredGroup: null,
-    status: 'Open source',
-    headline: 'Organize UniFi Protect events into a private dashboard with reporting and diagnostics.',
-    summary:
-      'Receives UniFi Protect alerts and presents event and presence history in a protected dashboard.',
-  },
-
   'cyberpower-ups': {
     id: 'cyberpower-ups',
+    blurb: "Check battery charge and remaining backup time directly over USB on Apple Silicon Macs and Linux.",
+    keywords: "C++ macos power supply hardware",
+    storySlug: "cyberpower-ups",
     name: 'CyberPower UPS',
     tag: 'C++17 library & CLI · MIT',
     cardType: 'macOS & Linux',
@@ -752,8 +727,6 @@ export const PROJECTS_BY_ID = {
     articleUrl: null,
     articleLabel: null,
     detailPagePath: '/projects/cyberpower-ups/',
-    featured: true,
-    featuredGroup: 'tools',
     status: 'Open source',
     headline: 'Communicate directly with supported CyberPower UPS hardware without legacy vendor software.',
     summary:
@@ -782,6 +755,9 @@ export const PROJECTS_BY_ID = {
 
   'plex-cast-bridge': {
     id: 'plex-cast-bridge',
+    blurb: "Play music from your own Plex library on Google Home, Nest, and Chromecast speakers over the local network.",
+    keywords: "audio music self hosted",
+    storySlug: "plex-cast-bridge",
     name: 'Plex Cast Bridge',
     tag: 'Self-hosted · Docker · MIT',
     category: 'systems-infrastructure',
@@ -797,8 +773,6 @@ export const PROJECTS_BY_ID = {
     articleUrl: null,
     articleLabel: null,
     detailPagePath: null,
-    featured: false,
-    featuredGroup: null,
     status: 'Open source',
     headline: 'Play music from your own Plex library on Google Home and Chromecast speakers.',
     summary:
@@ -807,6 +781,8 @@ export const PROJECTS_BY_ID = {
 
   'car-part-watcher': {
     id: 'car-part-watcher',
+    blurb: "Save a search for a used car part and get notified when a matching listing appears or changes.",
+    keywords: "automotive inventory alerts automation",
     name: 'Car Part Watcher',
     tag: 'Deno & React · Public repository',
     category: 'automation-productivity',
@@ -822,8 +798,6 @@ export const PROJECTS_BY_ID = {
     articleUrl: null,
     articleLabel: null,
     detailPagePath: null,
-    featured: false,
-    featuredGroup: null,
     status: 'Public repository',
     headline: 'Stop repeating the same searches for used vehicle parts.',
     summary:
@@ -832,6 +806,8 @@ export const PROJECTS_BY_ID = {
 
   'telegram-finance-bot': {
     id: 'telegram-finance-bot',
+    blurb: "Look up stock prices, market indexes, and charts in a Telegram conversation.",
+    keywords: "finance crypto",
     name: 'Telegram Financial Bot',
     tag: 'Python · Serverless · MIT',
     category: 'automation-productivity',
@@ -847,8 +823,6 @@ export const PROJECTS_BY_ID = {
     articleUrl: null,
     articleLabel: null,
     detailPagePath: null,
-    featured: false,
-    featuredGroup: null,
     status: 'Open source',
     headline: 'Look up stock quotes, indices, crypto, and charts directly in Telegram.',
     summary:
@@ -857,6 +831,8 @@ export const PROJECTS_BY_ID = {
 
   'chrome-delete-facebook-messages': {
     id: 'chrome-delete-facebook-messages',
+    blurb: "Manage and remove Messenger conversations from your browser with a Chrome extension.",
+    keywords: "messaging social media",
     name: 'Delete Facebook Messages',
     tag: 'Chrome extension · MIT',
     category: 'automation-productivity',
@@ -872,8 +848,6 @@ export const PROJECTS_BY_ID = {
     articleUrl: null,
     articleLabel: null,
     detailPagePath: null,
-    featured: false,
-    featuredGroup: null,
     status: 'Open source',
     headline: 'Manage Facebook Messenger conversations locally from your browser.',
     summary:
@@ -882,6 +856,8 @@ export const PROJECTS_BY_ID = {
 
   'py-herohealth': {
     id: 'py-herohealth',
+    blurb: "Connect a Python application to a Hero medication dispenser to read status and refill information.",
+    keywords: "developer pills library health",
     name: 'Hero Health Python SDK',
     tag: 'Python · PyPI · MIT',
     category: 'developer-libraries',
@@ -897,8 +873,6 @@ export const PROJECTS_BY_ID = {
     articleUrl: null,
     articleLabel: null,
     detailPagePath: null,
-    featured: false,
-    featuredGroup: null,
     status: 'Open source',
     headline: 'Connect Python scripts and apps to Hero medication dispenser data.',
     summary:
@@ -907,6 +881,8 @@ export const PROJECTS_BY_ID = {
 
   'catholic-mass-readings': {
     id: 'catholic-mass-readings',
+    blurb: "Add daily Mass readings to a website or application using structured text and TypeScript.",
+    keywords: "library developer faith church bible JSON",
     name: 'Catholic Mass Readings',
     tag: 'TypeScript · npm · Apache-2.0',
     category: 'developer-libraries',
@@ -922,8 +898,6 @@ export const PROJECTS_BY_ID = {
     articleUrl: null,
     articleLabel: null,
     detailPagePath: null,
-    featured: false,
-    featuredGroup: null,
     status: 'Open source',
     headline: 'Access daily Catholic Mass readings in structured JSON and TypeScript.',
     summary:
@@ -933,67 +907,81 @@ export const PROJECTS_BY_ID = {
 
 export const PROJECT_CATEGORIES = [
   {
-    id: 'community-civic',
-    navLabel: 'Community & civic',
-    title: 'Community and civic applications',
-    intro:
-      'Independent applications that collect, organize, and publish local civic, parish, community, and household information.',
-    projectIds: ['granite-state-catholic', 'nh-kids-events', 'muni-monitor', 'nh-fuel-watch'],
+    "id": "local",
+    "title": "Local & community",
+    "projectIds": [
+      "nh-fuel-watch",
+      "nh-kids-events",
+      "granite-state-catholic",
+      "muni-monitor"
+    ]
   },
   {
-    id: 'research-information',
-    navLabel: 'Research',
-    title: 'Research and information applications',
-    intro:
-      'Data-driven tools that structure public research, academic catalogs, and regional pricing into practical lookup resources.',
-    projectIds: ['poaindex', 'snhu-tools', 'bjs-gas'],
+    "id": "research",
+    "title": "Research & comparisons",
+    "projectIds": [
+      "poaindex",
+      "snhu-tools",
+      "bjs-gas",
+      "car-part-watcher"
+    ]
   },
   {
-    id: 'publishing-creative',
-    navLabel: 'Publishing',
-    title: 'Publishing and creative applications',
-    intro:
-      'Automated publishing pipelines, photography catalog systems, and forecast tools supporting creative and devotional work.',
-    projectIds: ['esoteric-vernacular', 'gdrive-portfolio', 'sunsethue-helper'],
+    "id": "creative",
+    "title": "Photography & publishing",
+    "projectIds": [
+      "sunsethue-macos",
+      "esoteric-vernacular",
+      "gdrive-portfolio",
+      "sunsethue-helper"
+    ]
   },
   {
-    id: 'native-macos',
-    navLabel: 'macOS',
-    title: 'Native macOS applications',
-    intro:
-      'Focused Swift desktop and menu-bar utilities designed for privacy, low overhead, and native macOS behavior.',
-    projectIds: ['bond-scanner', 'sunsethue-macos', 'docknet'],
+    "id": "everyday",
+    "title": "Everyday tools",
+    "projectIds": [
+      "bond-scanner",
+      "docknet",
+      "plex-cast-bridge",
+      "telegram-finance-bot",
+      "chrome-delete-facebook-messages"
+    ]
   },
   {
-    id: 'systems-infrastructure',
-    navLabel: 'Systems',
-    title: 'Systems and infrastructure',
-    intro:
-      'Self-hosted monitoring tools, network utilities, and direct hardware integrations.',
-    projectIds: ['netwatcher-unifi', 'unifi-protect-assistant', 'cyberpower-ups', 'plex-cast-bridge'],
+    "id": "home-automation",
+    "title": "Home automation",
+    "projectIds": [
+      "ha-smart-oil-gauge",
+      "ha-eversource",
+      "ha-ecowater-cloud",
+      "ha-herohealth",
+      "ha-iguardstove",
+      "ha-xfinity",
+      "ha-voipms",
+      "ha-sunsethue",
+      "ha-ebay",
+      "ha-usccb-daily-readings"
+    ]
   },
   {
-    id: 'automation-productivity',
-    navLabel: 'Automation',
-    title: 'Automation and productivity',
-    intro:
-      'Focused utilities and scheduled workflows that cut down on repetitive manual checks.',
-    projectIds: ['car-part-watcher', 'telegram-finance-bot', 'chrome-delete-facebook-messages'],
-  },
-  {
-    id: 'developer-libraries',
-    navLabel: 'Libraries',
-    title: 'Developer libraries',
-    intro:
-      'Reusable SDKs, parsers, and command-line packages published for developers and scripts.',
-    projectIds: ['py-herohealth', 'catholic-mass-readings'],
-  },
+    "id": "systems",
+    "title": "Systems & libraries",
+    "projectIds": [
+      "netwatcher-unifi",
+      "cyberpower-ups",
+      "py-herohealth",
+      "catholic-mass-readings"
+    ]
+  }
 ];
 
 export const HOME_ASSISTANT_INTEGRATIONS = [
   {
     name: 'Smart Oil Gauge',
     repo: 'ha-smart-oil-gauge',
+    blurb: "See how much heating oil is left in the tank and estimate when you’ll need a refill.",
+    keywords: "heating fuel",
+    previewImage: "/assets/images/projects/oil.png",
     license: 'MIT',
     description:
       'Track heating oil tank levels, estimated daily consumption, refills, and projected runout dates in Home Assistant.',
@@ -1001,6 +989,8 @@ export const HOME_ASSISTANT_INTEGRATIONS = [
   {
     name: 'Eversource Rates',
     repo: 'ha-eversource',
+    blurb: "Track electricity supply and delivery rates in your energy dashboard, with optional outage updates.",
+    keywords: "power energy utility",
     license: 'MIT',
     description:
       'Bring published Eversource residential supply and delivery tariffs into the Home Assistant Energy dashboard, with optional municipal outage reporting.',
@@ -1008,6 +998,8 @@ export const HOME_ASSISTANT_INTEGRATIONS = [
   {
     name: 'EcoWater Cloud',
     repo: 'ha-ecowater-cloud',
+    blurb: "Check a water softener’s salt level, water use, and next regeneration cycle.",
+    keywords: "water treatment",
     license: 'MIT',
     description:
       'Read-only monitoring for water usage, salt levels, estimated days remaining, and regeneration status on compatible EcoWater softeners.',
@@ -1015,6 +1007,8 @@ export const HOME_ASSISTANT_INTEGRATIONS = [
   {
     name: 'VoIP.ms',
     repo: 'ha-voipms',
+    blurb: "See call activity and account balance, and connect text messages to home automations.",
+    keywords: "sms phone",
     license: 'MIT',
     description:
       'Monitor account balance, call activity, and SIP subaccount registration status, with inbound SMS webhooks and outbound SMS actions.',
@@ -1022,6 +1016,8 @@ export const HOME_ASSISTANT_INTEGRATIONS = [
   {
     name: 'iGuardStove',
     repo: 'ha-iguardstove',
+    blurb: "Check stove activity, temperature, and lockout status from a home dashboard.",
+    keywords: "kitchen iguardfire",
     license: 'MIT',
     description:
       'Monitor iGuardStove and iGuardFire activity, temperature, and lockout state. Optional Master Lock controls are disabled by default, with remote unlock gated behind an explicit separate setting.',
@@ -1029,6 +1025,8 @@ export const HOME_ASSISTANT_INTEGRATIONS = [
   {
     name: 'SunsetHue',
     repo: 'ha-sunsethue',
+    blurb: "Bring sunrise and sunset forecasts, cloud cover, and golden hour times into your home dashboard.",
+    keywords: "photography weather light",
     license: 'MIT',
     description:
       'Bring multi-day sunrise and sunset quality forecasts, cloud coverage, event azimuth, and golden/blue hour windows into Home Assistant.',
@@ -1036,6 +1034,8 @@ export const HOME_ASSISTANT_INTEGRATIONS = [
   {
     name: 'Xfinity',
     repo: 'ha-xfinity',
+    blurb: "Track internet outages, scheduled maintenance, usage, and billing in one place.",
+    keywords: "comcast network",
     license: 'MIT',
     description:
       'Unofficial integration for monitoring residential service outages, scheduled maintenance, monthly internet usage, and billing status.',
@@ -1043,6 +1043,8 @@ export const HOME_ASSISTANT_INTEGRATIONS = [
   {
     name: 'eBay',
     repo: 'ha-ebay',
+    blurb: "Keep an eye on watched items, bids, listings, and recent sales.",
+    keywords: "shopping",
     license: 'MIT',
     description:
       'Unofficial read-only integration for tracking watched items, bids, active listings, recent sales, and optional seller account metrics.',
@@ -1050,6 +1052,9 @@ export const HOME_ASSISTANT_INTEGRATIONS = [
   {
     name: 'Hero Health',
     repo: 'ha-herohealth',
+    blurb: "See when the pill dispenser needs a refill and which doses are coming up.",
+    keywords: "prescription pills medication",
+    storySlug: "herohealth-home-assistant",
     license: 'MIT',
     description:
       'Monitor Hero medication dispenser status, scheduled doses, adherence, and refill alerts, with separate safety-gated dispense controls.',
@@ -1057,6 +1062,8 @@ export const HOME_ASSISTANT_INTEGRATIONS = [
   {
     name: 'USCCB Daily Readings',
     repo: 'ha-usccb-daily-readings',
+    blurb: "Display the day’s Catholic Mass readings and links to the full text.",
+    keywords: "church faith bible scripture",
     license: 'MIT',
     description:
       'Display daily Catholic Mass reading citations and links from the official USCCB RSS feed with midnight refresh and optional full-text attributes.',

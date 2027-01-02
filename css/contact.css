@@ -1,0 +1,188 @@
+.actions [aria-current='page'] {
+  background: var(--cta);
+  color: var(--on);
+}
+.links [aria-current='page'] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  color: var(--green);
+}
+.hello {
+  display: grid;
+  grid-template-columns: 51% 42%;
+  gap: 7%;
+  align-items: center;
+  padding-block: clamp(58px, 6.4vw, 94px);
+}
+.invitation .overline {
+  color: var(--rust);
+  font-size: 0.88rem;
+  letter-spacing: 0.14em;
+}
+.invitation h1 {
+  font-size: clamp(3.6rem, 5.9vw, 5rem);
+  margin: 17px 0 16px;
+  line-height: 1.02;
+}
+.invitation h1 em {
+  display: inline;
+}
+.invitation p {
+  max-width: 51ch;
+  font-size: clamp(1.06rem, 1.52vw, 1.15rem);
+  line-height: 1.6;
+}
+.invitation p + p {
+  margin-top: 13px;
+}
+#email {
+  margin-top: 29px;
+  position: relative;
+  scroll-margin-top: 60px;
+}
+.address {
+  display: inline-block;
+  color: var(--green);
+  font: 500 clamp(1.85rem, 2.64vw, 2.32rem)/1.2 var(--serif);
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.address:hover,
+.other h3 a:hover {
+  color: var(--rust);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+#email .pair {
+  margin-top: 16px;
+  gap: 12px 24px;
+}
+.copy {
+  min-height: 44px;
+}
+.copy-status {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 0;
+  font-size: 0.9375rem;
+  color: var(--green);
+}
+.mail {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+}
+.mail .relief {
+  width: 158%;
+  height: 176%;
+  inset: -38% -29%;
+  opacity: 0.48;
+}
+.mail .page-art {
+  width: min(94%, 420px);
+  height: auto;
+}
+.postmark {
+  color: var(--rust);
+}
+.postmark text {
+  font: 600 14px var(--sans);
+  letter-spacing: 1.85px;
+}
+.elsewhere {
+  padding: clamp(44px, 4vw, 62px) 0;
+  background: var(--tint);
+  border-block: 1px solid var(--stroke);
+}
+.other {
+  display: grid;
+  grid-template-columns: 23% 1fr 1fr;
+  gap: 6%;
+  align-items: start;
+}
+.other h2 {
+  font-size: clamp(2rem, 3vw, 2.48rem);
+}
+.other h3 {
+  font-size: 1.62rem;
+  line-height: 1.2;
+}
+.other p {
+  margin: 9px 0 14px;
+  font-size: 1.025rem;
+  max-width: 43ch;
+}
+.other > div {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  align-self: stretch;
+}
+.other .inline {
+  margin-top: auto;
+}
+@media (max-width: 950px) {
+  .other {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 8%;
+  }
+  .other h2 {
+    grid-column: 1/-1;
+  }
+  .hello {
+    grid-template-columns: 52% 43%;
+    gap: 5%;
+  }
+}
+@media (max-width: 735px) {
+  .hello {
+    display: block;
+    padding: 41px 0 51px;
+  }
+  .invitation h1 {
+    font-size: clamp(3.15rem, 10vw, 3.6rem);
+    margin: 15px 0;
+  }
+  .invitation p {
+    max-width: 100%;
+  }
+  #email .pair {
+    column-gap: 18px;
+  }
+  .address {
+    font-size: clamp(1.62rem, 7.4vw, 2.14rem);
+  }
+  .mail {
+    width: min(76%, 275px);
+    margin: 44px auto 0;
+  }
+  .mail .relief {
+    height: 143%;
+    top: -21.5%;
+  }
+  .other {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+  .other > div + div {
+    padding-top: 23px;
+    border-top: 1px solid var(--stroke);
+  }
+  .other p {
+    max-width: 100%;
+  }
+  .other h3 {
+    font-size: 1.48rem;
+  }
+  .elsewhere {
+    padding: 36px 0;
+  }
+}
+@media (max-width: 360px) {
+  #email .pair {
+    column-gap: 13px;
+  }
+}
