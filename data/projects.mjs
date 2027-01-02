@@ -214,6 +214,7 @@ export const PROJECTS_BY_ID = {
 
   'nh-fuel-watch': {
     id: 'nh-fuel-watch',
+    storySlug: 'how-i-built-nh-fuel-watch',
     blurb: "Compare heating oil and propane prices from suppliers that deliver to your town, then see how those prices have changed.",
     keywords: "heating fuel oil gas NH",
     homeSummary: "Compare heating oil and propane prices from suppliers that deliver to your town.",

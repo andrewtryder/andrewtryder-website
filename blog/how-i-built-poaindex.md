@@ -4,7 +4,6 @@ date: 2026-12-02
 topic: Web applications
 blurb: "Which grass grows best in your part of the country? I turned decades of field trials into a searchable guide so you can compare varieties before you buy seed."
 projectId: poaindex
-featured: true
 summary: "How I turned decades of published turfgrass research into a searchable database, with regional recommendations based on evidence rather than retail availability."
 project:
   name: "PoaIndex"
