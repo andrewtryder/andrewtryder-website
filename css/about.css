@@ -100,3 +100,86 @@ main p a:hover {
     margin-bottom: 16px;
   }
 }
+.chapters {
+  border-top: 1px solid var(--stroke);
+}
+.background {
+  padding-bottom: clamp(28px, 3.2vw, 44px);
+}
+.experience {
+  padding-bottom: clamp(40px, 4.4vw, 62px);
+  border-bottom: 1px solid var(--stroke);
+}
+.experience h2 {
+  display: block;
+  color: var(--rust);
+  margin: 0 0 16px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 7%;
+}
+.fields > div {
+  border-top: 1px solid var(--stroke);
+  padding-top: 24px;
+}
+.fields h3 {
+  font-size: clamp(1.42rem, 2.1vw, 1.72rem);
+  margin-bottom: 8px;
+}
+.fields p {
+  font-size: 1.04rem;
+  line-height: 1.55;
+  max-width: 53ch;
+}
+.story {
+  border-bottom: none;
+}
+@media (max-width: 735px) {
+  .fields {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .fields > div {
+    padding-top: 18px;
+  }
+  .fields p {
+    font-size: 1rem;
+  }
+  .experience {
+    padding-bottom: 34px;
+  }
+  .experience h2 {
+    margin-bottom: 14px;
+  }
+  .chapter.background {
+    padding-bottom: 26px;
+  }
+}
+.approach-intro h2 {
+  margin-bottom: 18px;
+}
+.examples .overline {
+  color: var(--rust);
+  margin-bottom: 16px;
+}
+.examples h3 {
+  font-size: clamp(1.45rem, 2.1vw, 1.75rem);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.examples h3 ~ h3 {
+  margin-top: 30px;
+  border-top: 1px solid var(--stroke);
+  padding-top: 30px;
+}
+@media (max-width: 735px) {
+  .approach-intro {
+    margin-bottom: 28px;
+  }
+  .examples h3 ~ h3 {
+    margin-top: 24px;
+    padding-top: 24px;
+  }
+}

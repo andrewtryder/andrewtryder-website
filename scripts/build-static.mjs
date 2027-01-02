@@ -53,7 +53,7 @@ const htmlPages = [
     'about',
     '/about/',
     'About',
-    'I’m Andrew Ryder, an independent developer and photographer in New Hampshire. Here’s how I work and where my projects come from.',
+    'Andrew Ryder is an independent developer in New Hampshire with 25 years of experience in software, technology leadership, and IT operations.',
   ],
   [
     'creative',
